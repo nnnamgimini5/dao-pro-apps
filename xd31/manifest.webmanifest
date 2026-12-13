@@ -1,0 +1,30 @@
+{
+ "name": "XD-31 · Thư viện pháp luật xây dựng",
+ "short_name": "Pháp luật XD",
+ "description": "Văn bản pháp luật xây dựng còn hiệu lực, soát căn cứ",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "theme_color": "#147457",
+ "background_color": "#eef3f1",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
