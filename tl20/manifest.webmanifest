@@ -1,0 +1,30 @@
+{
+ "name": "TL-20 · Cẩm nang QS Đạo Pro",
+ "short_name": "Cẩm nang QS",
+ "description": "Cẩm nang QS: bóc khối lượng, dự toán, thanh toán, quyết toán, soi báo giá",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "theme_color": "#0f766e",
+ "background_color": "#eef6f5",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
