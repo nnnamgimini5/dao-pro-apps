@@ -1,0 +1,30 @@
+{
+ "name": "XD-29 · Hồ sơ dự thầu Đạo Pro",
+ "short_name": "Hồ sơ dự thầu",
+ "description": "Lập và theo dõi hồ sơ dự thầu: checklist 7 nhóm, phân công RACI, cảnh báo hạn nộp, soát giá và bảo đảm dự thầu; xuất Word đơn dự thầu, bảng kê, bảng kiểm tra",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "theme_color": "#a21caf",
+ "background_color": "#f8eef9",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
