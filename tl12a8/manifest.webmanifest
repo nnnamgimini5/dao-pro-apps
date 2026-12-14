@@ -1,0 +1,30 @@
+{
+ "name": "GV.AI.Tiếng Anh 8",
+ "short_name": "Anh 8",
+ "description": "Giáo viên AI Tiếng Anh lớp 8 miễn phí, Friends Plus",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "theme_color": "#c2410c",
+ "background_color": "#fff7ed",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

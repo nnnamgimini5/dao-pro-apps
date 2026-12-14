@@ -1,0 +1,1086 @@
+<!doctype html><html data-cafe="Cafe GV Anh 8"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<script>
+/* Đạo Pro · bản quyền: khóa tên miền, mã kích hoạt ký số, ghi tên người mua lên file xuất */
+(function(){
+'use strict';
+var APP='',PUB={"kty":"EC","x":"ErL7Q6LH9JXS49MONzas7XUv2JIPsjD7SjOKN_j-sog","y":"FbSq9-yueSYK2e6HQT869KBT5G2oiBwwy9vCNVANJVQ","crv":"P-256"},HOME='https://nnnamgimini5.github.io/dao-pro-apps/';
+var OKHOST=/(^|\.)nnnamgimini5\.github\.io$|^localhost$|^127\.0\.0\.1$|claudeusercontent\.com$|(^|\.)claude\.ai$|(^|\.)claude\.site$/;
+var D={k:'',ok:false,email:'',plan:'',exp:'',issued:'',expired:false,activate:function(){return Promise.resolve(false)}};
+window.DPL=D;
+if(!OKHOST.test(location.hostname)){
+ var stop=function(){try{document.documentElement.innerHTML='<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bản sao không hợp lệ</title></head><body style="font:16px/1.6 system-ui,sans-serif;padding:32px;max-width:560px;margin:auto;color:#0e1a2c"><h2>Bản sao không hợp lệ</h2><p>Ứng dụng này thuộc bản quyền của kỹ sư Ngô Nguyên Đạo. Sao chép, đăng lại khi chưa được phép là vi phạm quyền tác giả.</p><p>Dùng bản chính thức tại <a href="'+HOME+'">'+HOME+'</a> · Zalo 0946 384 126</p></body>'}catch(e){}};
+ stop();document.addEventListener('DOMContentLoaded',stop);window.addEventListener('load',stop);setInterval(stop,1500);
+ throw new Error('Đạo Pro: tên miền không hợp lệ');
+}
+if(!APP)return;
+var KEY='dp_lic_'+APP;
+function ub64(s){s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function today(){var d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+var kp=null;function key(){return kp||(kp=crypto.subtle.importKey('jwk',PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']))}
+function verify(code){
+ var m=String(code||'').replace(/\s/g,'').match(/([A-Za-z0-9_-]{20,})\.([A-Za-z0-9_-]{80,90})/);if(!m||!window.crypto||!crypto.subtle)return Promise.resolve(null);
+ var body,pl;try{body=ub64(m[1]);pl=JSON.parse(new TextDecoder().decode(body))}catch(e){return Promise.resolve(null)}
+ if(!pl||(pl.a!==APP&&pl.a!=='*')||(pl.a==='*'&&pl.n!=='ADMIN2'))return Promise.resolve(null);
+ return key().then(function(k){return crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,ub64(m[2]),body)}).then(function(ok){return ok?{pl:pl,code:m[0]}:null}).catch(function(){return null})}
+var GAS='https://script.google.com/macros/s/AKfycbwxAiLXVZrFprfoZo9W9xTEC_Rowd_Nzbk5445c0DcEdxSZ1IuKdyP4dyaE9DoeFwIf0g/exec';
+/* Chủ ứng dụng đăng nhập bằng email + mật khẩu: máy chủ riêng của anh (Apps Script) kiểm tra, giới hạn số lần thử, trả mã quản trị. Trang web không chứa mật khẩu hay dữ liệu dò được. */
+function ownerLogin(raw){var m=String(raw||'').trim().match(/^(\S+@\S+?)[,;]?\s+([\s\S]+)$/);if(!m||!window.fetch)return Promise.resolve(null);
+ return fetch(GAS,{method:'POST',body:JSON.stringify({act:'owner',e:m[1].toLowerCase(),p:m[2].trim()})}).then(function(r){return r.json()}).then(function(j){return j&&j.ok&&j.code?j.code:null}).catch(function(){return null})}
+D.ownerLogin=ownerLogin;
+function apply(r){D.admin=r.pl.a==='*';D.k=r.pl.k||'';D.email=r.pl.e||'';D.plan=r.pl.p||'';D.exp=r.pl.x||'';D.issued=r.pl.i||'';D.expired=!!(D.exp&&D.exp<today());D.ok=!D.expired;return D.ok}
+function warnOwn(){try{var o=document.createElement('div');o.setAttribute('role','dialog');o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px';var code=APP.toUpperCase().replace(/^([A-Z]+)(\d+)$/,'$1-$2');o.innerHTML='<div style="background:#fff;color:#0e1a2c;border-radius:16px;max-width:460px;width:100%;padding:20px;font:15px/1.55 system-ui,sans-serif"><b style="font-size:17px;color:#c2410c">Tài khoản riêng của chủ ứng dụng</b><p style="margin:10px 0">Mật khẩu và tài khoản quản trị là của riêng kỹ sư Ngô Nguyên Đạo, người dùng khác không đăng nhập được bằng mật khẩu này.</p><p style="margin:0 0 14px">Vui lòng mua bản đầy đủ để được cấp <b>mã kích hoạt mang email của riêng bạn</b>, rồi dán mã đó vào đây.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a href="'+HOME+'#mua='+code+'" style="background:#0f766e;color:#fff;border-radius:10px;padding:10px 14px;text-decoration:none;font-weight:700">Mua và đăng ký mã</a><a href="https://zalo.me/0946384126" target="_blank" rel="noopener" style="border:1px solid #ccd;border-radius:10px;padding:10px 14px;text-decoration:none;color:#0e1a2c">Zalo hỗ trợ</a><button type="button" style="border:1px solid #ccd;background:#fff;border-radius:10px;padding:10px 14px;cursor:pointer">Đóng</button></div></div>';o.querySelector('button').onclick=function(){o.remove()};o.onclick=function(e){if(e.target===o)o.remove()};document.body.appendChild(o)}catch(e){}}
+D.activate=function(code){var raw=String(code||'').trim();var go=function(c,warn){return verify(c).then(function(r){if(!r){if(warn&&raw&&(raw.indexOf('@')>=0||raw.length<60||/nnnamgimini5/i.test(raw)))warnOwn();return false}try{localStorage.setItem(r.pl.a==='*'?'dp_lic_all':KEY,r.code)}catch(e){}var ok=apply(r);window.dispatchEvent(new Event('dp-lic'));return ok})};
+ if(raw.indexOf('@')>0&&/\s/.test(raw))return ownerLogin(raw).then(function(c){if(c)return go(c,false);warnOwn();return false});
+ return go(raw,true)};
+D.label=function(){return D.admin?'quản trị · trọn đời':D.plan==='tron'?'trọn đời':(D.exp?'đến '+D.exp.split('-').reverse().join('/'):'')};
+var h=location.hash.match(/kh=([A-Za-z0-9_.-]+)/),saved=null;try{saved=localStorage.getItem(KEY)||localStorage.getItem('dp_lic_all')}catch(e){}
+D.ready=(h?D.activate(h[1]).then(function(ok){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(ok)setTimeout(function(){var t=document.getElementById('toast');if(t){t.textContent='Đã kích hoạt bản đầy đủ cho '+D.email;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},3500)}},600);return ok}):Promise.resolve(false))
+ .then(function(ok){if(ok||!saved)return ok;return verify(saved).then(function(r){if(r){apply(r);window.dispatchEvent(new Event('dp-lic'))}return D.ok})});
+window.addEventListener('hashchange',function(){var k=location.hash.match(/kh=([A-Za-z0-9_.-]+)/);if(k)D.activate(k[1]).then(function(ok){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}var t=document.getElementById('toast');if(t){t.textContent=ok?'Đã kích hoạt bản đầy đủ cho '+D.email:'Link kích hoạt không hợp lệ';t.classList.add('on');setTimeout(function(){t.classList.remove('on')},3500)}})});
+/* Thanh trạng thái ở đầu giao diện: đang dùng thử hay đã đăng ký */
+function loginBox(){try{var old=document.getElementById('dp-login');if(old)old.remove();var o=document.createElement('div');o.id='dp-login';o.setAttribute('role','dialog');o.style.cssText='position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px';
+ var inp='display:block;width:100%;box-sizing:border-box;margin:4px 0 10px;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font:16px system-ui,sans-serif;color:#0e1a2c;background:#fff';
+ var btn='width:100%;border:0;border-radius:10px;padding:12px;font:700 15px system-ui,sans-serif;color:#fff;cursor:pointer;background:';
+ o.innerHTML='<div style="background:#fff;color:#0e1a2c;border-radius:16px;max-width:440px;width:100%;max-height:92vh;overflow:auto;padding:18px 18px 14px;font:15px/1.5 system-ui,sans-serif">'+
+ '<b style="font-size:18px">🔑 Đăng nhập bản đầy đủ</b>'+
+ '<p style="margin:12px 0 4px;font-weight:700">Cách 1 · Dán mã kích hoạt</p><div style="font-size:13px;color:#475569">Mã được gửi qua Zalo/Telegram sau khi mua. Dán nguyên văn.</div>'+
+ '<textarea id="dp-l-code" rows="3" placeholder="Dán mã kích hoạt vào đây" style="'+inp+'resize:vertical"></textarea>'+
+ '<button type="button" id="dp-l-b1" style="'+btn+'#0f766e">Kích hoạt bằng mã</button>'+
+ '<p style="margin:16px 0 4px;font-weight:700">Cách 2 · Chủ ứng dụng (email + mật khẩu)</p>'+
+ '<input id="dp-l-mail" type="email" autocomplete="username" placeholder="Email" style="'+inp+'">'+
+ '<input id="dp-l-pw" type="password" autocomplete="current-password" placeholder="Mật khẩu" style="'+inp+'">'+
+ '<button type="button" id="dp-l-b2" style="'+btn+'#1d4ed8">Đăng nhập</button>'+
+ '<div id="dp-l-msg" style="min-height:22px;margin-top:10px;font-weight:600"></div>'+
+ '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><a href="'+HOME+'#mua='+APP.toUpperCase().replace(/^([A-Z]+)(\d+)$/,'$1-$2')+'" style="color:#9a3412;font-weight:700">Chưa có mã? Mua bản đầy đủ</a><span style="flex:1"></span><button type="button" id="dp-l-x" style="border:1px solid #ccd;background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer">Đóng</button></div></div>';
+ document.body.appendChild(o);var $=function(i){return document.getElementById(i)},msg=function(t,c){$('dp-l-msg').style.color=c;$('dp-l-msg').textContent=t};
+ var done=function(ok){if(ok){msg('✅ Đã kích hoạt cho '+D.email,'#15803d');setTimeout(function(){o.remove();location.reload()},1200)}else msg(D.expired?'⛔ Mã đã hết hạn':'❌ Không đúng. Kiểm tra lại.','#b91c1c')};
+ $('dp-l-b1').onclick=function(){var v=$('dp-l-code').value.trim();if(!v){msg('Dán mã vào ô trên','#b91c1c');return}msg('Đang kiểm tra…','#475569');D.activate(v).then(done)};
+ $('dp-l-b2').onclick=function(){var e=$('dp-l-mail').value.trim(),w=$('dp-l-pw').value;if(!e||!w){msg('Nhập đủ email và mật khẩu','#b91c1c');return}msg('Đang kiểm tra với máy chủ…','#475569');D.activate(e+' '+w).then(done)};
+ $('dp-l-x').onclick=function(){o.remove()};o.onclick=function(ev){if(ev.target===o)o.remove()}}catch(e){}}
+D.loginBox=loginBox;
+function bar(){try{if(!document.body)return;var b=document.getElementById('dp-bar');if(!b){b=document.createElement('div');b.id='dp-bar';b.setAttribute('role','status');document.body.insertBefore(b,document.body.firstChild)}
+ var code=APP.toUpperCase().replace(/^([A-Z]+)(\d+)$/,'$1-$2'),st;
+ var base='display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;padding:7px 12px;font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;position:relative;z-index:50;';
+ if(D.ok){var who=D.admin?'Quản trị · trọn đời':(D.plan==='tron'?'Bản trọn đời':'Bản 1 năm'+(D.exp?' · đến '+D.exp.split('-').reverse().join('/'):''));
+  b.style.cssText=base+'background:#dcfce7;color:#14532d;border-bottom:1px solid #86efac';
+  b.innerHTML='<span>✅ <b>Đã đăng ký</b> · '+who+'</span><span style="opacity:.8">'+String(D.email).replace(/[<>&"]/g,'')+'</span>'}
+ else if(D.expired){b.style.cssText=base+'background:#fee2e2;color:#7f1d1d;border-bottom:1px solid #fca5a5';
+  b.innerHTML='<span>⛔ <b>Mã đã hết hạn</b> · đang dùng như bản thử</span><a href="https://zalo.me/0946384126" target="_blank" rel="noopener" style="color:inherit;font-weight:800">Gia hạn qua Zalo</a><a href="#" onclick="DPL.loginBox();return false" style="background:#fff;color:#0f172a;border:1px solid currentColor;border-radius:999px;padding:3px 12px;text-decoration:none;font-weight:800">🔑 Đăng nhập</a>'}
+ else{b.style.cssText=base+'background:#fef3c7;color:#78350f;border-bottom:1px solid #fcd34d';
+  b.innerHTML='<span>🧪 <b>Đang dùng thử</b> · một số tính năng bị giới hạn</span><a href="'+HOME+'#mua='+code+'" style="color:#9a3412;font-weight:800">Mua bản đầy đủ</a><a href="#" onclick="DPL.loginBox();return false" style="background:#fff;color:#0f172a;border:1px solid currentColor;border-radius:999px;padding:3px 12px;text-decoration:none;font-weight:800">🔑 Đăng nhập</a>'}
+}catch(e){}}
+window.addEventListener('dp-lic',bar);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){D.ready.then(bar,bar)});else D.ready.then(bar,bar);
+/* Ghi tên người mua lên PDF và Excel xuất ra */
+function stamp(){return 'Bản quyền cấp cho: '+D.email+' · '+APP.toUpperCase()+' · Đạo Pro'}
+var _h;Object.defineProperty(window,'html2canvas',{configurable:true,get:function(){return _h},set:function(f){_h=typeof f!=='function'?f:function(el,o){try{if(D.ok&&el&&el.appendChild&&!el.querySelector('.dp-stamp')){var s=document.createElement('div');s.className='dp-stamp';s.textContent=stamp();s.style.cssText='position:absolute;left:0;right:0;bottom:10px;text-align:center;font:11px Arial,sans-serif;color:#777;pointer-events:none';if(getComputedStyle(el).position==='static')el.style.position='relative';el.appendChild(s);var r=f.apply(this,arguments);if(r&&r.then)r.then(function(){s.remove()},function(){s.remove()});return r}}catch(e){}return f.apply(this,arguments)}}});
+var _x;Object.defineProperty(window,'XLSX',{configurable:true,get:function(){try{if(_x&&_x.write&&!_x.__dp){var w=_x.write;_x.write=function(wb){try{if(D.ok&&wb&&wb.SheetNames&&wb.SheetNames.indexOf('BanQuyen')<0)_x.utils.book_append_sheet(wb,_x.utils.aoa_to_sheet([['Bản quyền cấp cho',D.email],['Ứng dụng',APP.toUpperCase()],['Gói',D.plan==='tron'?'Trọn đời':'Theo năm'],['Ngày cấp',D.issued],['Đạo Pro Apps',HOME]]),'BanQuyen')}catch(e){}return w.apply(this,arguments)};_x.__dp=1}}catch(e){}return _x},set:function(v){_x=v}});
+})();
+</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TL-12 · GV.AI.Tiếng Anh 8</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c2410c">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Anh 8">
+
+<style>
+:root{--bg:#eef2ff;--card:#fff;--fg:#1e293b;--mut:#64748b;--acc:#4f46e5;--acc2:#6366f1;--acc-fg:#fff;--em:#10b981;--em2:#059669;--rose:#e11d48;--amber:#f59e0b;--gold:#d6b25a;--line:#e2e8f0;--shadow:0 6px 22px rgba(79,70,229,.14);--board:#14532d;--chalk:#f0fdf4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:var(--bg);line-height:1.5;font-size:16px;min-height:100vh;padding-bottom:84px;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'><g fill='%236366f1' fill-opacity='.08' font-family='Georgia,serif' font-weight='700'><text x='14' y='60' font-size='40'>Aa</text><text x='140' y='120' font-size='30'>abc</text><text x='40' y='200' font-size='26'>ABC</text><text x='170' y='230' font-size='36'>Bb</text><text x='110' y='40' font-size='22'>?!</text></g></svg>")}
+.hide{display:none!important}
+button{font:inherit;cursor:pointer}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#312e81,#4f46e5 60%,#059669);color:#fff;box-shadow:0 3px 14px rgba(49,46,129,.35)}
+.hrow{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.logo{width:38px;height:38px;border-radius:12px;background:#fff;color:var(--acc);display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.ttl{flex:1;min-width:0}.ttl b{display:block;font-size:17px;letter-spacing:.2px}.ttl span{font-size:12px;opacity:.88}
+.vbtn{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 11px;font-size:12px}
+nav.tabs{display:flex;gap:4px;padding:0 8px 8px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:12px;padding:9px 12px;font-size:13.5px;white-space:nowrap;transition:.25s}
+.tab.on{background:#fff;color:var(--acc);font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+main{max-width:980px;margin:0 auto;padding:14px}
+.view{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{margin:6px 0 10px;font-size:20px}h3{margin:14px 0 8px;font-size:17px}
+.card{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow);margin-bottom:14px;border:1px solid #e0e7ff}
+.small{font-size:13px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--acc);background:#fff;color:var(--acc);border-radius:12px;padding:10px 14px;font-weight:600;transition:.2s;min-height:42px}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--acc);color:#fff}.btn.em{background:var(--em2);border-color:var(--em2);color:#fff}.btn.sm{padding:6px 10px;min-height:34px;font-size:13px}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+input[type=number],input[type=text],select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;color:var(--fg);width:100%}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}
+.p-alg{background:#e0e7ff;color:#3730a3}.p-geo{background:#d1fae5;color:#065f46}.p-sta{background:#fef3c7;color:#92400e}
+.bar{height:10px;border-radius:99px;background:#e2e8f0;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--em));border-radius:99px;transition:width .6s}
+.grid3{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+/* dashboard */
+.hero{background:linear-gradient(135deg,#4338ca,#6366f1 55%,#10b981);color:#fff;border-radius:20px;padding:16px;margin-bottom:14px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow)}
+.hero .tchr{width:78px;flex:none}
+.hero b{font-size:18px}.hero p{margin:4px 0 8px;font-size:14px;opacity:.95}
+.strand .big{font-size:26px;font-weight:800}
+.chap{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;background:#fff}
+.chap>button{width:100%;text-align:left;background:#fff;border:0;padding:12px;display:flex;gap:10px;align-items:center}
+.chap .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:20px;flex:none;background:#eef2ff}
+.chap .meta{flex:1;min-width:0}.chap .meta b{display:block;font-size:15px}
+.lessons{padding:0 12px 10px;display:none}.chap.open .lessons{display:block}
+.les{display:flex;gap:10px;align-items:center;padding:9px 6px;border-top:1px dashed var(--line)}
+.les .n{width:30px;height:30px;border-radius:50%;background:#e0e7ff;color:var(--acc);display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.les.done .n{background:var(--em);color:#fff}
+.les .t{flex:1;min-width:0;font-size:14.5px}
+.soon{font-size:11px;color:var(--mut);background:#f1f5f9;border-radius:99px;padding:2px 8px}
+/* flashcards */
+.fc{perspective:900px;height:230px;cursor:pointer;margin-bottom:12px}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:14px;overflow:auto;display:flex;flex-direction:column;justify-content:center;border:1px solid #c7d2fe}
+.fc .front{background:linear-gradient(135deg,#eef2ff,#fff)}.fc .back{background:linear-gradient(135deg,#ecfdf5,#fff);transform:rotateY(180deg)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+/* lesson player */
+.stage{background:#fff;border-radius:18px;border:1px solid #c7d2fe;box-shadow:var(--shadow);overflow:hidden;margin-bottom:10px;position:relative}
+.stage svg.fig{display:block;width:100%;height:auto;background:#fdfdff}
+.fig .it{animation:pop .7s ease both}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+.fig .draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:dr 1.6s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.teach{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.teach .tchr{width:74px;flex:none}
+.bubble{position:relative;background:#fff;border:1.5px solid #a5b4fc;border-radius:16px;padding:10px 12px;font-size:15.5px;flex:1;min-height:70px;box-shadow:0 3px 10px rgba(79,70,229,.1)}
+.bubble:before{content:"";position:absolute;left:-8px;top:22px;width:14px;height:14px;background:#fff;border-left:1.5px solid #a5b4fc;border-bottom:1.5px solid #a5b4fc;transform:rotate(45deg)}
+.board{background:var(--board);color:var(--chalk);border-radius:14px;border:6px solid #92400e;padding:12px 14px;min-height:120px;font-size:16px;box-shadow:inset 0 0 22px rgba(0,0,0,.4)}
+.board .ln{margin:5px 0;animation:chalk .7s ease both}
+.board .ln.h{color:#fde68a;font-weight:700;font-size:17px}.board .ln.k{color:#a7f3d0}.board .ln.w{color:#fecaca}
+@keyframes chalk{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.board .katex{color:inherit}
+.ctrl{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.ctrl .btn{min-width:46px}
+.dots{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.dots i{width:12px;height:12px;border-radius:50%;background:#cbd5e1;display:block;cursor:pointer}.dots i.on{background:var(--acc)}.dots i.cur{background:var(--em);transform:scale(1.35)}
+.tchr .mouth{transform-origin:50% 50%}
+.speaking .mouth{animation:talk .28s ease-in-out infinite}
+@keyframes talk{50%{transform:scaleY(2.1)}}
+.speaking .tchr-svg{animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2px)}}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0}
+.opt.ok{background:#d1fae5;border-color:var(--em2)}.opt.bad{background:#ffe4e6;border-color:var(--rose)}
+.why{background:#fef9c3;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:14px}
+/* lab */
+.cv{width:100%;border-radius:14px;border:1px solid #c7d2fe;background:#fff;touch-action:none;display:block}
+.sl{display:grid;grid-template-columns:34px 1fr 54px;gap:8px;align-items:center;margin:6px 0}
+.sl b{font-size:17px;color:var(--acc)}.sl span{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.info{background:#f8fafc;border-radius:12px;padding:10px;font-size:14.5px;margin-top:8px}
+table.sg{border-collapse:collapse;width:100%;font-size:14px;text-align:center}
+table.sg td,table.sg th{border:1px solid #cbd5e1;padding:5px}
+.ineq{display:grid;grid-template-columns:repeat(3,1fr) 62px;gap:6px;margin:5px 0;align-items:center}
+/* polya */
+.step{border-left:5px solid var(--acc2);background:#fff;border-radius:0 14px 14px 0;padding:10px 12px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.step.s2{border-color:var(--amber)}.step.s3{border-color:var(--em)}.step.s4{border-color:#a855f7}
+.step h4{margin:0 0 4px;font-size:15px}
+.lock{filter:blur(5px);user-select:none}
+/* exam */
+.timer{position:sticky;top:112px;z-index:9;background:#1e1b4b;color:#fff;border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.q{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;border:1px solid var(--line)}
+.q .qn{font-weight:700;color:var(--acc);margin-bottom:4px}
+.tf{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;margin:6px 0;font-size:15px}
+.tfb{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:13px;min-width:48px}
+.tfb.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tfb.ok{background:var(--em2);color:#fff;border-color:var(--em2)}.tfb.bad{background:var(--rose);color:#fff;border-color:var(--rose)}
+.score{font-size:40px;font-weight:800;color:var(--acc)}
+.fbk{background:linear-gradient(135deg,#ecfdf5,#eef2ff);border-radius:14px;padding:12px;margin:10px 0;display:flex;gap:10px}
+/* modal / toast */
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.modal>div{background:#fff;width:min(560px,100%);max-height:86vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px;animation:fade .3s}
+.toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 14px;border-radius:12px;font-size:14px;z-index:70;max-width:90vw;animation:fade .25s}
+.spin{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;z-index:30;pointer-events:none;border:2px solid var(--gold,#d6b25a);background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25);animation:spin 9s linear infinite}
+.spin img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}.fig .draw,.fig .it,.board .ln{animation:none;stroke-dashoffset:0;opacity:1}.speaking .mouth,.speaking .tchr-svg{animation:none}}
+@media(min-width:760px){.lessonwrap{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}.fc{height:260px}}
+/* ===== Tiếng Anh ===== */
+.en{color:#4338ca;font-weight:600;border-bottom:1.5px dotted #818cf8;cursor:pointer}
+.board .en{color:#fde68a;border-color:#fde68a}
+.p-voc{background:#fce7f3;color:#9d174d}.p-gram{background:#e0e7ff;color:#3730a3}.p-skill{background:#d1fae5;color:#065f46}.p-phon{background:#fef3c7;color:#92400e}
+.stage .vis{padding:14px;min-height:230px;background:linear-gradient(180deg,#fdfdff,#eef2ff)}
+.vis .ttl2{font-weight:700;color:#4338ca;margin-bottom:8px;text-align:center}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+.vc{background:#fff;border:1.5px solid #c7d2fe;border-radius:14px;padding:8px 6px;text-align:center;animation:pop .6s ease both;cursor:pointer}
+.vc .e{font-size:34px;line-height:1.1}.vc .w{font-weight:700;color:#3730a3;font-size:16px}.vc .p{font-size:12.5px;color:#64748b}.vc .m{font-size:13px;color:#065f46}
+.vtb{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;border-radius:10px;overflow:hidden}
+.vtb th{background:#4338ca;color:#fff;padding:6px;font-size:13px}.vtb td{border:1px solid #e2e8f0;padding:6px 8px;text-align:center;animation:pop .6s ease both}
+.fm{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:8px 0}
+.fm .ch{padding:8px 12px;border-radius:12px;font-weight:700;animation:pop .6s ease both}.fm .pl{font-weight:800;color:#64748b}
+.ch.s{background:#dbeafe;color:#1e40af}.ch.v{background:#fee2e2;color:#991b1b}.ch.a{background:#fef3c7;color:#92400e}.ch.o{background:#d1fae5;color:#065f46}.ch.n{background:#f1f5f9;color:#334155}
+.exb{background:#fff;border-left:5px solid #10b981;border-radius:0 12px 12px 0;padding:8px 12px;margin:6px 0;animation:pop .7s ease both}
+.dl{display:flex;flex-direction:column;gap:6px}.dl .m{max-width:88%;padding:8px 12px;border-radius:14px;animation:pop .6s ease both}
+.dl .a{background:#dbeafe;align-self:flex-start}.dl .b{background:#d1fae5;align-self:flex-end}.dl small{display:block;color:#64748b;font-size:12px}
+.tl{position:relative;height:96px;margin:14px 6px}.tl .ln0{position:absolute;left:0;right:0;top:46px;height:4px;background:#cbd5e1;border-radius:4px}
+.tl .zp{position:absolute;left:0;width:46%;top:38px;height:20px;background:rgba(244,63,94,.28);border-radius:8px;animation:pop .8s ease both}
+.tl .nw{position:absolute;left:46%;top:30px;width:4px;height:36px;background:#4338ca}.tl .lb{position:absolute;font-size:12.5px;color:#334155}
+.big1{font-size:56px;text-align:center}.cap1{text-align:center;font-size:17px;font-weight:600;color:#334155;margin-top:6px}
+.passage{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.65;margin-bottom:8px}
+.tphoto{border-radius:50%;overflow:hidden;aspect-ratio:1;border:3px solid #d6b25a;background:#fff;box-shadow:0 0 0 0 rgba(99,102,241,.0)}
+.tphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.speaking .tphoto{animation:glow 1.1s ease-in-out infinite}.beat .tphoto{transform:scale(1.045);box-shadow:0 0 0 5px rgba(250,204,21,.55)}
+.tphoto{transition:transform .12s,box-shadow .12s}
+@keyframes glow{50%{box-shadow:0 0 14px 4px rgba(250,204,21,.55)}}
+.ok2{color:#059669;font-weight:700}.bad2{color:#e11d48;font-weight:700}
+.irr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.vc,.vtb td,.fm .ch,.exb,.dl .m,.tl .zp{animation:none}.speaking .tphoto{animation:none}}
+
+.mz{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:31}
+.mzb{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:var(--card);color:var(--acc);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);position:relative}
+.mzb svg{width:22px;height:22px}
+.mzb .eq{position:absolute;right:-4px;top:-4px;display:none;gap:2px;align-items:flex-end;height:14px;background:var(--acc);padding:2px 3px;border-radius:6px}
+.mzb.on .eq{display:flex}.mzb .eq i{display:block;width:2px;background:var(--acc-fg);height:4px;animation:eq .8s ease-in-out infinite}
+.mzb .eq i:nth-child(2){animation-delay:.2s}.mzb .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:10px}}
+.mzp{position:absolute;left:0;bottom:56px;width:min(300px,calc(100vw - 32px));background:var(--card);border:1.5px solid var(--fg);padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+.mzp[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.mzb .eq i{animation:none}}
+</style></head><body>
+<header class="top"><div class="hrow"><div class="logo">GV</div><div class="ttl"><b>GV.AI.Tiếng Anh 8</b><span>Tiếng Anh 8 · Friends Plus</span></div><button class="vbtn" id="vbtn" type="button">v1</button></div>
+<nav class="tabs"><button class="tab on" data-v="home" type="button">📚 Học bài</button><button class="tab" data-v="lab" type="button">🧪 Phòng Lab</button><button class="tab" data-v="polya" type="button">💡 Gia sư</button><button class="tab" data-v="exam" type="button">📝 Luyện thi</button></nav></header>
+<main><div id="view" class="view"></div></main>
+
+<script>
+/* ===== GV.Tiếng Anh.10 · engine ===== */
+const r=String.raw;
+const VER="1.1.0";const APP={code:"GV.AI.Tiếng Anh 8",grade:8,book:"Friends Plus"};
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let ST=Object.assign({done:{},quiz:{},know:{},voice:true,rate:1,vname:"",exam:null,packs:[],photo:"",tmode:"cartoon",irr:{best:0}},LS.get("e8p",{}));
+const save=()=>LS.set("e8p",ST);
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+/* {English} = từ tiếng Anh bấm để nghe; «English» trong lời giảng = đọc bằng giọng Anh */
+function M(s){return esc(s).replace(/\{([^}]+)\}/g,(_,t)=>`<span class="en" data-s="${t}">${t}</span>`)}
+function BUB(s){return esc(s).replace(/«([^»]*)»/g,(_,t)=>`<span class="en" data-s="${t}">${t}</span>`)}
+
+/* ---------- Giáo viên ---------- */
+function teacherSVG(){return `<svg class="tchr-svg" viewBox="0 0 100 112" aria-hidden="true">
+<ellipse cx="50" cy="34" rx="31" ry="28" fill="#7c2d12"/><circle cx="50" cy="10" r="11" fill="#7c2d12"/>
+<path d="M14 112Q16 72 50 68Q84 72 86 112Z" fill="#db2777"/><path d="M38 68Q50 84 62 68" fill="#fff"/><rect x="43" y="56" width="14" height="14" rx="5" fill="#f5c9a0"/>
+<ellipse cx="50" cy="44" rx="22" ry="25" fill="#fcd9b6"/>
+<path d="M27 40Q30 18 50 19Q70 18 73 40Q62 28 50 30Q38 28 27 40Z" fill="#7c2d12"/>
+<circle cx="41" cy="45" r="2.6" fill="#1e293b"/><circle cx="59" cy="45" r="2.6" fill="#1e293b"/>
+<g fill="none" stroke="#475569" stroke-width="1.6"><circle cx="41" cy="45" r="7.5"/><circle cx="59" cy="45" r="7.5"/><path d="M48.5 45h3"/></g>
+<circle cx="34" cy="54" r="3.4" fill="#fda4af" opacity=".6"/><circle cx="66" cy="54" r="3.4" fill="#fda4af" opacity=".6"/>
+<ellipse class="mouth" cx="50" cy="58" rx="5" ry="2" fill="#9f1239"/></svg>`}
+function teacherHTML(){return (ST.tmode==="photo"&&ST.photo)?`<div class="tchr tphoto"><img alt="" src="${ST.photo}"></div>`:`<div class="tchr">${teacherSVG()}</div>`}
+function refreshTeacher(){$$(".tchr").forEach(e=>{const d=document.createElement("div");d.innerHTML=teacherHTML();e.replaceWith(d.firstChild)})}
+function setPhoto(f){const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=256;const s=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/4>0?(im.height-s)/4:0,s,s,0,0,256,256);
+ ST.photo=c.toDataURL("image/jpeg",.82);ST.tmode="photo";save();toast("Đã đặt ảnh giáo viên");refreshTeacher()};im.onerror=()=>toast("Không đọc được ảnh này");im.src=rd.result};rd.readAsDataURL(f)}
+function openTeacher(){const d=document.createElement("div");d.className="modal";
+ d.innerHTML=`<div><h3>👩‍🏫 Giáo viên của em</h3><div class="small">Chọn cô giáo hoạt hình (miệng nhép theo lời giảng) hoặc tải ảnh giáo viên của riêng em. Ảnh được giữ nguyên, viền sáng nhịp theo giọng đọc; app không vẽ hay làm biến dạng khuôn mặt. Ảnh chỉ lưu trong trình duyệt này.</div>
+ <div class="row" style="margin:12px 0"><div style="width:80px">${(ST.tmode==="photo"&&ST.photo)?`<div class="tphoto"><img alt="" src="${ST.photo}"></div>`:`<div>${teacherSVG()}</div>`}</div>
+ <div class="row" style="flex:1"><label class="btn pri" for="tfile">📷 Tải ảnh giáo viên</label><input type="file" id="tfile" accept="image/*" hidden>
+ <button class="btn" id="tcar">🎨 Dùng cô hoạt hình</button>${ST.photo?`<button class="btn" id="tuse">🖼 Dùng ảnh đã tải</button><button class="btn sm" id="tdel">🗑 Xóa ảnh</button>`:""}</div></div><button class="btn sm" id="tclose">Đóng</button></div>`;
+ document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.remove()};$("#tclose",d).onclick=()=>d.remove();
+ $("#tfile",d).onchange=e=>{const f=e.target.files[0];if(f){setPhoto(f);d.remove()}};
+ $("#tcar",d).onclick=()=>{ST.tmode="cartoon";save();refreshTeacher();d.remove();toast("Đã chọn cô hoạt hình")};
+ const u=$("#tuse",d);if(u)u.onclick=()=>{ST.tmode="photo";save();refreshTeacher();d.remove()};
+ const x=$("#tdel",d);if(x)x.onclick=()=>{ST.photo="";ST.tmode="cartoon";save();refreshTeacher();d.remove();toast("Đã xóa ảnh")}}
+
+/* ---------- Hình minh họa (HTML) ---------- */
+const CD=(items,t)=>({k:"cards",items,t});            /* [emoji, word, ipa, nghĩa] */
+const TB=(head,rows,t)=>({k:"table",head,rows,t});
+const FM=(parts,ex,t)=>({k:"formula",parts,ex,t});     /* parts: [text, class] hoặc "+" */
+const DL=(lines,t)=>({k:"dialog",lines,t});            /* [A|B, English, Việt] */
+const TL=(label,ex,t)=>({k:"tline",label,ex,t});
+const BIG=(e,s,t)=>({k:"big",e,s,t});
+const EXS=(list,t)=>({k:"exlist",list,t});
+function figHTML(f){if(!f)return"";let h=`<div class="vis">${f.t?`<div class="ttl2">${M(f.t)}</div>`:""}`,n=0;const dl=()=>`style="animation-delay:${(n++*.18).toFixed(2)}s"`;
+ switch(f.k){
+ case"cards":h+=`<div class="vgrid">`+f.items.map(([e,w,p,m])=>`<div class="vc en" data-s="${esc(w)}" ${dl()}><div class="e">${e}</div><div class="w">${esc(w)}</div><div class="p">${esc(p||"")}</div><div class="m">${esc(m||"")}</div></div>`).join("")+`</div>`;break;
+ case"table":h+=`<table class="vtb"><tr>${f.head.map(x=>`<th>${M(x)}</th>`).join("")}</tr>`+f.rows.map(r=>`<tr>${r.map(c=>`<td ${dl()}>${M(c)}</td>`).join("")}</tr>`).join("")+`</table>`;break;
+ case"formula":h+=`<div class="fm">`+f.parts.map(p=>p==="+"?`<span class="pl">+</span>`:`<span class="ch ${p[1]||"n"}" ${dl()}>${M(p[0])}</span>`).join("")+`</div>`+(f.ex||[]).map(x=>`<div class="exb" ${dl()}>${M(x)}</div>`).join("");break;
+ case"dialog":h+=`<div class="dl">`+f.lines.map(([w,en,vi])=>`<div class="m ${w==="A"?"a":"b"}" ${dl()}><span class="en" data-s="${esc(en)}">${esc(en)}</span>${vi?`<small>${esc(vi)}</small>`:""}</div>`).join("")+`</div>`;break;
+ case"tline":h+=`<div class="tl"><div class="ln0"></div><div class="zp"></div><div class="nw"></div><div class="lb" style="left:0;top:8px">PAST · quá khứ</div><div class="lb" style="left:41%;top:68px">NOW · hiện tại</div><div class="lb" style="right:0;top:8px">FUTURE</div></div><div class="cap1" style="font-size:14px">${M(f.label)}</div>`+(f.ex?`<div class="exb">${M(f.ex)}</div>`:"");break;
+ case"big":h+=`<div class="big1">${f.e}</div><div class="cap1">${M(f.s)}</div>`;break;
+ case"exlist":h+=(f.list||[]).map(x=>`<div class="exb" ${dl()}>${M(x)}</div>`).join("");break;
+ case"passage":h+=`<div class="passage">${M(f.s)}</div>`;break}
+ return h+`</div>`}
+const PS=(s,t)=>({k:"passage",s,t});
+const sc=(say,b,fig,o)=>Object.assign({say,b:b||[],fig},o||{});
+const LESSONS={},CARDS=[];
+function LES(id,u,t,s,scenes,quiz){LESSONS[id]={id,u,t,s,scenes,quiz}}
+
+/* ---------- Giọng đọc: tiếng Việt + tiếng Anh ---------- */
+const TTS={vi:null,en:null,
+ init(){if(!("speechSynthesis"in window))return;const f=()=>{const all=speechSynthesis.getVoices();
+  const pick=(re,pref)=>{const l=all.filter(v=>re.test(v.lang));return l.find(v=>v.name===pref)||l.find(v=>/female|nữ|linh|mai|hoai|hoài|samantha|zira|jenny|aria|google/i.test(v.name))||l[0]||null};
+  TTS.vi=pick(/^vi/i,ST.vname);TTS.en=pick(/^en[-_](US|GB)/i,"")||pick(/^en/i,"")};f();speechSynthesis.onvoiceschanged=f},
+ ok(){return ST.voice&&(TTS.vi||TTS.en)},
+ stop(){try{speechSynthesis.cancel()}catch(e){}},
+ beat(){const t=$("#teach");if(t){t.classList.add("beat");setTimeout(()=>t.classList.remove("beat"),140)}},
+ speak(text,done,rate){if(!TTS.ok())return false;TTS.stop();
+  const q=[];text.split(/(«[^»]*»)/).forEach(p=>{if(!p.trim())return;if(p[0]==="«")q.push({t:p.slice(1,-1),l:"en"});else(p.match(/[^.!?…]+[.!?…]*/g)||[p]).forEach(x=>{if(x.trim())q.push({t:x.trim(),l:"vi"})})});
+  let i=0,fin=false;const end=()=>{if(fin)return;fin=true;clearTimeout(wd);done()};const wd=setTimeout(end,text.length*110/rate+6000);
+  const step=()=>{if(fin)return;if(i>=q.length)return end();const it=q[i++];const v=it.l==="en"?TTS.en:TTS.vi;
+   if(!v){setTimeout(step,Math.max(300,it.t.length*(it.l==="vi"?55:80)/rate));return}
+   const u=new SpeechSynthesisUtterance(it.t);u.lang=it.l==="en"?"en-US":"vi-VN";u.voice=v;u.rate=it.l==="en"?rate*.9:rate;u.pitch=1.05;u.onboundary=TTS.beat;u.onend=step;u.onerror=step;speechSynthesis.speak(u)};
+  step();return true},
+ say(t,lang){if(!(lang==="vi"?TTS.vi:TTS.en)){toast(lang==="vi"?"Máy chưa có giọng tiếng Việt":"Máy chưa có giọng tiếng Anh");return false}
+  TTS.stop();const u=new SpeechSynthesisUtterance(t);u.lang=lang==="vi"?"vi-VN":"en-US";u.voice=lang==="vi"?TTS.vi:TTS.en;u.rate=.88;u.onboundary=TTS.beat;speechSynthesis.speak(u);return true}};
+function sayEn(t){if(LP&&LP.playing)pauseLesson();TTS.say(t,"en")}
+document.addEventListener("click",e=>{const n=e.target.closest&&e.target.closest(".en[data-s]");if(n)sayEn(n.dataset.s)});
+
+/* ---------- Giáo trình (Friends Global 10 - Chân trời sáng tạo) ---------- */
+const UNITS=[
+{id:0,t:"Starter Unit",vi:"Ôn tập mở đầu",ic:"👋",L:[],info:"Vocabulary: Routines · Grammar: Present simple, present continuous; past simple, subject and object questions"},
+{id:1,t:"Unit 1 · Fads and Fashions",vi:"Cơn sốt và thời trang",ic:"🛹",L:[["u1a","Vocabulary: Popular interests","voc"],["u1b","Reading: Crazes","skill"],["u1c","Grammar: used to","gram"],["u1d","Vocabulary & Listening: Fashion","voc"],["u1e","Grammar: Past continuous; past simple and past continuous","gram"],["u1f","Speaking: Expressing preferences","skill"]]},
+{id:2,t:"Unit 2 · Sensations",vi:"Các giác quan",ic:"👂",L:[]},
+{id:3,t:"Unit 3 · Adventure",vi:"Phiêu lưu",ic:"🧗",L:[],info:"Vocabulary: Natural features · Grammar: Present perfect simple and continuous · Vocabulary & Listening: Extreme adventures"},
+{id:4,t:"Unit 4 · Material world",vi:"Thế giới vật chất",ic:"🧱",L:[]},
+{id:5,t:"Unit 5 · Years ahead",vi:"Những năm tới",ic:"🔮",L:[]},
+{id:6,t:"Unit 6 · Learn",vi:"Học tập",ic:"📚",L:[]},
+{id:7,t:"Unit 7 · Big ideas",vi:"Ý tưởng lớn",ic:"💡",L:[]},
+{id:8,t:"Unit 8 · On screen",vi:"Trên màn ảnh",ic:"🎬",L:[]}];
+const STRAND={voc:["Từ vựng","p-voc"],gram:["Ngữ pháp","p-gram"],skill:["Nghe · Nói · Đọc · Viết","p-skill"]};
+const SRC="https://loigiaihay.com/tieng-anh-8-friends-plus-c1415.html";
+const CURR={book:"Tiếng Anh 8 · Friends Plus (bộ Chân trời sáng tạo, NXB Giáo dục Việt Nam)",note:"Mục lục: Starter Unit, Unit 1 Fads and Fashions, Unit 2 Sensations, Unit 3 Adventure, Unit 4 Material world, Unit 5 Years ahead, Unit 6 Learn, Unit 7 Big ideas, Unit 8 On screen. Bài giảng do Tèo biên soạn lại theo chủ điểm và điểm ngữ pháp, không chép nguyên văn sách. Hiện đã dạy Unit 1 (6 bài) và Unit 2–8 (mỗi Unit 3 bài: từ vựng, ngữ pháp, kỹ năng).",src:SRC};
+
+/* ---------- Giao diện chung ---------- */
+let VIEW="home",LP=null;
+function go(v,arg){stopLesson();VIEW=v;$$(".tab").forEach(b=>b.classList.toggle("on",b.dataset.v===(v==="lesson"?"home":v)));const el=$("#view");el.innerHTML="";el.className="view";void el.offsetWidth;
+ ({home:viewHome,lesson:viewLesson,lab:viewLab,polya:viewTutor,exam:viewExam})[v](el,arg);window.scrollTo({top:0})}
+const barPct=(a,b)=>b?Math.round(a*100/b):0;
+
+/* ---------- Trang chủ ---------- */
+let CARDF="all",CARDI=0;
+function viewHome(el){
+ const stat={voc:[0,0],gram:[0,0],skill:[0,0]};UNITS.forEach(u=>u.L.forEach(([id,,s])=>{if(LESSONS[id]){stat[s][1]++;if(ST.done[id])stat[s][0]++}}));
+ const tot=Object.values(stat).reduce((a,b)=>a+b[0],0),all=Object.values(stat).reduce((a,b)=>a+b[1],0);
+ let h=`<div class="hero">${teacherHTML()}<div><b>Hello! Cô là giáo viên Tiếng Anh của em!</b><p>Mỗi bài cô vừa nói tiếng Việt, vừa đọc mẫu tiếng Anh, có hình minh họa và bảng ghi chép như trên lớp. Bấm vào từ tiếng Anh bất kỳ để nghe cô đọc. Đã học ${tot}/${all} bài giảng có sẵn.</p>
+ <div class="row"><button class="btn sm" style="color:#4338ca" onclick="nextLesson()">▶ Học bài tiếp theo</button><button class="btn sm" style="color:#4338ca" onclick="openTeacher()">📷 Đổi giáo viên</button></div></div></div>`;
+ h+=`<div class="card"><b>📖 Giáo trình cô đang dạy</b><div class="small" style="margin-top:4px">${esc(CURR.book)}. ${esc(CURR.note)} Mục lục tham chiếu: <a href="${CURR.src}" target="_blank" rel="noopener">xem tại đây</a>.</div></div>`;
+ h+=`<div class="grid3">`+Object.keys(STRAND).map(k=>{const[a,b]=stat[k];return `<div class="card strand"><span class="pill ${STRAND[k][1]}">${STRAND[k][0]}</span><div class="big">${a}/${b} <span class="small">bài đã học</span></div><div class="bar"><i style="width:${barPct(a,b)}%"></i></div></div>`}).join("")+`</div>`;
+ h+=`<h2>📚 Lộ trình sách Friends Plus 8 (Chân trời sáng tạo)</h2><div class="small" style="margin-bottom:8px">Unit 1 đã có bài giảng đầy đủ. Các Unit còn lại sắp có; tên Unit và chủ điểm theo mục lục sách (<a href="${SRC}" target="_blank" rel="noopener">xem mục lục</a>).</div>`;
+ h+=UNITS.map(u=>`<div class="chap ${u.id===1?"open":""}"><button onclick="this.parentNode.classList.toggle('open')"><span class="ic">${u.ic}</span><span class="meta"><b>${u.t}</b><span class="small">${u.vi}${u.L.length?"":" · sắp có"}</span></span><span>▾</span></button><div class="lessons">`+
+  (u.L.length?u.L.map(([id,t,s],i)=>`<div class="les ${ST.done[id]?"done":""}"><span class="n">${ST.done[id]?"✓":u.id+"."+(i+1)}</span><span class="t">${esc(t)}<br><span class="pill ${STRAND[s][1]}">${STRAND[s][0]}</span></span>${LESSONS[id]?`<button class="btn pri sm" onclick="go('lesson','${id}')">▶ Học</button>`:`<span class="soon">Sắp có</span>`}</div>`).join(""):`<div class="small" style="padding:8px 4px">${u.info?"Chủ điểm theo sách: "+esc(u.info):"Bài giảng cho Unit này sắp có."}</div>`)+`</div></div>`).join("");
+ h+=`<h2>🗂️ Thẻ ghi nhớ</h2><div class="chips" id="cchips"><button class="chip on" data-c="all">Tất cả</button><button class="chip" data-c="voc">Từ vựng</button><button class="chip" data-c="gram">Ngữ pháp</button></div><div id="cardbox"></div>`;
+ el.innerHTML=h;$$("#cchips .chip").forEach(b=>b.onclick=()=>{CARDF=b.dataset.c;CARDI=0;$$("#cchips .chip").forEach(x=>x.classList.toggle("on",x===b));drawCard()});drawCard()}
+function nextLesson(){for(const u of UNITS)for(const[id]of u.L)if(LESSONS[id]&&!ST.done[id])return go("lesson",id);toast("Em đã học hết các bài hiện có. Sang phần Luyện thi nhé!");go("exam")}
+function drawCard(){const list=CARDS.filter(c=>CARDF==="all"||c.s===CARDF),box=$("#cardbox");if(!list.length){box.innerHTML=`<div class="card small">Chưa có thẻ.</div>`;return}
+ CARDI=(CARDI+list.length)%list.length;const c=list[CARDI],k=ST.know[c.id];
+ box.innerHTML=`<div class="fc" id="fc"><div class="in"><div class="face front"><span class="pill ${STRAND[c.s][1]}">${STRAND[c.s][0]}</span><h3 style="margin-top:8px">${M(c.t)}</h3><div style="font-size:18px;text-align:center">${M(c.f)}</div><div class="small" style="text-align:center;margin-top:8px">Chạm để lật xem ví dụ và mẹo</div></div>
+ <div class="face back"><div><b>Ví dụ</b><div>${M(c.ex)}</div></div><div class="why" style="margin-top:8px"><b>⚠ Mẹo:</b> ${M(c.tip)}</div></div></div></div>
+ <div class="row" style="justify-content:space-between"><button class="btn sm" id="cp">◀ Trước</button><span class="small">${CARDI+1}/${list.length}</span><button class="btn sm ${k?"em":""}" id="ck">${k?"✓ Đã thuộc":"Đánh dấu đã thuộc"}</button><button class="btn sm" id="cn">Sau ▶</button></div>`;
+ $("#fc").onclick=e=>{if(e.target.closest(".en[data-s]"))return;$("#fc").classList.toggle("flip")};$("#cp").onclick=()=>{CARDI--;drawCard()};$("#cn").onclick=()=>{CARDI++;drawCard()};$("#ck").onclick=()=>{ST.know[c.id]=!ST.know[c.id];save();drawCard()}}
+
+/* ---------- Trình phát bài giảng ---------- */
+function viewLesson(el,id){const L=LESSONS[id];if(!L){go("home");return}
+ LP={id,L,sc:L.scenes,i:-1,playing:false,tok:0,rate:ST.rate||1,timer:null};
+ el.innerHTML=`<div class="small"><a href="#" onclick="go('home');return false">← Lộ trình</a> · Unit ${L.u}</div><h2>${esc(L.t)}</h2>
+ <div class="lessonwrap"><div><div class="stage" id="stage"><div style="padding:60px 12px;text-align:center" class="small">Bấm <b>▶ Bắt đầu</b> để cô giảng bài.</div></div></div><div>
+ <div class="teach" id="teach">${teacherHTML()}<div class="bubble" id="bub">Hello! Bấm nút ▶ để cô bắt đầu bài giảng nhé.</div></div></div></div>
+ <div class="ctrl"><button class="btn" id="bPrev">⏮</button><button class="btn pri" id="bPlay">▶ Bắt đầu</button><button class="btn" id="bNext">⏭</button>
+ <button class="btn sm" id="bRate">Tốc độ ${LP.rate}x</button><button class="btn sm" id="bVoice">${ST.voice?"🔊 Có giọng":"🔇 Chỉ phụ đề"}</button><button class="btn sm" id="bTch">📷 GV</button></div>
+ <div class="small" id="vinfo"></div><div class="dots" id="dots">${LP.sc.map((_,i)=>`<i data-i="${i}"></i>`).join("")}</div>
+ <div class="board" id="board"><div class="ln k">Bảng của cô — ý chính sẽ hiện ở đây (bấm từ tiếng Anh để nghe)</div></div><div id="after"></div>`;
+ $("#bPlay").onclick=()=>{LP.playing?pauseLesson():playLesson()};$("#bNext").onclick=()=>jump(LP.i+1);$("#bPrev").onclick=()=>jump(Math.max(0,LP.i-1));$("#bTch").onclick=openTeacher;
+ $("#bRate").onclick=()=>{const rs=[.85,1,1.2];LP.rate=rs[(rs.indexOf(LP.rate)+1)%rs.length];ST.rate=LP.rate;save();$("#bRate").textContent="Tốc độ "+LP.rate+"x"};
+ $("#bVoice").onclick=()=>{ST.voice=!ST.voice;save();TTS.stop();$("#bVoice").textContent=ST.voice?"🔊 Có giọng":"🔇 Chỉ phụ đề";vinfo()};
+ $$("#dots i").forEach(d=>d.onclick=()=>jump(+d.dataset.i));vinfo();
+ function vinfo(){$("#vinfo").textContent=!ST.voice?"Đang tắt giọng: xem phụ đề, tự bấm ⏭ hoặc để bài tự chạy.":(TTS.vi&&TTS.en?"Giọng cô: "+TTS.vi.name+" (Việt) · "+TTS.en.name+" (Anh)":TTS.en?"Máy có giọng Anh nhưng chưa có giọng Việt: cô đọc mẫu tiếng Anh, phần giảng tiếng Việt hiện bằng phụ đề.":TTS.vi?"Máy có giọng Việt nhưng chưa có giọng Anh: cô giảng tiếng Việt, từ tiếng Anh hiện bằng phụ đề (cài thêm giọng Anh trong cài đặt máy).":"Máy chưa có giọng đọc: bài giảng chạy bằng phụ đề.")}}
+function stopLesson(){if(LP){LP.tok++;LP.playing=false;clearTimeout(LP.timer);TTS.stop()}LP=null}
+function playLesson(){if(!LP)return;LP.playing=true;$("#bPlay").textContent="⏸ Tạm dừng";if(LP.i<0||LP.i>=LP.sc.length-1&&LP.finished){LP.finished=false;$("#after").innerHTML=""}runScene(Math.max(0,LP.i<0?0:LP.i))}
+function pauseLesson(){if(!LP)return;LP.playing=false;LP.tok++;clearTimeout(LP.timer);TTS.stop();speaking(false);const b=$("#bPlay");if(b)b.textContent="▶ Tiếp tục"}
+function jump(i){if(!LP||i<0)return;if(i>=LP.sc.length)return finishLesson();LP.tok++;clearTimeout(LP.timer);TTS.stop();if(LP.playing)runScene(i);else{renderScene(i);speaking(false)}}
+function speaking(b){const t=$("#teach");if(t)t.classList.toggle("speaking",b)}
+function plain(s){return s.replace(/[«»]/g,"")}
+function runScene(i){renderScene(i);const s=LP.sc[i],tok=++LP.tok;speaking(true);
+ const after=()=>{if(!LP||tok!==LP.tok||!LP.playing)return;speaking(false);LP.timer=setTimeout(()=>{if(!LP||tok!==LP.tok||!LP.playing)return;i+1<LP.sc.length?runScene(i+1):finishLesson()},(s.pause??.8)*1000/LP.rate)};
+ if(!TTS.speak(s.say,after,LP.rate))LP.timer=setTimeout(after,Math.max(2800,plain(s.say).length*75/LP.rate))}
+function renderScene(i){LP.i=i;const s=LP.sc[i];
+ let fig=null;for(let k=i;k>=0;k--)if(LP.sc[k].fig){fig=LP.sc[k].fig;break}
+ if(fig&&(s.fig||LP.shown!==fig)){$("#stage").innerHTML=figHTML(fig);LP.shown=fig}else if(!fig)$("#stage").innerHTML=`<div style="padding:50px 12px;text-align:center" class="small">Cô đang giảng…</div>`;
+ $("#bub").innerHTML=BUB(s.say);
+ let lines=[];for(let k=0;k<=i;k++){if(LP.sc[k].clear)lines=[];(LP.sc[k].b||[]).forEach(t=>lines.push({t,k}))}
+ $("#board").innerHTML=lines.length?lines.map(l=>{const m=/^([hkw])\|/.exec(l.t);const cls=m?m[1]:"";const tx=m?l.t.slice(2):l.t;return `<div class="ln ${cls}" ${l.k===i?"":'style="animation:none"'}>${M(tx)}</div>`}).join(""):`<div class="ln k">…</div>`;
+ $$("#dots i").forEach((d,k)=>{d.classList.toggle("on",k<i);d.classList.toggle("cur",k===i)})}
+function finishLesson(){LP.playing=false;LP.finished=true;LP.tok++;clearTimeout(LP.timer);TTS.stop();speaking(false);$("#bPlay").textContent="↻ Học lại";ST.done[LP.id]=true;save();
+ const Q=LP.L.quiz||[];$("#after").innerHTML=`<div class="card" style="margin-top:12px"><h3>🎉 Cô giảng xong rồi!</h3><div class="small">Làm nhanh ${Q.length} câu củng cố để cô kiểm tra nhé.</div><div id="qz"></div><div class="row" style="margin-top:10px"><button class="btn pri" onclick="nextLesson()">Bài tiếp theo ▶</button><button class="btn" onclick="go('home')">Về lộ trình</button></div></div>`;
+ const box=$("#qz"),id=LP.id;Q.forEach((q,qi)=>{const d=document.createElement("div");d.className="q";d.innerHTML=`<div class="qn">Câu ${qi+1}</div><div>${M(q.q)}</div>`+q.o.map((o,oi)=>`<button class="opt" data-o="${oi}">${"ABCD"[oi]}. ${M(o)}</button>`).join("")+`<div class="why hide">${M(q.w)}</div>`;box.appendChild(d);
+  $$(".opt",d).forEach(b=>b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;const o=+b.dataset.o;b.classList.add(o===q.a?"ok":"bad");$$(".opt",d)[q.a].classList.add("ok");$(".why",d).classList.remove("hide");ST.quiz[id+"_"+qi]=o===q.a;save();toast(o===q.a?"Correct! Giỏi lắm.":"Chưa đúng, em xem lời giải nhé.")})});
+ $("#after").scrollIntoView({behavior:"smooth",block:"start"})}
+
+/* ===== GV.Tiếng Anh.10 · Phòng luyện, Gia sư, Luyện thi, Cập nhật ===== */
+const IRR=[["begin","began","begun","bắt đầu"],["break","broke","broken","làm vỡ"],["bring","brought","brought","mang đến"],["build","built","built","xây"],["buy","bought","bought","mua"],["catch","caught","caught","bắt, đón"],["choose","chose","chosen","chọn"],["come","came","come","đến"],["cut","cut","cut","cắt"],["do","did","done","làm"],["draw","drew","drawn","vẽ"],["drink","drank","drunk","uống"],["drive","drove","driven","lái xe"],["eat","ate","eaten","ăn"],["fall","fell","fallen","ngã, rơi"],["feel","felt","felt","cảm thấy"],["find","found","found","tìm thấy"],["fly","flew","flown","bay"],["forget","forgot","forgotten","quên"],["get","got","got","nhận, có được"],["give","gave","given","cho"],["go","went","gone","đi"],["grow","grew","grown","lớn lên"],["have","had","had","có"],["hear","heard","heard","nghe thấy"],["hold","held","held","cầm, giữ"],["keep","kept","kept","giữ"],["know","knew","known","biết"],["leave","left","left","rời đi, để lại"],["lend","lent","lent","cho mượn"],["lose","lost","lost","đánh mất"],["make","made","made","làm ra"],["meet","met","met","gặp"],["pay","paid","paid","trả tiền"],["put","put","put","đặt"],["read","read","read","đọc"],["ride","rode","ridden","cưỡi, đạp xe"],["ring","rang","rung","rung chuông"],["run","ran","run","chạy"],["say","said","said","nói"],["see","saw","seen","thấy"],["sell","sold","sold","bán"],["send","sent","sent","gửi"],["sing","sang","sung","hát"],["sit","sat","sat","ngồi"],["sleep","slept","slept","ngủ"],["speak","spoke","spoken","nói"],["spend","spent","spent","tiêu, dành"],["stand","stood","stood","đứng"],["swim","swam","swum","bơi"],["take","took","taken","lấy, mang"],["teach","taught","taught","dạy"],["tell","told","told","kể, bảo"],["think","thought","thought","nghĩ"],["understand","understood","understood","hiểu"],["wear","wore","worn","mặc"],["win","won","won","thắng"],["write","wrote","written","viết"]];
+const BASES=new Set(IRR.map(x=>x[0])),PASTS=new Set(IRR.map(x=>x[1]).filter(x=>!BASES.has(x)));
+const STRESS_END=["prefer","admit","permit","occur","regret","refer","control"],VOICED_SE=["use","close","raise","cause","please","amuse","excuse","confuse","browse","surprise","advise","realise","realize"];
+function CVC(v){const g=(v.match(/[aeiouy]+/g)||[]);if(g.length!==1&&!STRESS_END.includes(v))return false;return /[^aeiou][aeiou][^aeiouwxy]$/.test(v)}
+function pastOf(raw){const v=String(raw).trim().toLowerCase();if(!/^[a-z]+$/.test(v))return null;
+ if(v==="be")return{past:"was / were",kind:"irr",rule:"be là động từ đặc biệt: I, he, she, it → was; you, we, they → were.",vi:"là, thì"};
+ const ir=IRR.find(x=>x[0]===v);if(ir)return{past:ir[1],kind:"irr",rule:"Động từ bất quy tắc: không thêm -ed, phải học thuộc dạng quá khứ.",vi:ir[3]};
+ let past,rule;
+ if(/e$/.test(v)){past=v+"d";rule="Tận cùng bằng e → chỉ thêm d."}
+ else if(/[^aeiou]y$/.test(v)){past=v.slice(0,-1)+"ied";rule="Phụ âm + y → đổi y thành i rồi thêm ed."}
+ else if(CVC(v)){past=v+v.slice(-1)+"ed";rule="Từ ngắn kết thúc bằng 1 nguyên âm + 1 phụ âm → gấp đôi phụ âm cuối rồi thêm ed."}
+ else{past=v+"ed";rule="Quy tắc thường: thêm -ed."}
+ const snd=/[td]$/.test(v)?"/ɪd/":VOICED_SE.includes(v)?"/d/":/(p|k|f|s|x|ch|sh|c|th|gh)e?$/.test(v)?"/t/":"/d/";
+ return{past,kind:"reg",rule,snd}}
+function buildS(subj,verb,type,obj,time){const S=subj==="I"?"I":subj.toLowerCase();const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);const p=pastOf(verb);if(!p)return"";
+ const tail=((obj?" "+obj.trim():"")+(time?" "+time:"")).replace(/\s+/g," ");let s;
+ if(verb.trim().toLowerCase()==="be"){const w=/^(I|he|she|it)$/i.test(subj)?"was":"were";
+  s=type==="+"?`${subj} ${w}${tail}`:type==="-"?`${subj} ${w==="was"?"wasn't":"weren't"}${tail}`:`${cap(w)} ${S}${tail}?`}
+ else{const base=verb.trim().toLowerCase();
+  s=type==="+"?`${subj} ${p.past}${tail}`:type==="-"?`${subj} didn't ${base}${tail}`:`Did ${S} ${base}${tail}?`}
+ s=cap(s);return /[?]$/.test(s)?s:s+"."}
+
+/* ---------- Phòng luyện ---------- */
+let LABT="b",IRQ=null;
+function viewLab(el){el.innerHTML=`<h2>🎧 Phòng luyện</h2><div class="small" style="margin-bottom:6px">Ba công cụ: tạo câu quá khứ đơn từ bất kỳ động từ, luyện bảng bất quy tắc và luyện phát âm.</div>
+ <div class="chips" id="lt"><button class="chip" data-t="b">Tạo câu quá khứ đơn</button><button class="chip" data-t="i">Động từ bất quy tắc</button><button class="chip" data-t="p">Phát âm</button></div><div id="lb"></div>`;
+ const draw=()=>{$$("#lt .chip").forEach(b=>b.classList.toggle("on",b.dataset.t===LABT));({b:labBuild,i:labIrr,p:labPron})[LABT]($("#lb"))};$$("#lt .chip").forEach(b=>b.onclick=()=>{LABT=b.dataset.t;draw()});draw()}
+function labBuild(el){el.innerHTML=`<div class="card"><div class="row"><label class="f" style="flex:1;min-width:120px">Động từ (nguyên mẫu)<input type="text" id="bv" value="study" autocapitalize="off"></label><label class="f" style="flex:1;min-width:110px">Chủ ngữ<select id="bs"><option>I</option><option>You</option><option>He</option><option>She</option><option>It</option><option>We</option><option>They</option></select></label></div>
+ <div class="row" style="margin-top:8px"><label class="f" style="flex:1;min-width:120px">Phần còn lại của câu<input type="text" id="bo" value="hard for the test" autocapitalize="off"></label><label class="f" style="flex:1;min-width:120px">Thời gian<select id="bt"><option value="yesterday">yesterday</option><option value="last night">last night</option><option value="two days ago">two days ago</option><option value="last week">last week</option><option value="">(không)</option></select></label></div>
+ <div class="chips" style="margin-top:8px" id="bty"><button class="chip on" data-v="+">Khẳng định</button><button class="chip" data-v="-">Phủ định</button><button class="chip" data-v="?">Câu hỏi</button></div><div id="bres"></div></div>`;
+ let ty="+";const run=()=>{const v=$("#bv").value,p=pastOf(v),box=$("#bres");if(!p){box.innerHTML=`<div class="info">Hãy nhập một động từ (chỉ gồm chữ cái, ví dụ: study, go, play).</div>`;return}
+  const s=buildS($("#bs").value,v,ty,$("#bo").value,$("#bt").value);
+  box.innerHTML=`<div class="info"><div style="font-size:18px"><b class="en" data-s="${esc(s)}">${esc(s)}</b> 🔊</div></div>
+  <div class="step"><h4>Bước 1 · Dạng quá khứ của "${esc(v.trim().toLowerCase())}"</h4><b>${esc(p.past)}</b>${p.vi?` (${esc(p.vi)})`:""}<br><span class="small">${esc(p.rule)}</span></div>
+  ${p.kind==="reg"?`<div class="step s2"><h4>Bước 2 · Cách đọc đuôi -ed</h4>Đọc <b>${p.snd}</b> <span class="small">(máy đoán theo chữ cái cuối; từ đặc biệt thì nghe mẫu để chắc chắn)</span></div>`:""}
+  <div class="step s3"><h4>Bước 3 · Công thức đã dùng</h4>${ty==="+"?"S + V2":ty==="-"?"S + didn't + V (nguyên mẫu)":"Did + S + V (nguyên mẫu)?"}${v.trim().toLowerCase()==="be"?"<br>be không dùng did: chỉ đổi was / were.":""}</div>`}
+ $$("#bty .chip").forEach(b=>b.onclick=()=>{ty=b.dataset.v;$$("#bty .chip").forEach(x=>x.classList.toggle("on",x===b));run()});["bv","bs","bo","bt"].forEach(i=>$("#"+i).oninput=run);run()}
+function labIrr(el){const nxt=()=>{IRQ={v:IRR[Math.floor(Math.random()*IRR.length)],streak:IRQ?IRQ.streak:0};draw()};
+ const draw=()=>{const q=IRQ;el.innerHTML=`<div class="card"><div class="small">Viết dạng QUÁ KHỨ ĐƠN của động từ sau. Chuỗi đúng liên tiếp: <b>${q.streak}</b> · Kỷ lục: <b>${ST.irr.best||0}</b></div><div style="font-size:26px;font-weight:800;margin:8px 0" class="en" data-s="${q.v[0]}">${q.v[0]} <span class="small" style="font-weight:400">(${esc(q.v[3])})</span></div>
+  <div class="row"><input type="text" id="iin" placeholder="past simple…" autocapitalize="off" style="flex:1"><button class="btn pri" id="ick">Kiểm tra</button></div><div id="ifb"></div></div>`;
+  const ck=()=>{const a=$("#iin").value.trim().toLowerCase();if(!a)return;const ok=a===q.v[1];if(ok){q.streak++;if(q.streak>(ST.irr.best||0)){ST.irr.best=q.streak;save()}}else q.streak=0;
+   $("#ifb").innerHTML=`<div class="info">${ok?`<span class="ok2">✔ Chính xác!</span>`:`<span class="bad2">✘ Chưa đúng.</span>`} ${esc(q.v[0])} → <b class="en" data-s="${q.v[1]}">${q.v[1]}</b> → ${q.v[2]} (quá khứ phân từ)</div><button class="btn em" id="inx" style="margin-top:8px">Từ tiếp theo ▶</button>`;$("#inx").onclick=nxt};
+  $("#ick").onclick=ck;$("#iin").onkeydown=e=>{if(e.key==="Enter")ck()}};
+ if(!IRQ)IRQ={v:IRR[Math.floor(Math.random()*IRR.length)],streak:0};draw()}
+const PRON=[["happy","/ˈhæpi/","vui"],["excited","/ɪkˈsaɪtɪd/","hào hứng"],["proud","/praʊd/","tự hào"],["relaxed","/rɪˈlækst/","thư giãn"],["nervous","/ˈnɜːvəs/","lo lắng"],["worried","/ˈwʌrid/","lo âu"],["bored","/bɔːd/","chán"],["tired","/ˈtaɪəd/","mệt"],["surprised","/səˈpraɪzd/","ngạc nhiên"],["angry","/ˈæŋɡri/","tức giận"],["worked","/wɜːkt/","(đã) làm việc: /t/"],["played","/pleɪd/","(đã) chơi: /d/"],["wanted","/ˈwɒntɪd/","(đã) muốn: /ɪd/"],["helped","/helpt/","(đã) giúp: /t/"]];
+function listenWord(word,out){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){out.textContent="Trình duyệt này chưa hỗ trợ nhận giọng nói. Em vẫn nghe mẫu và đọc theo nhé.";return}
+ try{const r=new SR();r.lang="en-US";r.maxAlternatives=3;out.textContent="🎤 Đang nghe… em đọc to từ này";
+  r.onresult=e=>{const alts=[...e.results[0]].map(x=>x.transcript.toLowerCase().replace(/[^a-z ]/g,"").trim());out.innerHTML=alts.includes(word)?`<span class="ok2">✔ Chuẩn rồi!</span>`:`<span class="bad2">Máy nghe thành “${esc(alts[0]||"…")}”.</span> Nghe mẫu rồi thử lại.`};
+  r.onerror=()=>{out.textContent="Không dùng được micro (cho phép quyền micro hoặc thử trình duyệt khác)."};r.onend=()=>{if(out.textContent.startsWith("🎤"))out.textContent="Chưa nghe thấy gì, em thử lại nhé."};r.start()}catch(e){out.textContent="Không bật được micro."}}
+function labPron(el){el.innerHTML=`<div class="card small">Bấm tên từ để nghe cô đọc, rồi bấm 🎤 và đọc to. ${(window.SpeechRecognition||window.webkitSpeechRecognition)?"":"(Trình duyệt này chưa hỗ trợ nhận giọng: em chỉ nghe mẫu và đọc theo.)"}</div>`+PRON.map(([w,p,m],i)=>`<div class="card" style="padding:10px"><div class="row" style="justify-content:space-between"><div><b class="en" data-s="${w}" style="font-size:18px">${w}</b> <span class="small">${p} · ${esc(m)}</span></div><button class="btn sm" data-i="${i}">🎤 Đọc thử</button></div><div class="small" id="pr${i}"></div></div>`).join("");
+ $$("button[data-i]",el).forEach(b=>b.onclick=()=>listenWord(PRON[+b.dataset.i][0],$("#pr"+b.dataset.i)))}
+
+/* ---------- Gia sư ---------- */
+let TTAB="p",PIDX=0,PST=0;
+function viewTutor(el){el.innerHTML=`<h2>💡 Gia sư 4 bước</h2><div class="small" style="margin-bottom:6px">Cô dẫn em làm bài theo 4 bước: Đọc kỹ đề – Nhận diện cấu trúc – Áp dụng – Kiểm tra lại. Ngoài ra em có thể nhờ máy kiểm tra các lỗi quá khứ đơn thường gặp.</div><div class="chips" id="tt"><button class="chip" data-t="p">Bài mẫu 4 bước</button><button class="chip" data-t="c">Kiểm tra câu của em</button></div><div id="tb"></div>`;
+ const draw=()=>{$$("#tt .chip").forEach(b=>b.classList.toggle("on",b.dataset.t===TTAB));TTAB==="p"?tutProb($("#tb")):tutCheck($("#tb"))};$$("#tt .chip").forEach(b=>b.onclick=()=>{TTAB=b.dataset.t;draw()});draw()}
+function tutProb(el){const P=PROBS[PIDX];const names=["Hiểu đề","Nhận diện","Áp dụng","Kiểm tra"];
+ el.innerHTML=`<div class="chips" id="pl">${PROBS.map((p,i)=>`<button class="chip ${i===PIDX?"on":""}" data-i="${i}">Bài ${i+1}</button>`).join("")}</div><div class="card"><b>${esc(P.t)}</b><div style="font-size:18px;margin:8px 0">${M(P.q)}</div><div class="small">Thử tự làm trước, rồi bấm lần lượt từng bước để cô gợi ý.</div></div>`+
+ P.st.map((t,i)=>`<div class="step s${i+1}"><h4>Bước ${i+1} · ${names[i]}</h4><div id="sb${i}" class="${i<PST?"":"lock"}">${M(t)}</div></div>`).join("")+
+ `<div class="row"><button class="btn pri" id="pn">${PST<4?"💡 Gợi ý bước "+(PST+1):"Đã xem đủ 4 bước"}</button>${PST>=4?`<button class="btn em" onclick="PIDX=(PIDX+1)%PROBS.length;PST=0;viewTutor($('#view'))">Bài tiếp ▶</button>`:""}</div>${PST>=4?`<div class="why" style="margin-top:8px"><b>Đáp án:</b> ${M(P.ans)}</div>`:""}`;
+ $$("#pl .chip").forEach(b=>b.onclick=()=>{PIDX=+b.dataset.i;PST=0;tutProb(el)});const pn=$("#pn");if(PST<4)pn.onclick=()=>{PST++;tutProb(el)}}
+const PMARK=/\b(yesterday|ago|last (night|week|month|year|summer|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|in (19|20)\d\d|when i was)\b/i;
+const PRON_=["i","you","he","she","it","we","they"],NOTED=["need","feed","speed","bed","red","hundred","indeed","seed","weed","bleed","breed","proceed","succeed","exceed","agreed"];
+const SKIP=["to","and","but","then","also","always","never","usually","often","really","very","just","first","finally","after","not","so","too","all","both","were","was","am","is","are","will","would","can","could","should","must","might","may","did","didn't","do","don't","does","doesn't","have","has","had","hadn't","the","a","an","my","your","his","her","our","their","this","that","there","here","only","even","still","already","soon","later","next","again","once","twice","sometimes","about","at","in","on","of","for","with"];
+function isPastForm(w){return PASTS.has(w)||(/^[a-z]{4,}ed$/.test(w)&&!NOTED.includes(w))}
+function checkSentence(s){const out=[];const t=s.trim();if(!t)return out;const low=t.toLowerCase().replace(/[“”"]/g,"").replace(/[,;:]/g," ");const tk=low.replace(/[^a-z' ]/g," ").split(/\s+/).filter(Boolean);
+ if(/^[a-z]/.test(t))out.push(["tip","Viết hoa chữ cái đầu câu."]);
+ for(let i=0;i<tk.length;i++){const w=tk[i];
+  if(w==="didn't"||w==="didnt"){const n=tk[i+1];if(n&&isPastForm(n))out.push(["err",`Sau didn't dùng động từ nguyên mẫu: “${n}” → “${baseOf(n)}”.`])}
+  if(w==="did"){if(tk[i+1]==="not"&&tk[i+2]&&isPastForm(tk[i+2]))out.push(["err",`Sau did not dùng động từ nguyên mẫu: “${tk[i+2]}” → “${baseOf(tk[i+2])}”.`]);
+   else if(PRON_.includes(tk[i+1])&&tk[i+2]&&isPastForm(tk[i+2]))out.push(["err",`Câu hỏi với Did: động từ phải ở nguyên mẫu: “${tk[i+2]}” → “${baseOf(tk[i+2])}”.`])}}
+ if(/\b(i|he|she|it)\s+were\b/i.test(t))out.push(["err","I / he / she / it dùng was, không dùng were."]);
+ if(/\b(you|we|they)\s+was\b/i.test(t))out.push(["err","you / we / they dùng were, không dùng was."]);
+ if(PMARK.test(t)){
+  tk.forEach((w,i)=>{const pre=tk[i-1];if(["to","can","could","will","would","should","must","might","may","didn't","did"].includes(pre)||tk.slice(Math.max(0,i-2),i).some(x=>x==="did"||x==="didn't"))return;
+   const base=BASES.has(w)?w:({goes:"go",has:"have",does:"do"}[w]||(/(es|s)$/.test(w)&&BASES.has(w.replace(/e?s$/,""))?w.replace(/e?s$/,""):null));
+   if(base&&!PASTS.has(w)&&!(["put","cut","read"].includes(base)&&false)){const ir=IRR.find(x=>x[0]===base);if(ir&&ir[1]!==w)out.push(["err",`Có dấu hiệu quá khứ trong câu, nên “${w}” → “${ir[1]}”.`])}});
+  tk.forEach((w,i)=>{if(PRON_.includes(w)&&tk[i+1]){const v=tk[i+1];if(!SKIP.includes(v)&&!PRON_.includes(v)&&!BASES.has(v)&&!isPastForm(v)&&!PASTS.has(v)&&!/^(goes|has|does)$/.test(v)&&/^[a-z]{3,}$/.test(v)&&!/(ly|ing)$/.test(v)&&!out.some(o=>o[1].includes("“"+v+"”")))out.push(["tip",`Câu có dấu hiệu quá khứ: em kiểm tra lại động từ “${v}” đã chia quá khứ chưa (nếu là động từ có quy tắc: ${pastOf(v)?pastOf(v).past:v+"ed"}).`])}})}
+ tk.forEach((w,i)=>{const n=tk[i+1];
+  if((w==="used"||w==="use")&&n==="to"&&i>0&&(tk[i-1]==="didn't"||tk[i-1]==="didnt")&&w==="used")out.push(["err","Sau didn't dùng “use to”, không dùng “used to”: didn't use to + V."]);
+  if(w==="to"&&tk[i-1]==="used"&&tk[i+1]&&isPastForm(tk[i+1]))out.push(["err",`Sau used to dùng động từ nguyên mẫu: “${tk[i+1]}” → “${baseOf(tk[i+1])}”.`]);
+  if((w==="was"||w==="were")&&n&&(BASES.has(n)||"play watch walk study read cook talk work listen wait run swim write sleep clean help look cry laugh dance sing draw".split(" ").includes(n))&&!["be","do"].includes(n)&&!/ing$/.test(n))out.push(["err",`Quá khứ tiếp diễn: was/were + V-ing, nên “${n}” → “${n}ing” (chú ý quy tắc chính tả -ing).`])});
+ return out}
+function baseOf(w){const ir=IRR.find(x=>x[1]===w);if(ir)return ir[0];if(/ied$/.test(w))return w.slice(0,-3)+"y";if(/(.)\1ed$/.test(w))return w.slice(0,-3);const b=w.slice(0,-2);return PASTS.has(w)?w:(/[^aeiou]$/.test(b)&&/[aeiou]/.test(b.slice(-2,-1))&&w.endsWith("d")&&!/[^e]ed$/.test(w)?w.slice(0,-1):b)}
+function tutCheck(el){el.innerHTML=`<div class="card"><label class="f">Viết một hoặc nhiều câu (used to, quá khứ đơn, quá khứ tiếp diễn) bằng tiếng Anh<textarea id="ck" rows="4" style="font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;width:100%">When I was little, I didn't used to like fish. Yesterday I was play football and I go home late.</textarea></label><div class="row" style="margin-top:8px"><button class="btn pri" id="cgo">✔ Kiểm tra</button></div></div><div id="cres"></div><div class="small">Công cụ chỉ kiểm tra các lỗi phổ biến trong Unit 1 (used to, was/were + V-ing, did/didn't + nguyên mẫu, bất quy tắc) (did / didn't + nguyên mẫu, was / were, động từ bất quy tắc, viết hoa). Nó không thay được giáo viên.</div>`;
+ $("#cgo").onclick=()=>{const txt=$("#ck").value;const ss=txt.split(/(?<=[.!?])\s+/).filter(x=>x.trim());let h="";let bad=0;ss.forEach(s=>{const it=checkSentence(s);bad+=it.filter(x=>x[0]==="err").length;h+=`<div class="card" style="padding:10px"><b>${esc(s.trim())}</b>`+(it.length?it.map(([k,m])=>`<div class="${k==="err"?"bad2":"small"}" style="margin-top:4px">${k==="err"?"✘ ":"💡 "}${esc(m)}</div>`).join(""):`<div class="ok2" style="margin-top:4px">✔ Chưa thấy lỗi thường gặp.</div>`)+`</div>`});
+  if(!/[.!?]\s*$/.test(txt.trim()))h+=`<div class="small">💡 Nhớ kết thúc câu bằng dấu chấm hoặc dấu hỏi.</div>`;$("#cres").innerHTML=(ss.length?"":`<div class="info">Em hãy nhập ít nhất một câu.</div>`)+h+(ss.length&&!bad?`<div class="why">Tốt lắm! Em vẫn nên đọc lại một lần nữa với checklist: động từ quá khứ, did/didn't, was/were.</div>`:"")}}
+
+/* ---------- Luyện thi ---------- */
+const EXNAME={phon:"Ngữ âm",voc:"Từ vựng",gram:"Ngữ pháp",read:"Đọc hiểu"};
+const EXTIP={phon:"Ôn lại trọng âm và cách đọc các từ chỉ sở thích, thời trang.",voc:"Ôn lại bài Popular interests và Fashion (be into, be keen on, tính từ phong cách).",gram:"Ôn lại used to (didn't use to), quá khứ tiếp diễn, when / while.",read:"Luyện skimming và scanning: gạch từ khóa trong câu hỏi rồi tìm trong đoạn văn."};
+let EX=null,EXT=null;
+function viewExam(el){clearInterval(EXT);const last=ST.exam;
+ el.innerHTML=`<h2>📝 Luyện thi Unit 1–8</h2><div class="card"><div class="small">Đề thử ${EXAM.length} câu trắc nghiệm gồm Ngữ âm, Từ vựng, Ngữ pháp, Đọc hiểu. Điểm quy về thang 10. Thời gian 20 phút. Máy chấm điểm và cô nhận xét từng phần.</div>${last?`<div class="info">Lần gần nhất: <b>${last.score}/10</b> (${esc(last.date)})</div>`:""}<div class="row" style="margin-top:10px"><button class="btn pri" id="exgo">▶ Bắt đầu làm bài</button></div></div>`;$("#exgo").onclick=()=>examStart(el)}
+function examStart(el){EX={a:{},end:Date.now()+20*60*1000,done:false};let last=null;
+ el.innerHTML=`<div class="timer"><b>⏱ <span id="tm">20:00</span></b><button class="btn sm" id="exsub" style="color:#4338ca">Nộp bài</button></div>`+EXAM.map((q,i)=>{let pre="";if(q.p&&q.p!==last){pre=`<div class="passage"><b>Read the passage and answer questions ${i+1}–${EXAM.filter(x=>x.p===q.p).length+i}.</b><br>${esc(q.p)}</div>`}last=q.p||null;
+  return pre+`<div class="q" id="q${i}"><div class="qn">Câu ${i+1} · <span class="pill p-${q.s==="voc"?"voc":q.s==="gram"?"gram":q.s==="read"?"skill":"phon"}">${EXNAME[q.s]}</span></div><div>${M(q.q)}</div>`+q.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${"ABCD"[j]}. ${M(o)}</button>`).join("")+`<div class="why hide"></div></div>`}).join("")+`<div class="row"><button class="btn pri" id="exsub2">Nộp bài</button></div>`;
+ $$(".opt",el).forEach(b=>b.onclick=()=>{if(EX.done)return;const i=b.dataset.q;EX.a[i]=+b.dataset.o;$$(`.opt[data-q="${i}"]`,el).forEach(x=>x.style.borderColor=x===b?"var(--acc)":"");$$(`.opt[data-q="${i}"]`,el).forEach(x=>x.style.background=x===b?"#eef2ff":"")});
+ const tick=()=>{const s=Math.max(0,Math.round((EX.end-Date.now())/1000));const t=$("#tm");if(t)t.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");if(s<=0){clearInterval(EXT);examSubmit(el)}};
+ EXT=setInterval(tick,1000);$("#exsub").onclick=$("#exsub2").onclick=()=>askYes("Em chắc chắn muốn nộp bài?",()=>examSubmit(el))}
+function examSubmit(el){if(EX.done)return;EX.done=true;clearInterval(EXT);const by={phon:[0,0],voc:[0,0],gram:[0,0],read:[0,0]};let ok=0;
+ EXAM.forEach((q,i)=>{by[q.s][1]++;if(EX.a[i]===q.a){by[q.s][0]++;ok++}});const score=Math.round(ok*10/EXAM.length*100)/100;
+ ST.exam={score:String(score).replace(".",","),date:new Date().toLocaleDateString("vi-VN"),by};save();
+ const cm=k=>{const[a,b]=by[k],p=b?a/b:0;return `<div class="fbk"><div style="font-size:26px">${p>=.8?"🌟":p>=.5?"👍":"💪"}</div><div><b>${EXNAME[k]}: ${a}/${b}</b><br>${p>=.8?"Rất tốt! Em nắm vững phần này.":p>=.5?"Khá ổn, còn vài chỗ cần củng cố.":"Cần ôn lại phần này."} ${p<.8?EXTIP[k]:""}</div></div>`};
+ el.innerHTML=`<h2>📝 Kết quả</h2><div class="card" style="text-align:center"><div class="score">${ST.exam.score}/10</div><div class="small">${ok}/${EXAM.length} câu đúng</div></div>${Object.keys(by).map(cm).join("")}<h3>Xem lại các câu</h3>`+EXAM.map((q,i)=>{const good=EX.a[i]===q.a;return `<div class="q"><div class="qn">Câu ${i+1} ${good?"✔":"✘"}</div><div>${M(q.q)}</div><div class="small">${EX.a[i]==null?"Em chưa trả lời. ":good?"":"Em chọn "+"ABCD"[EX.a[i]]+". "}Đáp án đúng: <b>${"ABCD"[q.a]}. ${M(q.o[q.a])}</b></div><div class="why">${M(q.w)}</div></div>`}).join("")+`<div class="row"><button class="btn pri" onclick="go('exam')">Làm lại</button><button class="btn" onclick="go('home')">Về lộ trình</button></div>`;window.scrollTo({top:0})}
+function askYes(msg,fn){const d=document.createElement("div");d.className="modal";d.innerHTML=`<div><h3>${msg}</h3><div class="row"><button class="btn pri" id="ay">Nộp bài</button><button class="btn" id="an">Làm tiếp</button></div></div>`;document.body.appendChild(d);$("#ay",d).onclick=()=>{d.remove();fn()};$("#an",d).onclick=()=>d.remove()}
+
+/* ---------- Cập nhật ---------- */
+const LOG=[["1.1.0","11/11/2026","Thêm Unit 2–8 (21 bài giảng: từ vựng, ngữ pháp, kỹ năng), thẻ và câu luyện thi bổ sung."],["1.0.0","11/11/2026","Bản đầu tiên: khung sách Friends Plus 8 (Starter Unit và Unit 1–8), Unit 1 Fads and Fashions đủ 6 bài giảng song ngữ có giọng cô, 14 thẻ ghi nhớ, phòng luyện, gia sư 4 bước, đề thi thử 20 câu, mục giáo trình cô đang dạy."]];
+function openUpdate(){const d=document.createElement("div");d.className="modal";d.innerHTML=`<div><h3>Phiên bản ${VER}</h3>${LOG.map(l=>`<div class="info"><b>${l[0]}</b> · ${l[1]}<br>${l[2]}</div>`).join("")}<div class="row" style="margin-top:12px"><button class="btn pri" id="ureload">⟳ Kiểm tra và tải bản mới nhất</button><label class="btn" for="upack">📦 Nạp gói bài giảng (.json)</label><input type="file" id="upack" accept=".json,application/json" hidden></div><div class="small" style="margin-top:8px">Gói bài giảng là tệp .json chứa thêm bài giảng, thẻ ghi nhớ hoặc câu hỏi mới. Đã nạp: ${ST.packs.length} gói.</div><div class="row" style="margin-top:10px"><button class="btn sm" id="uclose">Đóng</button>${ST.packs.length?`<button class="btn sm" id="uclear">Xóa các gói đã nạp</button>`:""}</div></div>`;document.body.appendChild(d);
+ d.onclick=e=>{if(e.target===d)d.remove()};$("#uclose",d).onclick=()=>d.remove();$("#ureload",d).onclick=()=>{toast("Đang tải lại bản mới nhất…");setTimeout(()=>{location.reload()},500)};
+ const cl=$("#uclear",d);if(cl)cl.onclick=()=>{ST.packs=[];save();toast("Đã xóa. Mở lại app để áp dụng.");d.remove()};
+ $("#upack",d).onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const p=JSON.parse(t);applyPack(p);ST.packs.push(p);save();toast("Đã nạp gói: "+(p.name||f.name));d.remove();go("home")}catch(er){toast("Tệp gói không hợp lệ")}})}}
+function applyPack(p){(p.lessons||[]).forEach(L=>{LESSONS[L.id]=L});(p.cards||[]).forEach(c=>CARDS.push(c));(p.exam||[]).forEach(q=>EXAM.push(q))}
+
+/* ===== Bộ dựng bài nhanh: VOC (từ vựng), GRM (ngữ pháp), SKL (kỹ năng) ===== */
+const spk=a=>a.map(x=>"«"+x+"»").join(", ");
+const tp=s=>"{"+s+"}";
+function VOC(id,u,title,head,g1,g2,dlg,quiz){
+ const all=[...g1[1],...g2[1]];
+ LES(id,u,title,"voc",[
+  sc("Chào em! Hôm nay ta học từ vựng chủ đề "+head+". Nhóm thứ nhất, em nghe và đọc theo cô: "+spk(g1[1].map(x=>x[1]))+".",
+   [`h|Unit ${u} · ${title}`,`k|${g1[0]}`,g1[1].map(x=>tp(x[1])).join(" · ")],CD(g1[1],g1[0])),
+  sc("Nhóm thứ hai: "+spk(g2[1].map(x=>x[1]))+". Em đọc to từng từ nhé, chạm vào từ để nghe lại.",
+   [`h|${g2[0]}`,g2[1].map(x=>tp(x[1])).join(" · ")],CD(g2[1],g2[0])),
+  sc("Ôn lại nghĩa. "+all.map(x=>"«"+x[1]+"» là "+x[3]).join(". ")+".",
+   [`h|Ôn tập từ vựng`,`k|Tự che nghĩa, đoán lại từ`],TB(["Từ","Phiên âm","Nghĩa"],all.map(x=>[x[1],x[2],x[3]]),"Review")),
+  sc("Cuối cùng là hội thoại ngắn dùng các từ vừa học. Em đóng vai hai bạn nhé.",
+   [`h|Mẫu câu`,...dlg.slice(0,2).map(d=>tp(d[1]))],DL(dlg,"Dialogue"))
+ ],quiz)}
+function GRM(id,u,title,intro,parts,exs,rules,tbl,dlg,quiz){
+ LES(id,u,title,"gram",[
+  sc(intro+" Em nhìn công thức và các ví dụ. "+exs.map(x=>"«"+x.replace(/[{}]/g,"")+"»").join(" ")+" ",
+   [`h|Unit ${u} · ${title}`,`k|${rules[0]}`],FM(parts,exs,title)),
+  sc("Ghi nhớ các quy tắc. "+rules.join(". ")+".",
+   [`h|Quy tắc`,...rules.map(r=>"• "+r)],TB(tbl[0],tbl[1],"So sánh")),
+  sc("Bây giờ xem hội thoại có dùng cấu trúc này. Em đọc theo hai vai nhé.",
+   [`h|Hội thoại mẫu`],DL(dlg,"Dialogue")),
+  sc("Luyện nhanh. Em tự đặt một câu với cấu trúc vừa học, rồi nói to. Gợi ý bắt đầu bằng: «"+exs[0].replace(/[{}]/g,"").split(" ").slice(0,3).join(" ")+"».",
+   [`h|Tự đặt câu`,`k|Dùng đúng dạng của động từ`],BIG("✍️",exs[0].replace(/[{}]/g,""),"Your turn"))
+ ],quiz)}
+function SKL(id,u,title,strat,passage,qa,model,quiz){
+ LES(id,u,title,"skill",[
+  sc("Chào em! Hôm nay ta luyện kỹ năng: "+title+". Trước hết là mẹo làm bài.",
+   [`h|Unit ${u} · ${title}`,...strat.map(r=>"• "+r[0]+": "+r[1])],TB(["Mẹo","Cách làm"],strat,"Strategy")),
+  sc("Em đọc đoạn văn cô viết. «"+passage.replace(/\n/g," ")+"»",
+   [`h|Text`],PS(passage,title)),
+  sc("Trả lời câu hỏi. "+qa.map(x=>"Câu hỏi: «"+x[0]+"» Đáp án: «"+x[1]+"»").join(". ")+".",
+   [`h|Questions`,...qa.map(x=>"• "+x[0])],TB(["Question","Answer"],qa,"Answers")),
+  sc("Cuối cùng là bài mẫu để em bắt chước. «"+model.replace(/\n/g," ")+"»",
+   [`h|Model`,`k|Nói hoặc viết lại bằng ý của em`],PS(model,"Model"))
+ ],quiz)}
+const Q=(q,o,a,w)=>({q,o,a,w});
+
+/* ===== Unit 1 · Fads and Fashions (nội dung biên soạn theo chủ điểm, không chép nguyên văn sách) ===== */
+
+LES("u1a",1,"Vocabulary: Popular interests","voc",[
+ sc("Chào em! Hôm nay cô và em học từ vựng về những sở thích đang được nhiều bạn trẻ yêu thích. Trước hết là nhóm hoạt động sáng tạo và giải trí. Em nghe cô đọc nhé: «collecting», «gaming», «vlogging», «photography».",
+  [r`h|Unit 1 · Fads and Fashions`,r`h|Vocabulary: Popular interests`,r`k|What are you into? → I'm into {gaming}.`],
+  CD([["🃏","collecting","/kəˈlektɪŋ/","sưu tầm"],["🎮","gaming","/ˈɡeɪmɪŋ/","chơi game"],["🎥","vlogging","/ˈvlɒɡɪŋ/","làm vlog"],["📷","photography","/fəˈtɒɡrəfi/","nhiếp ảnh"]],"Creative & fun")),
+ sc("Nhóm thứ hai là các hoạt động vận động và tự làm. «Skateboarding», trượt ván. «Cycling», đạp xe. «Baking», làm bánh. «Cosplay», hóa trang thành nhân vật yêu thích. Em đọc theo cô nhé.",
+  [r`h|Active & hands-on`,r`{skateboarding} · {cycling} · {baking} · {cosplay}`],
+  CD([["🛹","skateboarding","/ˈskeɪtbɔːdɪŋ/","trượt ván"],["🚴","cycling","/ˈsaɪklɪŋ/","đạp xe"],["🧁","baking","/ˈbeɪkɪŋ/","làm bánh"],["🎭","cosplay","/ˈkɒspleɪ/","hóa trang nhân vật"]],"Active & hands-on")),
+ sc("Bây giờ là ba từ rất hay gặp trong chủ đề này. «Hobby», sở thích riêng. «Craze» hoặc «fad», cơn sốt nhất thời, nhiều người cùng thích trong một thời gian ngắn. «Trend», xu hướng, kéo dài lâu hơn cơn sốt.",
+  [r`h|Hobby · craze · trend`,r`{hobby} = sở thích riêng`,r`{craze} / {fad} = cơn sốt nhất thời`,r`{trend} = xu hướng (lâu hơn)`],
+  TB(["Từ","Nghĩa","Ví dụ"],[["hobby","sở thích riêng","Reading is my hobby."],["craze / fad","cơn sốt nhất thời","Loom bands were a craze."],["trend","xu hướng","Online learning is a trend."]],"Hobby, craze, trend")),
+ sc("Để nói mình thích gì, em dùng các cụm sau, và sau chúng là danh từ hoặc động từ thêm -ing. «I'm into gaming.» «I'm keen on cycling.» «I'm crazy about photography.» «I'm fond of baking.» Còn không thích thì nói «I can't stand» hoặc «I'm not into».",
+  [r`h|Nói về sở thích`,r`k|be into / be keen on / be crazy about / be fond of + noun / V-ing`,r`w|can't stand + V-ing = không chịu nổi`],
+  FM([["be into","v"],["be keen on","v"],["be crazy about","v"],["+","+"],["V-ing / noun","s"]],["I'm {into} vlogging.","She's {keen on} cycling.","They're {crazy about} cosplay.","I {can't stand} waiting in line."],"Likes & dislikes")),
+ sc("Cuối cùng là hội thoại ngắn. Một bạn hỏi «What are you into these days?», dạo này bạn thích gì. Bạn kia đáp «I'm really into baking». Em thử đóng vai hai bạn nhé.",
+  [r`h|Mẫu câu`,r`{What are you into?} = Bạn đang thích gì?`,r`I'm {really into} + V-ing.`],
+  DL([["A","What are you into these days?","Dạo này bạn thích gì?"],["B","I'm really into baking. How about you?","Mình rất thích làm bánh. Còn bạn?"],["A","I'm crazy about skateboarding.","Mình mê trượt ván."]],"Dialogue"))
+],[
+ {q:`Chọn câu đúng:`,o:["I'm keen on cycle.","I'm keen on cycling.","I'm keen cycling.","I'm keen to cycling."],a:1,w:"be keen on + V-ing: I'm keen on cycling."},
+ {q:`Từ nào chỉ "cơn sốt nhất thời"?`,o:["hobby","craze","trend","collection"],a:1,w:"craze (hoặc fad) là cơn sốt nhất thời; hobby là sở thích riêng."}]);
+
+LES("u1b",1,"Reading: Crazes","skill",[
+ sc("Chào em! Hôm nay ta luyện đọc hiểu một đoạn văn về các cơn sốt trong giới trẻ, tức «crazes». Trước khi đọc, em nhớ hai kỹ năng quan trọng: «skimming», đọc lướt để nắm ý chính, và «scanning», quét để tìm thông tin cụ thể như số liệu, tên, năm.",
+  [r`h|Reading: Crazes`,r`{Skimming} = đọc lướt lấy ý chính`,r`{Scanning} = quét tìm chi tiết (số, tên, năm)`],
+  TB(["Kỹ năng","Làm gì","Khi nào dùng"],[["Skimming","Đọc tiêu đề, câu đầu mỗi đoạn","Hỏi: bài nói về gì?"],["Scanning","Tìm từ khóa, số, tên riêng","Hỏi: ai, khi nào, bao nhiêu?"]],"Skimming & scanning")),
+ sc("Đây là đoạn văn do cô viết. Em đọc lướt trước. «Crazes come and go. A craze is something that suddenly becomes very popular, and then people forget about it. Some crazes are toys, some are games, and some are clothes. Many start online, because videos can reach millions of people in a day.»",
+  [r`h|Text: Why do crazes start?`],
+  PS(`Crazes come and go. A craze is something that suddenly becomes very popular, and then people forget about it.\nSome crazes are toys, some are games, and some are clothes.\nMany start online, because videos can reach millions of people in a day.\nMost crazes last only a few months, but a few become trends and stay for years.`,"Crazes")),
+ sc("Câu hỏi một: What is a craze? Đây là câu hỏi ý chính, em dùng skimming. Câu đầu của đoạn một đã trả lời: một cơn sốt là thứ đột nhiên rất phổ biến, rồi mọi người quên nó. Đáp án gần với «something very popular for a short time».",
+  [r`h|Question 1 · main idea`,r`k|What is a craze?`,r`→ something very {popular} for a {short time}`]),
+ sc("Câu hỏi hai: Why do many crazes start online? Em quét từ khóa «online» và «because». Câu trả lời là vì video có thể đến hàng triệu người chỉ trong một ngày. Chú ý từ nối «because» thường đứng ngay trước lý do.",
+  [r`h|Question 2 · scanning`,r`Keywords: {online} · {because}`,r`→ because videos can reach {millions} of people in a day`]),
+ sc("Mẹo đoán nghĩa từ mới. Một, xem từ đó là loại gì: danh từ, động từ hay tính từ. Hai, đọc các từ xung quanh. Ba, thử thay bằng từ tiếng Việt. Ví dụ «Crazes come and go» thì «come and go» nghĩa là xuất hiện rồi biến mất. Em thử tự đoán nghĩa của «last» trong «Most crazes last only a few months»: kéo dài.",
+  [r`h|Guess the meaning`,r`1. Loại từ? 2. Từ xung quanh? 3. Thử thay bằng tiếng Việt`,r`{last} (v) = kéo dài`],
+  BIG("🔎","Read the clues!","Đoán nghĩa từ"))
+],[
+ {q:`Which sentence is the best summary of the text?`,o:["Crazes are always clothes.","Crazes are very popular for a short time and often start online.","Crazes last for many years.","Only children like crazes."],a:1,w:"Đoạn văn nói cơn sốt là điều rất phổ biến trong thời gian ngắn và hay bắt đầu từ mạng."},
+ {q:`In the text, "last" in "Most crazes last only a few months" means:`,o:["cuối cùng","kéo dài","trước đó","ít nhất"],a:1,w:"last (động từ) = kéo dài, tiếp diễn."}]);
+
+LES("u1c",1,"Grammar: used to","gram",[
+ sc("Chào em! Hôm nay ta học cấu trúc «used to». Dùng để nói về thói quen hoặc trạng thái trong quá khứ mà bây giờ không còn nữa. Ví dụ «I used to collect stickers», nghĩa là ngày trước em hay sưu tầm hình dán, nhưng bây giờ thì không.",
+  [r`h|Grammar: used to`,r`k|Thói quen / trạng thái trong quá khứ, nay không còn`,r`I {used to} collect stickers. (now: no)`],
+  TL("Quá khứ: có thói quen → Hiện tại: không còn","I {used to} collect stickers.","used to")),
+ sc("Công thức khẳng định: chủ ngữ cộng «used to» cộng động từ nguyên mẫu. Mọi chủ ngữ đều dùng như nhau, không thêm -s. Ví dụ: «She used to play the piano.» «We used to live in a small town.»",
+  [r`h|Khẳng định`,r`k|S + used to + V (nguyên mẫu)`,r`She {used to} play the piano.`],
+  FM([["Subject","s"],"+",["used to","a"],"+",["V","v"]],["She {used to} play the piano.","We {used to} live in a small town.","I {used to} be shy."],"Affirmative")),
+ sc("Phủ định và câu hỏi thì có một điểm dễ sai. Vì đã có «did», nên «used» trở lại thành «use», không còn đuôi d. Phủ định: «didn't use to». Câu hỏi: «Did you use to...?». Đừng viết «didn't used to».",
+  [r`h|Phủ định & câu hỏi`,r`k|S + didn't use to + V`,r`k|Did + S + use to + V?`,r`w|didn't used to ✘ → didn't use to ✔`],
+  TB(["Dạng","Công thức","Ví dụ"],[["+","S + used to + V","I used to watch cartoons."],["−","S + didn't use to + V","I didn't use to like fish."],["?","Did + S + use to + V?","Did you use to play chess?"]],"used to")),
+ sc("Phân biệt với quá khứ đơn. Dùng «used to» cho thói quen lặp lại hoặc trạng thái kéo dài trong quá khứ. Còn hành động chỉ xảy ra một lần, có thời điểm rõ ràng, thì dùng quá khứ đơn. «I used to go to that park» là hay đi. «I went to that park yesterday» là một lần.",
+  [r`h|used to hay past simple?`,r`Thói quen cũ → {used to}`,r`Một lần, có thời gian cụ thể → {past simple}`],
+  TB(["used to","Past simple"],[["I used to walk to school.","I walked to school yesterday."],["We used to have a dog.","We had a great party last night."]],"Habit vs one time")),
+ sc("Còn «be used to» có nghĩa khác hẳn: quen với việc gì, đi cùng danh từ hoặc V-ing. «I'm used to getting up early» nghĩa là em đã quen dậy sớm. Em đừng lẫn hai cấu trúc này nhé. Giờ làm bài kiểm tra nhỏ.",
+  [r`h|Đừng lẫn!`,r`used to + V = đã từng (nay không còn)`,r`be used to + V-ing = quen với`],
+  EXS(["I used to get up late. (đã từng)","I'm used to getting up early. (đã quen)"],"Compare"))
+],[
+ {q:`Chọn câu đúng:`,o:["I didn't used to like tomatoes.","I didn't use to like tomatoes.","I not used to like tomatoes.","I don't used to like tomatoes."],a:1,w:"Sau didn't, used trở thành use: didn't use to + V."},
+ {q:`Câu nào phù hợp dùng "used to"?`,o:["Last night I ___ a film.","When I was little, I ___ play with toy cars every day.","Yesterday we ___ to school.","At 8 pm I ___ my homework."],a:1,w:"Thói quen lặp lại trong quá khứ (every day) → used to play."}]);
+
+LES("u1d",1,"Vocabulary & Listening: Fashion","voc",[
+ sc("Chào em! Hôm nay ta học từ vựng về thời trang, rồi luyện nghe. Đầu tiên là các món đồ. «Hoodie», áo có mũ. «Trainers», giày thể thao. «Jeans», quần bò. «Jacket», áo khoác. «Boots», bốt. «Cap», mũ lưỡi trai.",
+  [r`h|Unit 1 · Vocabulary: Fashion`,r`{hoodie} · {trainers} · {jeans} · {jacket} · {boots} · {cap}`],
+  CD([["🧥","hoodie","/ˈhʊdi/","áo hoodie"],["👟","trainers","/ˈtreɪnəz/","giày thể thao"],["👖","jeans","/dʒiːnz/","quần bò"],["🧢","cap","/kæp/","mũ lưỡi trai"],["🥾","boots","/buːts/","bốt"],["🧣","scarf","/skɑːf/","khăn quàng"]],"Clothes")),
+ sc("Bây giờ là tính từ mô tả phong cách. «Stylish» hoặc «trendy», hợp thời trang. «Old-fashioned», lỗi thời. «Casual», giản dị, thoải mái. «Smart», lịch sự, chỉn chu. «Baggy», rộng thùng thình. «Tight», chật.",
+  [r`h|Style adjectives`,r`{stylish} = {trendy} ↔ {old-fashioned}`,r`{casual} ↔ {smart}`,r`{baggy} ↔ {tight}`],
+  TB(["Tính từ","Nghĩa","Trái nghĩa"],[["stylish / trendy","hợp thời trang","old-fashioned"],["casual","giản dị","smart"],["baggy","rộng","tight"],["comfortable","thoải mái","uncomfortable"]],"Style")),
+ sc("Cách nói về quần áo. Hỏi «What are you wearing?» hoặc «What do you wear to school?». Trả lời «I'm wearing a blue hoodie and jeans». Chú ý «jeans» luôn có -s và đi với động từ số nhiều: «My jeans are new».",
+  [r`h|Nói về trang phục`,r`What are you {wearing}? — I'm wearing a {hoodie}.`,r`w|jeans, trainers, boots → danh từ số nhiều`],
+  DL([["A","What are you wearing to the party?","Bạn mặc gì đến buổi tiệc?"],["B","A smart jacket and black jeans.","Một áo khoác lịch sự và quần bò đen."],["A","Sounds stylish!","Nghe hợp thời trang đấy!"]],"Dialogue")),
+ sc("Giờ luyện nghe. Có ba bước. Một, đọc câu hỏi trước và gạch từ khóa. Hai, đoán loại thông tin cần nghe: một món đồ, một màu sắc, hay một con số. Ba, nghe lần đầu lấy ý chung, nghe lần hai kiểm tra chi tiết. Đừng cố hiểu từng từ.",
+  [r`h|Listening strategy`,r`1. Đọc câu hỏi, gạch từ khóa`,r`2. Đoán loại thông tin: đồ vật / màu / số`,r`3. Nghe lần 1: ý chung · lần 2: chi tiết`],
+  BIG("🎧","Predict before you listen","Chiến lược nghe")),
+ sc("Bài nghe mẫu do cô đọc. «My name is Mai. Last year I used to wear baggy jeans and a big hoodie every day. Now I prefer smart clothes. Today I'm wearing a white shirt, black trousers and trainers.» Câu hỏi: Mai mặc gì hôm nay? Đáp án: áo sơ mi trắng, quần dài đen và giày thể thao.",
+  [r`h|Listening practice`,r`Q: What is Mai wearing today?`,r`→ a {white shirt}, {black trousers}, {trainers}`],
+  PS(`My name is Mai. Last year I used to wear baggy jeans and a big hoodie every day. Now I prefer smart clothes. Today I'm wearing a white shirt, black trousers and trainers.`,"Listening script"))
+],[
+ {q:`"My jeans ___ too tight." Chọn từ đúng.`,o:["is","are","was is","be"],a:1,w:"jeans là danh từ số nhiều nên đi với are."},
+ {q:`Từ trái nghĩa với "baggy" là:`,o:["stylish","tight","casual","smart"],a:1,w:"baggy (rộng) ↔ tight (chật)."}]);
+
+LES("u1e",1,"Grammar: Past continuous; past simple and past continuous","gram",[
+ sc("Chào em! Hôm nay ta học quá khứ tiếp diễn. Dùng để nói về hành động đang diễn ra tại một thời điểm xác định trong quá khứ. Ví dụ «At 8 pm yesterday, I was doing my homework», nghĩa là đúng lúc tám giờ tối qua, em đang làm bài tập.",
+  [r`h|Grammar: Past continuous`,r`k|Hành động đang diễn ra tại một thời điểm trong quá khứ`,r`At 8 pm yesterday, I {was doing} my homework.`],
+  TL("8 pm hôm qua: đang làm bài tập (chưa xong)","At 8 pm, I {was doing} my homework.","Past continuous")),
+ sc("Công thức khẳng định: chủ ngữ cộng was hoặc were, cộng động từ thêm -ing. I, he, she, it dùng «was». You, we, they dùng «were». Phủ định: «wasn't», «weren't». Câu hỏi: đưa was hoặc were lên đầu.",
+  [r`h|Công thức`,r`k|S + was / were + V-ing`,r`I / he / she / it → {was} · you / we / they → {were}`],
+  TB(["Dạng","Công thức","Ví dụ"],[["+","S + was/were + V-ing","She was reading."],["−","S + wasn't/weren't + V-ing","They weren't playing."],["?","Was/Were + S + V-ing?","Were you sleeping?"],["Wh-?","Wh + was/were + S + V-ing?","What were you doing?"]],"Past continuous")),
+ sc("Chính tả thêm -ing. Thông thường chỉ thêm ing: play thành playing. Tận cùng bằng e thì bỏ e: make thành making. Từ ngắn một nguyên âm cộng một phụ âm thì gấp đôi phụ âm: run thành running. Tận cùng ie thì đổi thành y: lie thành lying.",
+  [r`h|Quy tắc thêm -ing`,r`play → {playing} · make → {making}`,r`run → {running} · lie → {lying}`],
+  TB(["Quy tắc","Động từ","V-ing"],[["Thường: +ing","play","playing"],["Tận cùng e: bỏ e","make","making"],["1 nguyên âm + 1 phụ âm: gấp đôi","run","running"],["ie → y","lie","lying"]],"-ing spelling")),
+ sc("Bây giờ kết hợp với quá khứ đơn. Một hành động đang diễn ra thì bị một hành động ngắn xen vào. Hành động đang diễn ra dùng quá khứ tiếp diễn, hành động xen vào dùng quá khứ đơn. «I was cooking when my friend called.» Từ nối «when» đi với hành động ngắn.",
+  [r`h|Past continuous + past simple`,r`k|Dài (đang diễn ra) → was/were V-ing · Ngắn (xen vào) → V2`,r`I {was cooking} when my friend {called}.`],
+  TL("Đang nấu ăn ………… | bạn gọi điện","I {was cooking} when my friend {called}.","Interrupted action")),
+ sc("Từ nối «while» đi với hành động dài, đang diễn ra. «While I was walking home, I saw a friend.» Còn khi hai hành động cùng diễn ra song song, cả hai đều dùng tiếp diễn: «While I was studying, my brother was listening to music.» Em nhớ: when thường đi với hành động ngắn, while với hành động dài.",
+  [r`h|when hay while?`,r`{when} + hành động ngắn (past simple)`,r`{while} + hành động dài (past continuous)`],
+  FM([["While","s"],["was/were V-ing","v"],",",["V2","a"]],["{While} I {was walking} home, I {saw} a friend.","I {was walking} home {when} it {started} to rain."],"when / while"))
+],[
+ {q:`I ___ TV when the phone rang.`,o:["watched","was watching","were watching","watch"],a:1,w:"Hành động đang diễn ra (watching) bị cắt ngang bởi hành động ngắn (rang): was watching."},
+ {q:`Chọn dạng -ing đúng của "run":`,o:["runing","running","runninng","runing"],a:1,w:"run: 1 nguyên âm + 1 phụ âm, gấp đôi phụ âm: running."}]);
+
+LES("u1f",1,"Speaking: Expressing preferences","skill",[
+ sc("Chào em! Hôm nay ta luyện nói cách diễn đạt sự ưa thích, tức «preferences». Đầu tiên là cách hỏi. «Which do you prefer, A or B?» Hoặc «Would you rather do A or B?» Nghĩa là bạn thích cái nào hơn, hoặc bạn muốn làm việc nào hơn.",
+  [r`h|Speaking: Expressing preferences`,r`{Which do you prefer}, A or B?`,r`{Would you rather} + V + A + or + V + B?`],
+  DL([["A","Which do you prefer, hoodies or jackets?","Bạn thích áo hoodie hay áo khoác hơn?"],["B","I prefer hoodies to jackets.","Mình thích hoodie hơn áo khoác."],["A","Why?","Vì sao?"],["B","They're more comfortable.","Vì chúng thoải mái hơn."]],"Asking")),
+ sc("Cách trả lời. «I prefer A to B.» Nhớ dùng giới từ «to», không dùng «than». Hoặc «I'd rather do A than do B», dùng «than» và động từ nguyên mẫu không có to. Hoặc «I like A more than B».",
+  [r`h|Trả lời`,r`k|I prefer + A + to + B`,r`k|I'd rather + V + than + V`,r`k|I like A more than B`],
+  TB(["Cấu trúc","Ví dụ"],[["prefer A to B","I prefer cycling to skateboarding."],["would rather V than V","I'd rather stay home than go out."],["like A more than B","I like baking more than cooking."]],"Preferences")),
+ sc("Khi em nêu ý kiến, em nên đưa lý do ngắn gọn bằng «because». Và để cuộc trò chuyện sinh động, em đồng ý hoặc không đồng ý với bạn. Đồng ý: «Me too», «So do I», «I think so too». Không đồng ý: «I don't agree», «Really? I prefer...». Đồng ý với câu phủ định: «Neither do I».",
+  [r`h|Agree & disagree`,r`Đồng ý: {Me too.} · {So do I.} · {Neither do I.}`,r`Không đồng ý: {I don't agree.} · {Really? I prefer ...}`],
+  DL([["A","I like gaming more than reading.","Mình thích chơi game hơn đọc sách."],["B","Really? I prefer reading, because it's relaxing.","Thật sao? Mình thích đọc hơn vì nó thư giãn."],["A","I see. I don't like football.","Mình hiểu. Mình không thích bóng đá."],["B","Neither do I.","Mình cũng vậy."]],"Agree / disagree")),
+ sc("Giờ em thử nói. Hãy chọn một cặp: phim hoạt hình hay phim hành động, đi bộ hay đạp xe, mùa hè hay mùa đông. Nói theo ba bước: nêu sự ưa thích, đưa một lý do, rồi hỏi lại bạn. Ví dụ: «I prefer summer to winter because I love swimming. What about you?»",
+  [r`h|Your turn`,r`1. {I prefer ... to ...}`,r`2. {because ...}`,r`3. {What about you?}`],
+  EXS(["cartoons or action films?","walking or cycling?","summer or winter?"],"Choose a pair")),
+ sc("Cô nhắc vài lỗi hay gặp. Không viết «I prefer A than B», mà phải «I prefer A to B». Sau «would rather» là động từ nguyên mẫu không «to»: «I'd rather stay», không phải «I'd rather to stay». Sau «prefer» có thể dùng V-ing: «I prefer cycling».",
+  [r`h|Common mistakes`,r`w|I prefer A than B ✘ → I prefer A to B ✔`,r`w|I'd rather to stay ✘ → I'd rather stay ✔`],
+  BIG("🗣️","Say it with a reason!","Lỗi thường gặp"))
+],[
+ {q:`Chọn câu đúng:`,o:["I prefer tea than coffee.","I prefer tea to coffee.","I prefer tea of coffee.","I prefer tea for coffee."],a:1,w:"prefer A to B."},
+ {q:`"I don't like football." — "___"`,o:["So do I.","Neither do I.","Me too, I like it.","I do too."],a:1,w:"Đồng ý với câu phủ định: Neither do I."}]);
+
+/* ===== Tiếng Anh 8 · Unit 2–5 (biên soạn theo chủ điểm, không chép nguyên văn sách) ===== */
+UNITS[2].L=[["u2a","Vocabulary: The senses","voc"],["u2b","Grammar: Verbs of the senses","gram"],["u2c","Reading: Our amazing senses","skill"]];
+UNITS[3].L=[["u3a","Vocabulary: Natural features","voc"],["u3b","Grammar: Present perfect simple and continuous","gram"],["u3c","Listening & Speaking: Extreme adventures","skill"]];
+UNITS[4].L=[["u4a","Vocabulary: Materials and objects","voc"],["u4b","Grammar: Quantifiers","gram"],["u4c","Reading: Reduce, reuse, recycle","skill"]];
+UNITS[5].L=[["u5a","Vocabulary: Technology and the future","voc"],["u5b","Grammar: will, be going to, first conditional","gram"],["u5c","Writing: My predictions","skill"]];
+
+/* ---------- Unit 2 Sensations ---------- */
+VOC("u2a",2,"Vocabulary: The senses","các giác quan",
+ ["The five senses",[["👀","sight","/saɪt/","thị giác"],["👂","hearing","/ˈhɪərɪŋ/","thính giác"],["👃","smell","/smel/","khứu giác"],["👅","taste","/teɪst/","vị giác"]]],
+ ["Describing sensations",[["🌸","fragrant","/ˈfreɪɡrənt/","thơm ngát"],["📢","deafening","/ˈdefənɪŋ/","điếc tai, rất ồn"],["🍋","sour","/ˈsaʊə/","chua"],["🧊","freezing","/ˈfriːzɪŋ/","lạnh buốt"]]],
+ [["A","What does the soup taste like?","Món súp có vị thế nào?"],["B","It tastes sour, but it smells fragrant.","Nó có vị chua nhưng mùi thơm."],["A","The music is deafening in here!","Nhạc ở đây to điếc tai!"]],
+ [Q("Từ nào chỉ \"vị giác\"?",["sight","taste","hearing","smell"],1,"taste = vị giác."),Q("\"deafening\" nghĩa là",["thơm ngát","rất ồn, điếc tai","lạnh buốt","chua"],1,"deafening = ồn đến điếc tai.")]);
+
+GRM("u2b",2,"Grammar: Verbs of the senses","Các động từ chỉ giác quan như «look», «sound», «smell», «taste», «feel» đứng trước tính từ, không dùng trạng từ.",
+ [["S","s"],["+","+"],["look / sound / smell / taste / feel","v"],["+","+"],["adjective","x"]],
+ ["The soup {smells} delicious.","That {sounds} great!","She {looks} tired.","The blanket {feels} soft."],
+ ["Sau look, sound, smell, taste, feel dùng tính từ","Muốn so sánh dùng «look like» + danh từ","Không nói «smells deliciously», phải nói «smells delicious»"],
+ [["Đúng","Sai"],[["It smells good.","It smells well."],["It looks like rain.","It looks rain."],["The cake tastes sweet.","The cake tastes sweetly."]]],
+ [["A","This perfume smells lovely.","Nước hoa này thơm quá."],["B","It looks expensive, too!","Trông nó cũng đắt nữa!"]],
+ [Q("Chọn câu đúng:",["It tastes badly.","It tastes bad.","It tastes like bad.","It tastes baddy."],1,"Sau taste dùng tính từ: bad."),Q("That music ____ wonderful.",["sounds","sounds like","sounding","sounds well"],0,"sound + adjective.")]);
+
+SKL("u2c",2,"Reading: Our amazing senses",[["Skim","đọc tiêu đề và câu đầu mỗi đoạn"],["Underline","gạch từ khóa về giác quan"],["Check","đối chiếu đáp án với đoạn văn"]],
+ `We use our five senses every day. Our eyes help us to see colours and shapes.\nOur ears hear sounds, from quiet whispers to loud music.\nOur nose can smell thousands of different things, and smell is closely linked to taste.\nThat is why food tastes strange when you have a cold.`,
+ [["How many senses do we use?","Five."],["Which senses are linked?","Smell and taste."],["Why does food taste strange with a cold?","Because the nose is blocked, so smell is weaker."]],
+ `My favourite sense is hearing. I love listening to music because it makes me feel relaxed.\nWhen I hear my favourite song, I feel happy and full of energy.`,
+ [Q("Smell is closely linked to",["sight","taste","hearing","touch"],1,"Đoạn văn nói smell liên quan chặt chẽ đến taste."),Q("We use ____ senses every day.",["three","four","five","six"],2,"Five senses.")]);
+
+/* ---------- Unit 3 Adventure ---------- */
+VOC("u3a",3,"Vocabulary: Natural features","các địa hình thiên nhiên",
+ ["Land",[["⛰️","mountain","/ˈmaʊntɪn/","núi"],["🏜️","desert","/ˈdezət/","sa mạc"],["🌋","volcano","/vɒlˈkeɪnəʊ/","núi lửa"],["🕳️","cave","/keɪv/","hang động"]]],
+ ["Water and forest",[["🌊","waterfall","/ˈwɔːtəfɔːl/","thác nước"],["🏝️","island","/ˈaɪlənd/","hòn đảo"],["🌳","rainforest","/ˈreɪnfɒrɪst/","rừng nhiệt đới"],["🏞️","valley","/ˈvæli/","thung lũng"]]],
+ [["A","Have you ever visited a volcano?","Bạn đã bao giờ thăm núi lửa chưa?"],["B","No, but I've climbed a mountain.","Chưa, nhưng mình đã leo núi."]],
+ [Q("\"waterfall\" nghĩa là",["thác nước","hang động","sa mạc","thung lũng"],0,"waterfall = thác nước."),Q("Nơi rất khô, nhiều cát là",["rainforest","island","desert","valley"],2,"desert = sa mạc.")]);
+
+GRM("u3b",3,"Grammar: Present perfect simple and continuous","Present perfect simple nói về kết quả hoặc trải nghiệm. Present perfect continuous nhấn mạnh quá trình kéo dài đến hiện tại.",
+ [["have / has","v"],["+","+"],["been + V-ing","x"],["(continuous)","s"]],
+ ["I {have visited} three islands.","She {has been climbing} for two hours.","They {have been walking} since morning.","He {has just finished} the trip."],
+ ["Simple: have/has + V3, nói kết quả hoặc số lần","Continuous: have/has been + V-ing, nói thời gian kéo dài","for + khoảng thời gian, since + mốc thời gian"],
+ [["Dạng","Ví dụ"],[["Simple","I've read the book. (đã xong)"],["Continuous","I've been reading all day. (đang kéo dài)"],["for / since","for 3 hours / since 8 o'clock"]]],
+ [["A","You look tired. What have you been doing?","Trông bạn mệt. Bạn đã làm gì vậy?"],["B","I've been hiking since six o'clock.","Mình đi bộ đường dài từ sáu giờ."]],
+ [Q("She ____ here for two hours.",["has waited","has been waiting","waits","waited"],1,"for two hours → nhấn mạnh quá trình: has been waiting."),Q("Chọn đúng:",["I have lived here since 5 years.","I have lived here for 5 years.","I live here for 5 years.","I am living here since 5 years."],1,"for + khoảng thời gian.")]);
+
+SKL("u3c",3,"Listening & Speaking: Extreme adventures",[["Predict","đoán nội dung từ tiêu đề"],["Key words","nghe từ khóa: số, tên, nơi chốn"],["Speak","nói bằng câu đầy đủ, có lí do"]],
+ `Last summer, Nam went on an adventure holiday in the mountains. He has been training for a year.\nOn the first day, he walked for six hours and slept in a small tent.\nThe weather was cold and windy, but the view from the top was amazing.\nNam says it was the best experience of his life.`,
+ [["Where did Nam go?","To the mountains."],["How long did he walk on the first day?","Six hours."],["What was the weather like?","Cold and windy."]],
+ `I would love to try an extreme adventure. I have never climbed a mountain, but I have been training for a month.\nI think it would be exciting, although a little scary.`,
+ [Q("Nam slept in",["a hotel","a tent","a cave","a house"],1,"He slept in a small tent."),Q("How did Nam feel about the trip?",["It was boring","It was the best experience","It was too short","It was easy"],1,"best experience of his life.")]);
+
+/* ---------- Unit 4 Material world ---------- */
+VOC("u4a",4,"Vocabulary: Materials and objects","các vật liệu và đồ vật",
+ ["Materials",[["🧱","brick","/brɪk/","gạch"],["🪵","wood","/wʊd/","gỗ"],["🥤","plastic","/ˈplæstɪk/","nhựa"],["🔩","metal","/ˈmetl/","kim loại"]]],
+ ["More materials",[["🫙","glass","/ɡlɑːs/","thủy tinh"],["📄","paper","/ˈpeɪpə/","giấy"],["👖","cotton","/ˈkɒtn/","vải cotton"],["🧶","wool","/wʊl/","len"]]],
+ [["A","What is your bottle made of?","Chai của bạn làm bằng gì?"],["B","It's made of metal. It's reusable.","Nó làm bằng kim loại. Dùng lại được."]],
+ [Q("\"wool\" nghĩa là",["gỗ","len","giấy","gạch"],1,"wool = len."),Q("Chai thủy tinh là",["plastic bottle","glass bottle","paper bottle","wood bottle"],1,"glass = thủy tinh.")]);
+
+GRM("u4b",4,"Grammar: Quantifiers","Từ chỉ số lượng giúp ta nói có bao nhiêu. Danh từ đếm được dùng «many», «a few»; không đếm được dùng «much», «a little»; cả hai dùng «a lot of».",
+ [["many / a few","v"],["+","+"],["countable (plural)","s"],["much / a little","v"],["+","+"],["uncountable","x"]],
+ ["There are {many} bottles.","We have {a few} cans.","There isn't {much} water.","I need {a little} paper."],
+ ["Đếm được: many, a few, few","Không đếm được: much, a little, little","a lot of dùng cho cả hai, nhất là câu khẳng định","enough đứng trước danh từ, sau tính từ"],
+ [["Loại danh từ","Từ chỉ số lượng"],[["Đếm được","many, a few, few, several"],["Không đếm được","much, a little, little"],["Cả hai","a lot of, some, enough"]]],
+ [["A","How much plastic do we use?","Chúng ta dùng bao nhiêu nhựa?"],["B","A lot of it. How many bags do you have?","Rất nhiều. Bạn có bao nhiêu túi?"]],
+ [Q("How ____ rubbish is there?",["many","much","few","a few"],1,"rubbish không đếm được → much."),Q("There are ____ trees in my garden.",["a little","much","a few","a little of"],2,"trees đếm được → a few.")]);
+
+SKL("u4c",4,"Reading: Reduce, reuse, recycle",[["Title","đoán chủ đề từ tiêu đề"],["Topic sentence","câu đầu thường là ý chính"],["Examples","tìm ví dụ minh họa ý chính"]],
+ `Every year, people throw away millions of tonnes of plastic. Much of it ends up in the sea.\nWe can help by following three simple rules: reduce, reuse and recycle.\nFirst, reduce the amount of plastic you use. Second, reuse bottles and bags.\nFinally, recycle paper, glass and metal so they can become new things.`,
+ [["What do people throw away every year?","Millions of tonnes of plastic."],["What are the three rules?","Reduce, reuse and recycle."],["What can we recycle?","Paper, glass and metal."]],
+ `At home, my family tries to reduce waste. We use cloth bags instead of plastic bags.\nWe also recycle paper and cans. Small actions can make a big difference.`,
+ [Q("The three rules are",["reduce, reuse, recycle","buy, use, throw","wash, dry, fold","cut, glue, paint"],0,"Reduce, reuse, recycle."),Q("Much plastic ends up",["in shops","in the sea","in schools","in gardens"],1,"Much of it ends up in the sea.")]);
+
+/* ---------- Unit 5 Years ahead ---------- */
+VOC("u5a",5,"Vocabulary: Technology and the future","công nghệ và tương lai",
+ ["Technology",[["🤖","robot","/ˈrəʊbɒt/","người máy"],["🚗","electric car","/ɪˈlektrɪk kɑː/","ô tô điện"],["🛰️","satellite","/ˈsætəlaɪt/","vệ tinh"],["🧠","artificial intelligence","/ˌɑːtɪˈfɪʃl ɪnˈtelɪdʒəns/","trí tuệ nhân tạo"]]],
+ ["Future life",[["🏠","smart home","/smɑːt həʊm/","nhà thông minh"],["🚀","spaceship","/ˈspeɪsʃɪp/","tàu vũ trụ"],["🌱","renewable energy","/rɪˈnjuːəbl ˈenədʒi/","năng lượng tái tạo"],["💻","online","/ˌɒnˈlaɪn/","trực tuyến"]]],
+ [["A","Do you think robots will help us at home?","Bạn nghĩ người máy sẽ giúp chúng ta ở nhà không?"],["B","Yes, I think we'll all live in smart homes.","Có, mình nghĩ ai cũng sẽ sống trong nhà thông minh."]],
+ [Q("\"satellite\" nghĩa là",["vệ tinh","người máy","tàu vũ trụ","nhà thông minh"],0,"satellite = vệ tinh."),Q("\"renewable energy\" là",["năng lượng tái tạo","năng lượng hạt nhân","xăng","điện thoại"],0,"Renewable = tái tạo.")]);
+
+GRM("u5b",5,"Grammar: will, be going to, first conditional","Dùng «will» để dự đoán hoặc quyết định tức thời, «be going to» cho kế hoạch đã có hoặc dự đoán có căn cứ. Câu điều kiện loại một nói về điều có thể xảy ra ở tương lai.",
+ [["If","s"],["+","+"],["present simple","v"],[",","+"],["will + V","x"]],
+ ["If it {rains}, we {will stay} at home.","I {am going to} study abroad.","She {will} help you if you ask.","If you {recycle}, you {will help} the planet."],
+ ["will: dự đoán, quyết định ngay lúc nói, lời hứa","be going to: kế hoạch hoặc dự đoán có dấu hiệu","If + hiện tại đơn, will + động từ nguyên mẫu","Không dùng will sau If trong mệnh đề điều kiện"],
+ [["Dùng","Ví dụ"],[["will","I think robots will do housework."],["be going to","Look at the clouds! It's going to rain."],["First conditional","If I study hard, I will pass."]]],
+ [["A","What are you going to do this weekend?","Cuối tuần này bạn định làm gì?"],["B","If it's sunny, I'll go cycling.","Nếu trời nắng mình sẽ đi đạp xe."]],
+ [Q("If she ____ hard, she will pass.",["studies","will study","studied","is studying"],0,"If + hiện tại đơn."),Q("Look at those clouds! It ____ rain.",["will","is going to","would","rained"],1,"Dự đoán có dấu hiệu: be going to.")]);
+
+SKL("u5c",5,"Writing: My predictions",[["Plan","chọn 3 ý: nhà ở, trường học, đi lại"],["Use will","viết dự đoán bằng will / won't"],["Link","dùng and, but, because để nối ý"]],
+ `In twenty years' time, life will be very different. Many people will work from home, and robots will do the boring jobs.\nCars will be electric, and we won't use petrol any more.\nStudents will learn online, but they will still meet their friends at school.`,
+ [["Where will many people work?","At home."],["What will cars be like?","Electric."],["What will students do?","Learn online but still meet friends at school."]],
+ `I think life will be easier in the future. Robots will help us at home, and we will travel in flying cars.\nHowever, I hope we will still spend time with our families.`,
+ [Q("Cars in twenty years will be",["electric","petrol only","slow","square"],0,"Cars will be electric."),Q("Câu dự đoán đúng là",["Robots will help us.","Robots helps will us.","Robots will helping us.","Robots are will help."],0,"will + động từ nguyên mẫu.")]);
+
+/* ===== Tiếng Anh 8 · Unit 6–8 ===== */
+UNITS[6].L=[["u6a","Vocabulary: School and study","voc"],["u6b","Grammar: Modal verbs (obligation and advice)","gram"],["u6c","Speaking: Giving advice","skill"]];
+UNITS[7].L=[["u7a","Vocabulary: Inventions","voc"],["u7b","Grammar: Relative clauses","gram"],["u7c","Reading: Great inventions","skill"]];
+UNITS[8].L=[["u8a","Vocabulary: Films and TV","voc"],["u8b","Grammar: The passive","gram"],["u8c","Writing: A film review","skill"]];
+
+VOC("u6a",6,"Vocabulary: School and study","trường học và việc học",
+ ["School life",[["📚","subject","/ˈsʌbdʒɪkt/","môn học"],["📝","homework","/ˈhəʊmwɜːk/","bài tập về nhà"],["🎓","exam","/ɪɡˈzæm/","kì thi"],["👩‍🏫","timetable","/ˈtaɪmteɪbl/","thời khóa biểu"]]],
+ ["Study skills",[["🧠","revise","/rɪˈvaɪz/","ôn tập"],["🗒️","take notes","/teɪk nəʊts/","ghi chép"],["🤝","cooperate","/kəʊˈɒpəreɪt/","hợp tác"],["⏰","deadline","/ˈdedlaɪn/","hạn chót"]]],
+ [["A","When is the deadline for the project?","Hạn chót của dự án là khi nào?"],["B","Friday. I need to revise for the exam too.","Thứ Sáu. Mình còn phải ôn thi nữa."]],
+ [Q("\"revise\" nghĩa là",["ôn tập","viết","ngủ","chơi"],0,"revise = ôn tập."),Q("\"timetable\" là",["thời khóa biểu","bài thi","môn học","hạn chót"],0,"timetable = thời khóa biểu.")]);
+
+GRM("u6b",6,"Grammar: Modal verbs (obligation and advice)","Các động từ khuyết thiếu giúp ta nói về bắt buộc và lời khuyên: «must», «have to», «should», «mustn't», «don't have to».",
+ [["S","s"],["+","+"],["must / have to / should","v"],["+","+"],["V (nguyên mẫu)","x"]],
+ ["You {must} wear a uniform.","We {have to} finish by five.","You {should} revise every day.","You {mustn't} use phones in class."],
+ ["must / have to: bắt buộc","mustn't: cấm; don't have to: không cần thiết","should: lời khuyên","Sau modal luôn là động từ nguyên mẫu"],
+ [["Cấu trúc","Nghĩa"],[["must / have to","phải"],["mustn't","cấm, không được"],["don't have to","không cần (nhưng được phép)"],["should","nên"]]],
+ [["A","Do I have to wear a uniform?","Mình có phải mặc đồng phục không?"],["B","Yes, and you mustn't be late.","Có, và bạn không được đi trễ."]],
+ [Q("You ____ run in the corridor. It's against the rules.",["mustn't","don't have to","should","have to"],0,"Cấm: mustn't."),Q("Tomorrow is Sunday, so we ____ go to school.",["mustn't","don't have to","must","should"],1,"Không cần: don't have to.")]);
+
+SKL("u6c",6,"Speaking: Giving advice",[["Start","I think you should… / Why don't you…?"],["Reason","because… / so that…"],["Polite","dùng giọng nhẹ nhàng, không ra lệnh"]],
+ `A: I always feel nervous before exams. What should I do?\nB: I think you should revise a little every day. You shouldn't study all night.\nA: Anything else?\nB: Yes, you should sleep well and eat a healthy breakfast.`,
+ [["What problem does A have?","A feels nervous before exams."],["What does B advise first?","Revise a little every day."],["What else should A do?","Sleep well and eat a healthy breakfast."]],
+ `You should talk to your teacher if you don't understand a lesson. Why don't you join a study group? It will help you learn with friends.`,
+ [Q("Câu đưa lời khuyên đúng là",["You should sleep early.","You should to sleep early.","You must sleeps early.","You should sleeping early."],0,"should + V."),Q("\"Why don't you…?\" dùng để",["đưa lời khuyên","từ chối","hỏi tuổi","cảm ơn"],0,"Why don't you…? = gợi ý.")]);
+
+VOC("u7a",7,"Vocabulary: Inventions","các phát minh",
+ ["Everyday inventions",[["💡","light bulb","/laɪt bʌlb/","bóng đèn"],["📱","smartphone","/ˈsmɑːtfəʊn/","điện thoại thông minh"],["🕰️","clock","/klɒk/","đồng hồ"],["✈️","aeroplane","/ˈeərəpleɪn/","máy bay"]]],
+ ["Talking about inventions",[["🔬","invent","/ɪnˈvent/","phát minh"],["🔍","discover","/dɪˈskʌvə/","khám phá"],["⚙️","device","/dɪˈvaɪs/","thiết bị"],["🧪","experiment","/ɪkˈsperɪmənt/","thí nghiệm"]]],
+ [["A","Who invented the light bulb?","Ai đã phát minh ra bóng đèn?"],["B","Thomas Edison made it popular.","Thomas Edison làm nó phổ biến."]],
+ [Q("\"invent\" nghĩa là",["phát minh","mua","bán","sửa"],0,"invent = phát minh."),Q("\"device\" nghĩa là",["thiết bị","thí nghiệm","đồng hồ","máy bay"],0,"device = thiết bị.")]);
+
+GRM("u7b",7,"Grammar: Relative clauses","Mệnh đề quan hệ bổ sung thông tin cho danh từ: «who» cho người, «which» cho vật, «where» cho nơi chốn, «that» cho người hoặc vật.",
+ [["noun","s"],["+","+"],["who / which / that / where","v"],["+","+"],["clause","x"]],
+ ["The man {who} invented it is famous.","It is a device {which} saves energy.","This is the lab {where} he works.","The phone {that} I bought is new."],
+ ["who: chỉ người","which: chỉ vật","where: chỉ nơi chốn","that: người hoặc vật, trong mệnh đề xác định"],
+ [["Từ","Thay cho"],[["who","người"],["which","vật, sự việc"],["where","nơi chốn"],["that","người hoặc vật"]]],
+ [["A","What is a vacuum cleaner?","Máy hút bụi là gì?"],["B","It's a machine which cleans floors.","Là một cái máy làm sạch sàn nhà."]],
+ [Q("The girl ____ won the prize is my friend.",["who","which","where","what"],0,"Chỉ người: who."),Q("This is the school ____ I study.",["where","who","which","when"],0,"Nơi chốn: where.")]);
+
+SKL("u7c",7,"Reading: Great inventions",[["Skim","đọc nhanh để biết bài nói về phát minh nào"],["Dates","gạch năm và tên người"],["Meaning","đoán nghĩa từ mới từ ngữ cảnh"]],
+ `The light bulb is one of the most useful inventions. Before it, people used candles and oil lamps.\nThomas Edison made a practical electric light bulb in 1879. It was a device which could work for many hours.\nToday, LED bulbs use less energy and last much longer.`,
+ [["What did people use before the light bulb?","Candles and oil lamps."],["When did Edison make a practical light bulb?","In 1879."],["What is good about LED bulbs?","They use less energy and last longer."]],
+ `I think the smartphone is the best invention. It is a device that helps us communicate, learn and have fun. However, we should not use it too much.`,
+ [Q("Edison made a practical bulb in",["1879","1789","1979","1897"],0,"In 1879."),Q("LED bulbs",["use less energy","use more energy","are older","are dangerous"],0,"They use less energy.")]);
+
+VOC("u8a",8,"Vocabulary: Films and TV","phim ảnh và truyền hình",
+ ["Film genres",[["😂","comedy","/ˈkɒmədi/","phim hài"],["👻","horror","/ˈhɒrə/","phim kinh dị"],["🚀","science fiction","/ˌsaɪəns ˈfɪkʃn/","phim khoa học viễn tưởng"],["🎞️","documentary","/ˌdɒkjuˈmentri/","phim tài liệu"]]],
+ ["TV and cinema",[["📺","channel","/ˈtʃænl/","kênh truyền hình"],["🎬","director","/dəˈrektə/","đạo diễn"],["🎭","actor","/ˈæktə/","diễn viên"],["⭐","review","/rɪˈvjuː/","bài đánh giá"]]],
+ [["A","What kind of films do you like?","Bạn thích thể loại phim nào?"],["B","I love comedies, but I can't stand horror films.","Mình thích phim hài nhưng không chịu nổi phim kinh dị."]],
+ [Q("\"documentary\" là",["phim tài liệu","phim hài","phim kinh dị","đạo diễn"],0,"documentary = phim tài liệu."),Q("Người làm phim, chỉ đạo diễn viên là",["director","channel","review","comedy"],0,"director = đạo diễn.")]);
+
+GRM("u8b",8,"Grammar: The passive","Câu bị động nhấn mạnh hành động hoặc đối tượng chịu tác động. Hiện tại đơn dùng «am/is/are + V3», quá khứ đơn dùng «was/were + V3».",
+ [["object","s"],["+","+"],["be","v"],["+","+"],["V3 (past participle)","x"]],
+ ["English {is spoken} in many countries.","The film {was directed} by a young man.","These cars {are made} in Vietnam.","The letters {were sent} yesterday."],
+ ["Hiện tại đơn: am/is/are + V3","Quá khứ đơn: was/were + V3","Dùng «by + người» khi cần nói ai làm","Tân ngữ của câu chủ động trở thành chủ ngữ của câu bị động"],
+ [["Chủ động","Bị động"],[["People speak English.","English is spoken."],["He wrote the book.","The book was written by him."],["They make cars here.","Cars are made here."]]],
+ [["A","When was this film made?","Bộ phim này được làm khi nào?"],["B","It was made in 2019 and is watched by millions.","Nó được làm năm 2019 và hàng triệu người xem."]],
+ [Q("The book ____ by a famous writer.",["was written","wrote","is write","has wrote"],0,"was + V3."),Q("Cars ____ in this factory every day.",["are made","make","made","is made"],0,"Hiện tại đơn bị động: are made.")]);
+
+SKL("u8c",8,"Writing: A film review",[["Intro","tên phim, thể loại, đạo diễn"],["Plot","kể ngắn gọn nội dung, không tiết lộ kết"],["Opinion","I think… / I loved… / I recommend…"]],
+ `Last weekend, I watched a science fiction film called Space Friends. It was directed by a young Vietnamese director.\nThe story is about three children who find a robot. The special effects are amazing.\nI loved the film because it was funny and exciting. I recommend it to everyone.`,
+ [["What kind of film is Space Friends?","Science fiction."],["Who is the story about?","Three children who find a robot."],["Does the writer recommend it?","Yes, to everyone."]],
+ `My favourite film is a comedy. It was made in 2020. The actors are brilliant and the story is very funny. I think it is worth watching.`,
+ [Q("A film review usually includes",["opinion and recommendation","a recipe","a map","a timetable"],0,"Review có ý kiến và lời khuyên xem."),Q("Câu bị động đúng là",["The film was directed by him.","The film directed by him was.","Him directed the film was.","The film was direct by him."],0,"was + V3.")]);
+
+/* ===== Thẻ ghi nhớ · Gia sư · Đề thi thử Unit 1 (Tiếng Anh 8) ===== */
+[
+["v1","voc","Popular interests","{collecting} · {gaming} · {vlogging} · {photography}","I'm {into} vlogging. (Mình thích làm vlog.)","be into + V-ing / noun."],
+["v2","voc","Active & hands-on","{skateboarding} · {cycling} · {baking} · {cosplay}","She's {keen on} baking.","be keen on / crazy about / fond of + V-ing."],
+["v3","voc","hobby / craze / trend","{hobby} riêng · {craze} nhất thời · {trend} lâu hơn","Loom bands were a {craze}.","craze = fad."],
+["v4","voc","Clothes","{hoodie} · {trainers} · {jeans} · {jacket} · {boots} · {cap}","My {jeans} {are} new.","jeans, trainers, boots: danh từ số nhiều."],
+["v5","voc","Style adjectives","{stylish} = {trendy} ↔ {old-fashioned} · {baggy} ↔ {tight}","Her style is {casual} but {stylish}.","casual ↔ smart."],
+["g1","gram","used to: khẳng định","S + {used to} + V","I {used to} collect stickers.","Thói quen cũ, nay không còn."],
+["g2","gram","used to: phủ định, hỏi","S + {didn't use to} + V · {Did} + S + {use to} + V?","I {didn't use to} like fish.","didn't used to ✘ → didn't use to ✔"],
+["g3","gram","used to và past simple","Thói quen → used to · một lần có thời gian → past simple","I used to walk to school. I walked there yesterday.","be used to + V-ing = quen với."],
+["g4","gram","Past continuous: công thức","S + {was / were} + V-ing","She {was reading}. They {were playing}.","I/he/she/it → was; you/we/they → were."],
+["g5","gram","Quy tắc thêm -ing","play → {playing} · make → {making} · run → {running} · lie → {lying}","He was {running}.","Bỏ e, gấp đôi phụ âm, ie → y."],
+["g6","gram","past simple + past continuous","I {was cooking} when my friend {called}.","{While} I {was walking}, I {saw} a friend.","when + hành động ngắn · while + hành động dài."],
+["s1","skill","Hỏi sở thích","{Which do you prefer}, A or B? · {Would you rather} ...?","Which do you prefer, hoodies or jackets?","Hỏi lại: What about you?"],
+["s2","skill","Nói sở thích","{prefer A to B} · {would rather V than V} · {like A more than B}","I prefer cycling to skateboarding.","prefer A than B ✘."],
+["s3","skill","Đồng ý, không đồng ý","{Me too} · {So do I} · {Neither do I} · {I don't agree}","A: I don't like football. B: Neither do I.","Đồng ý với câu phủ định: Neither do I."]
+].forEach(([id,s,t,f,ex,tip])=>CARDS.push({id,s,t,f,ex,tip}));
+
+const PROBS=[
+{t:"Chọn used to hay past simple",q:"When I was little, I ___ (play) with toy cars every day.",ans:"used to play",
+ st:["Đọc kỹ: có When I was little và every day.","Nhận diện: thói quen lặp lại trong quá khứ, nay không còn → used to + V.","Áp dụng: used to play.","Kiểm tra: không thêm -ed sau used to; câu phủ định sẽ là didn't use to play."]},
+{t:"Sửa lỗi sai",q:"I didn't used to like tomatoes.",ans:"I didn't use to like tomatoes.",
+ st:["Đọc kỹ: câu phủ định có didn't và used.","Nhận diện: sau didn't, used trở thành use.","Áp dụng: didn't used to → didn't use to.","Kiểm tra: I didn't use to like tomatoes."]},
+{t:"Chia quá khứ tiếp diễn",q:"At 8 pm yesterday, we ___ (watch) a film.",ans:"were watching",
+ st:["Đọc kỹ: At 8 pm yesterday là thời điểm xác định trong quá khứ.","Nhận diện: hành động đang diễn ra → was/were + V-ing; chủ ngữ we → were.","Áp dụng: were watching.","Kiểm tra: There is -ing, và were đi với we."]},
+{t:"Past simple hay continuous",q:"I ___ (walk) home when it ___ (start) to rain.",ans:"was walking; started",
+ st:["Đọc kỹ: hai hành động, một dài, một xen vào.","Nhận diện: hành động dài → past continuous; hành động ngắn đi với when → past simple.","Áp dụng: was walking; started.","Kiểm tra: I was walking home when it started to rain."]},
+{t:"Chính tả -ing",q:"Viết dạng -ing của: make, run, lie, play.",ans:"making, running, lying, playing",
+ st:["Đọc kỹ: bốn động từ.","Nhận diện: make (tận cùng e), run (1 nguyên âm + 1 phụ âm), lie (ie), play (thường).","Áp dụng: making, running, lying, playing.","Kiểm tra: mỗi từ khớp một quy tắc ở thẻ ghi nhớ."]},
+{t:"Nói về sở thích",q:"Sửa: I prefer tea than coffee.",ans:"I prefer tea to coffee.",
+ st:["Đọc kỹ: câu dùng prefer với than.","Nhận diện: prefer A to B (không dùng than).","Áp dụng: than → to.","Kiểm tra: I prefer tea to coffee."]}];
+
+const PAS1="Last summer, Linh was staying with her grandmother in a small town. She used to spend every afternoon in the garden. One day, while she was reading under a tree, she heard a strange noise. She looked up and saw a small cat in the tree. The cat was scared, so Linh climbed carefully and helped it down. Her grandmother was cooking dinner when Linh came in with the cat. They decided to keep it. Linh felt very proud.";
+const EXAM=[
+{s:"phon",q:"Which word has the main stress on the SECOND syllable?",o:["hobby","collect","trendy","cycling"],a:1,w:"collect /kəˈlekt/ nhấn âm hai."},
+{s:"phon",q:"Which word has a different vowel sound in the underlined part? (trainers, cap, hoodie)",o:["trainers: ai","cap: a","hoodie: oo","all the same"],a:0,w:"trainers /ˈtreɪnəz/ có âm /eɪ/, khác /æ/ của cap."},
+{s:"phon",q:"How many syllables does \"photography\" have?",o:["2","3","4","5"],a:2,w:"pho-tog-ra-phy: 4 âm tiết."},
+{s:"voc",q:"A short period when something is very popular is a ___.",o:["hobby","craze","habit","trend line"],a:1,w:"craze là cơn sốt nhất thời."},
+{s:"voc",q:"I'm crazy ___ cosplay.",o:["on","about","for","with"],a:1,w:"be crazy about."},
+{s:"voc",q:"Opposite of \"old-fashioned\":",o:["trendy","tight","baggy","smart"],a:0,w:"old-fashioned ↔ trendy / stylish."},
+{s:"voc",q:"My jeans ___ too tight.",o:["is","are","was","be"],a:1,w:"jeans số nhiều: are."},
+{s:"voc",q:"She's keen ___ cycling.",o:["of","in","on","at"],a:2,w:"be keen on."},
+{s:"gram",q:"When I was a child, I ___ play outside every day.",o:["use to","used to","was used to","am used to"],a:1,w:"used to + V: thói quen cũ."},
+{s:"gram",q:"I ___ like spicy food, but now I love it.",o:["didn't used to","didn't use to","not use to","don't use to"],a:1,w:"didn't use to + V."},
+{s:"gram",q:"___ you use to live in Da Nang?",o:["Do","Did","Were","Are"],a:1,w:"Did + S + use to + V?"},
+{s:"gram",q:"At 9 o'clock last night, I ___ my homework.",o:["did","was doing","were doing","do"],a:1,w:"Thời điểm xác định trong quá khứ: was doing."},
+{s:"gram",q:"They ___ football when it started to rain.",o:["played","was playing","were playing","play"],a:2,w:"they → were playing."},
+{s:"gram",q:"I ___ home when I saw an old friend.",o:["walked","was walking","walk","were walking"],a:1,w:"Hành động dài, bị xen vào: was walking."},
+{s:"gram",q:"The -ing form of \"lie\" is",o:["lieing","lying","liing","lyeing"],a:1,w:"ie → y + ing: lying."},
+{s:"gram",q:"I prefer reading ___ watching TV.",o:["than","to","from","over"],a:1,w:"prefer A to B."},
+{s:"read",p:PAS1,q:"Where was Linh staying last summer?",o:["In a city flat","With her grandmother","At school","At a camp"],a:1,w:"Linh was staying with her grandmother in a small town."},
+{s:"read",p:PAS1,q:"What did Linh used to do every afternoon?",o:["Play football","Spend time in the garden","Cook dinner","Visit friends"],a:1,w:"She used to spend every afternoon in the garden."},
+{s:"read",p:PAS1,q:"What was Linh doing when she heard a noise?",o:["Cooking","Reading under a tree","Sleeping","Climbing"],a:1,w:"While she was reading under a tree, she heard a strange noise."},
+{s:"read",p:PAS1,q:"Which statement is true?",o:["The cat was happy in the tree.","Linh kept the cat.","Grandmother was reading.","Linh felt bored."],a:1,w:"They decided to keep it."}];
+
+/* ===== Thẻ + đề luyện bổ sung · Unit 2–8 ===== */
+[
+["u2b","Verbs of the senses","S + look/sound/smell/taste/feel + adjective","It smells delicious.","Dùng tính từ, không dùng trạng từ."],
+["u3b","Present perfect simple / continuous","have/has V3 · have/has been V-ing","I've been hiking for two hours.","for + khoảng, since + mốc."],
+["u4b","Quantifiers","many/few (đếm được) · much/little (không đếm được)","How much water? How many bottles?","a lot of dùng cho cả hai."],
+["u5b","will / be going to / first conditional","If + present simple, will + V","If it rains, we will stay home.","Không dùng will sau If."],
+["u6b","Modal verbs","must · have to · should · mustn't · don't have to","You mustn't be late.","mustn't (cấm) khác don't have to (không cần)."],
+["u7b","Relative clauses","who (người) · which (vật) · where (nơi) · that","The man who invented it…","Chọn who/which theo danh từ đứng trước."],
+["u8b","The passive","am/is/are + V3 · was/were + V3","The film was directed by…","Nhớ chia động từ be."]
+].forEach(([l,t,f,ex,tip],i)=>CARDS.push({id:"n"+i,s:"gram",t:l.toUpperCase()+" · "+t,f,ex,tip}));
+[
+{s:"gram",q:"The soup smells ____.",o:["delicious","deliciously","deliciousness","delicious of"],a:0,w:"Sau smell dùng tính từ."},
+{s:"gram",q:"She ____ for two hours.",o:["has been walking","walks","has walk","walked since"],a:0,w:"for two hours → continuous."},
+{s:"gram",q:"How ____ water is there?",o:["much","many","few","a few"],a:0,w:"water không đếm được."},
+{s:"gram",q:"If it ____ tomorrow, we'll stay home.",o:["rains","will rain","rained","raining"],a:0,w:"If + hiện tại đơn."},
+{s:"gram",q:"You ____ be late for school. It's a rule.",o:["mustn't","don't have to","should","can"],a:0,w:"Cấm: mustn't."},
+{s:"gram",q:"The woman ____ lives next door is a doctor.",o:["who","which","where","what"],a:0,w:"Chỉ người: who."},
+{s:"gram",q:"The room ____ every day.",o:["is cleaned","cleans","cleaned","cleaning"],a:0,w:"is + V3."},
+{s:"voc",q:"\"fragrant\" means",o:["thơm ngát","chua","lạnh buốt","ồn ào"],a:0,w:"fragrant = thơm."},
+{s:"voc",q:"A place with a lot of sand and little water is a",o:["desert","island","valley","cave"],a:0,w:"desert = sa mạc."},
+{s:"voc",q:"\"invent\" means",o:["phát minh","khám phá","mua","sửa"],a:0,w:"invent = phát minh."}
+].forEach(q=>EXAM.push(q));
+
+const MUSIC_TRACKS=[
+ {id:"hoc",name:"Giờ học vui",bpm:116,swing:.08,chords:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],bass:[48,45,41,43],hammer:false},
+ {id:"chill",name:"Tập trung nhẹ nhàng",bpm:92,swing:.15,chords:[[57,60,64],[53,57,60],[48,52,55],[52,55,59]],bass:[45,41,36,40],hammer:false},
+ {id:"me",name:"Nhạc của anh",user:true}
+];
+const MZ={ctx:null,master:null,timer:null,step:0,next:0,track:null,audio:null,url:null,noise:null};
+function mzGet(){try{return JSON.parse(localStorage.getItem("e8m")||"{}")}catch(e){return{}}}
+function mzSet(o){try{localStorage.setItem("e8m",JSON.stringify(Object.assign(mzGet(),o)))}catch(e){}}
+const mf=n=>440*Math.pow(2,(n-69)/12);
+function mzInit(){
+  if(MZ.ctx)return true;
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+  MZ.ctx=new AC();const c=MZ.ctx;
+  const comp=c.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=4;comp.connect(c.destination);
+  MZ.master=c.createGain();MZ.master.gain.value=mzVol();MZ.master.connect(comp);
+  const len=c.sampleRate;const b=c.createBuffer(1,len,c.sampleRate);const d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;MZ.noise=b;
+  return true}
+function mzVol(){const v=mzGet().vol;return (typeof v==="number"?v:0.35)*0.6}
+function env(g,t,a,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec)}
+function kick(t){const c=MZ.ctx,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);env(g,t,.003,.9,.28);o.connect(g).connect(MZ.master);o.start(t);o.stop(t+.35)}
+function noiseHit(t,type,freq,q,peak,dec){const c=MZ.ctx,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=MZ.noise;f.type=type;f.frequency.value=freq;f.Q.value=q;env(g,t,.002,peak,dec);s.connect(f).connect(g).connect(MZ.master);s.start(t,Math.random()*.5);s.stop(t+dec+.05)}
+function tone(t,n,type,peak,dec,cut){const c=MZ.ctx,o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type=type;o.frequency.value=mf(n);f.type="lowpass";f.frequency.setValueAtTime(cut,t);f.frequency.exponentialRampToValueAtTime(Math.max(200,cut/4),t+dec);env(g,t,.005,peak,dec);o.connect(f).connect(g).connect(MZ.master);o.start(t);o.stop(t+dec+.05)}
+function hammer(t){noiseHit(t,"bandpass",3200,18,.5,.09);const c=MZ.ctx,o=c.createOscillator(),g=c.createGain();o.type="square";o.frequency.value=1870;env(g,t,.001,.08,.12);o.connect(g).connect(MZ.master);o.start(t);o.stop(t+.15)}
+function mzStep(tr,s,t){
+  const bar=Math.floor(s/16)%4,i=s%16,ch=tr.chords[bar];
+  if(i%4===0)kick(t);
+  if(i===4||i===12)noiseHit(t,"bandpass",1500,.8,.45,.16);
+  if(i%2===1)noiseHit(t,"highpass",8000,.5,.18,.04);
+  if(i===14)noiseHit(t,"highpass",7000,.5,.14,.18);
+  if(i%4===2)tone(t,tr.bass[bar],"sawtooth",.32,.2,900);
+  if(i===0)ch.forEach(n=>tone(t,n,"triangle",.07,1.6,2400));
+  if(tr.id==="ct"){const ar=[0,1,2,1];tone(t,ch[ar[i%4]]+12,"square",.035,.12,3000)}
+  else if(i%3===0)tone(t,ch[(i/3|0)%3]+12,"triangle",.06,.25,2600);
+  if(tr.hammer&&i===10&&bar%2===1)hammer(t);
+}
+function mzSched(){const c=MZ.ctx,tr=MZ.track,spb=60/tr.bpm/4;
+  while(MZ.next<c.currentTime+.12){const sw=(MZ.step%2===1)?spb*tr.swing:0;mzStep(tr,MZ.step,MZ.next+sw);MZ.next+=spb;MZ.step++}}
+function mzStop(){if(MZ.timer){clearInterval(MZ.timer);MZ.timer=null}if(MZ.audio){MZ.audio.pause()}mzSet({on:false});mzUI()}
+async function mzPlay(id){
+  id=id||mzGet().track||"hoc";const tr=MUSIC_TRACKS.find(x=>x.id===id)||MUSIC_TRACKS[0];
+  if(MZ.timer){clearInterval(MZ.timer);MZ.timer=null}if(MZ.audio)MZ.audio.pause();
+  if(tr.user){const blob=await idbGet();if(!blob){toast("Chưa có nhạc của anh. Bấm \"Chọn file nhạc\" trước.");mzUI();return}
+    if(!MZ.audio){MZ.audio=new Audio();MZ.audio.loop=true}
+    if(MZ.url)URL.revokeObjectURL(MZ.url);MZ.url=URL.createObjectURL(blob);MZ.audio.src=MZ.url;MZ.audio.volume=Math.min(1,mzVol()/0.6);
+    try{await MZ.audio.play()}catch(e){toast("Trình duyệt chưa cho phát, bấm lại nút nhạc");return}
+  }else{if(!mzInit()){toast("Trình duyệt không hỗ trợ phát nhạc");return}
+    try{await MZ.ctx.resume()}catch(e){}MZ.track=tr;MZ.step=0;MZ.next=MZ.ctx.currentTime+.08;MZ.timer=setInterval(mzSched,25)}
+  mzSet({on:true,track:tr.id});mzUI()}
+function mzOn(){return !!(MZ.timer||(MZ.audio&&!MZ.audio.paused))}
+function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open("e8music",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+async function idbPut(b){try{const d=await idb();await new Promise((res,rej)=>{const t=d.transaction("f","readwrite");t.objectStore("f").put(b,"song");t.oncomplete=res;t.onerror=rej});return true}catch(e){return false}}
+async function idbGet(){try{const d=await idb();return await new Promise(res=>{const t=d.transaction("f").objectStore("f").get("song");t.onsuccess=()=>res(t.result||null);t.onerror=()=>res(null)})}catch(e){return null}}
+function mzUI(){
+  const b=document.getElementById("mzBtn");if(!b)return;const on=mzOn();b.setAttribute("aria-pressed",on);b.classList.toggle("on",on);
+  b.title=on?"Tắt nhạc nền":"Bật nhạc nền";
+  const st=mzGet();const sel=document.getElementById("mzTrack");if(sel)sel.value=st.track||"hoc";
+  const pp=document.getElementById("mzPP");if(pp)pp.textContent=on?"⏸ Tạm dừng":"▶ Phát";
+  const nm=document.getElementById("mzName");if(nm)nm.textContent=(MUSIC_TRACKS.find(x=>x.id===(st.track||"hoc"))||{}).name||"";
+  const fn=document.getElementById("mzFile");if(fn)fn.textContent=st.fname?("Đã lưu: "+st.fname):"Chưa chọn file";}
+function mzMount(){
+  const w=document.createElement("div");w.className="mz";
+  w.innerHTML=`<button class="mzb" id="mzBtn" type="button" aria-pressed="false" aria-label="Nhạc nền"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/></svg><span class="eq"><i></i><i></i><i></i></span></button>
+  <div class="mzp" id="mzPanel" hidden><b>Nhạc nền</b> <span class="small" id="mzName"></span>
+   <label class="f">Bài<select id="mzTrack">${MUSIC_TRACKS.map(t=>`<option value="${t.id}">${t.name}${t.bpm?` · ${t.bpm} BPM`:""}</option>`).join("")}</select></label>
+   <label class="f">Âm lượng<input type="range" id="mzVol" min="0" max="1" step="0.05" value="${(mzGet().vol??0.35)}"></label>
+   <div class="row"><button class="btn pri sm" id="mzPP" type="button">▶ Phát</button><label class="btn sm" for="mzIn">Chọn file nhạc</label><input type="file" id="mzIn" accept="audio/*" hidden></div>
+   <div class="small" id="mzFile"></div>
+   <div class="small">Nhạc tự soạn, không vướng bản quyền. Nhạc của anh lưu trong trình duyệt này.</div></div>`;
+  document.body.appendChild(w);
+  const panel=w.querySelector("#mzPanel");
+  w.querySelector("#mzBtn").addEventListener("click",e=>{e.stopPropagation();panel.hidden=!panel.hidden;if(!mzOn())mzPlay();mzUI()});
+  w.querySelector("#mzPP").addEventListener("click",e=>{e.stopPropagation();mzOn()?mzStop():mzPlay()});
+  w.querySelector("#mzTrack").addEventListener("change",e=>{mzSet({track:e.target.value});mzPlay(e.target.value)});
+  w.querySelector("#mzVol").addEventListener("input",e=>{const v=+e.target.value;mzSet({vol:v});if(MZ.master)MZ.master.gain.value=v*0.6;if(MZ.audio)MZ.audio.volume=v});
+  w.querySelector("#mzIn").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+    if(f.size>60e6){toast("File quá lớn (trên 60 MB)");return}
+    const ok=await idbPut(f);mzSet({fname:f.name,track:"me"});toast(ok?"Đã lưu nhạc của anh":"Không lưu được, vẫn phát lần này");
+    if(!ok){if(!MZ.audio){MZ.audio=new Audio();MZ.audio.loop=true}MZ.audio.src=URL.createObjectURL(f);MZ.audio.play().catch(()=>{});mzSet({on:true});mzUI();return}
+    mzPlay("me")});
+  document.addEventListener("click",e=>{if(!w.contains(e.target))panel.hidden=true});
+  if(mzGet().on){const go=()=>{document.removeEventListener("pointerdown",go,true);if(!mzOn())mzPlay()};document.addEventListener("pointerdown",go,true)}
+  document.addEventListener("visibilitychange",()=>{if(!MZ.ctx)return;if(document.hidden)MZ.ctx.suspend().catch(()=>{});else if(MZ.timer)MZ.ctx.resume().catch(()=>{})});
+  mzUI()}
+
+TTS.init();ST.packs.forEach(p=>{try{applyPack(p)}catch(e){}});$("#vbtn").textContent="v"+VER;$("#vbtn").onclick=openUpdate;$$(".tab").forEach(b=>b.onclick=()=>go(b.dataset.v));go("home");mzMount();
+</script><script id="dl-shim-2611">(function(){var dl=null,ready=false;try{if(window.claude&&claude.use){claude.use("downloads").then(function(d){dl=d;ready=true},function(){ready=true})}}catch(e){}
+function note(t){try{var n=document.createElement("div");n.textContent=t;n.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 14px;border-radius:10px;font:14px system-ui,sans-serif;z-index:2147483647;max-width:90vw";document.body.appendChild(n);setTimeout(function(){n.remove()},3500)}catch(e){}}
+function go(a){if(!dl||!a||!a.hasAttribute||!a.hasAttribute("download"))return false;var h=a.href;if(!h)return false;var name=a.getAttribute("download")||(h.split("/").pop().split("?")[0])||"tep";
+fetch(h).then(function(r){return r.blob()}).then(function(b){return dl.save({filename:name,data:b})}).then(function(){},function(e){var c=e&&e.code;if(c==="declined")return;note(c==="rejected_extension"?"Trình xem không cho tải định dạng này ("+name+").":"Chưa tải được "+name+".")});return true}
+document.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest&&ev.target.closest("a[download]");if(a&&go(a)){ev.preventDefault();ev.stopImmediatePropagation()}},true);
+var rv=URL.revokeObjectURL;URL.revokeObjectURL=function(u){setTimeout(function(){rv.call(URL,u)},60000)};var oc=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(!this.isConnected&&go(this))return;return oc.apply(this,arguments)};})();</script></body></html>
+<style id="dp-cafe-css">
+.dpc-btn{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:40;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:linear-gradient(145deg,#f59e0b,#b45309);color:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(180,83,9,.45);display:grid;place-items:center;animation:dpcBob 2.6s ease-in-out infinite}
+.dpc-btn small{position:absolute;right:58px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#fff;color:#92400e;font:700 12px/1 system-ui,sans-serif;padding:7px 10px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.15);opacity:0;transition:opacity .3s}
+.dpc-btn.hint small{opacity:1}
+@keyframes dpcBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.dpc-btn{animation:none}}
+.dpc-ov{position:fixed;inset:0;z-index:99990;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center}
+@media (min-width:600px){.dpc-ov{align-items:center}}
+.dpc-sh{background:linear-gradient(180deg,#fff7ed,#fff 40%);width:100%;max-width:420px;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px 22px;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1f2937;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:dpcUp .3s ease}
+@media (min-width:600px){.dpc-sh{border-radius:22px}}
+@keyframes dpcUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.dpc-cup{font-size:46px;text-align:center;line-height:1.1}
+.dpc-sh h3{margin:6px 0 4px;text-align:center;font-size:20px;color:#92400e}
+.dpc-sh p{margin:6px 0}
+.dpc-qr{display:block;width:100%;max-width:260px;margin:12px auto 6px;border-radius:14px;border:1px solid #fde68a;background:#fff}
+.dpc-kv{background:#fff;border:1px dashed #f59e0b;border-radius:12px;padding:8px 12px;font-size:14px;margin:8px 0}
+.dpc-kv b{color:#92400e}
+.dpc-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.dpc-row a,.dpc-row button{flex:1 1 120px;text-align:center;border-radius:12px;padding:11px 10px;font:700 14px system-ui,sans-serif;text-decoration:none;cursor:pointer;border:1px solid #e5e7eb;background:#fff;color:#1f2937}
+.dpc-row .pri{background:linear-gradient(145deg,#f59e0b,#b45309);color:#fff;border:0}
+.dpc-sm{font-size:12.5px;color:#6b7280;text-align:center;margin-top:10px}
+</style>
+<script id="dp-cafe-js">
+(function(){
+var QR=(location.pathname.indexOf('/dao-pro-apps/')>=0?'/dao-pro-apps/':'../')+'assets/qr-cafe.jpg';
+var NOTE=document.documentElement.getAttribute('data-cafe')||'Cafe GV.AI';
+function open(){var o=document.createElement('div');o.className='dpc-ov';o.setAttribute('role','dialog');o.setAttribute('aria-label','Mời Đạo ly cà phê');
+o.innerHTML='<div class="dpc-sh"><div class="dpc-cup">☕</div><h3>Mời Đạo một ly cà phê nhé!</h3>'+
+'<p>Ứng dụng này <b>miễn phí</b> cho các em học sinh, phụ huynh và thầy cô. Đạo làm sau giờ đi làm, thức khuya thêm bài giảng mới mỗi tuần.</p>'+
+'<p>Nếu thấy có ích, mời Đạo một ly cà phê sữa đá để có thêm năng lượng làm tiếp nha 🥰. Bao nhiêu cũng quý, không mời cũng chẳng sao, các em cứ học vui là Đạo vui rồi!</p>'+
+'<img class="dpc-qr" src="'+QR+'" alt="Mã QR chuyển khoản TPBank Ngô Nguyên Đạo">'+
+'<div class="dpc-kv">🏦 <b>TPBank</b> · NGO NGUYEN DAO<br>Số tài khoản: <b>0000 1849 709</b><br>Nội dung gợi ý: <b>'+NOTE+'</b></div>'+
+'<div class="dpc-row"><button type="button" class="pri" data-k="copy">📋 Chép số tài khoản</button><a href="https://zalo.me/0946384126" target="_blank" rel="noopener">💬 Nhắn Zalo Đạo</a></div>'+
+'<div class="dpc-row"><a href="'+QR+'" download="QR-moi-cafe-Dao.jpg">⬇️ Lưu mã QR</a><button type="button" data-k="x">Để lúc khác</button></div>'+
+'<div class="dpc-sm">Mở app ngân hàng → Quét QR → nhập số tiền tùy tâm. Cảm ơn bạn rất nhiều 💛<br>Kỹ sư Ngô Nguyên Đạo · 0946 384 126</div></div>';
+o.onclick=function(e){if(e.target===o)o.remove()};
+o.querySelector('[data-k=x]').onclick=function(){o.remove()};
+o.querySelector('[data-k=copy]').onclick=function(){var b=this,t='00001849709';var done=function(){b.textContent='✅ Đã chép 0000 1849 709'};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,done);else done()};
+document.body.appendChild(o)}
+window.dpCafe=open;
+function mount(){if(document.querySelector('.dpc-btn'))return;var b=document.createElement('button');b.type='button';b.className='dpc-btn';b.setAttribute('aria-label','Mời Đạo ly cà phê');b.innerHTML='☕<small>Mời Đạo ly cà phê?</small>';b.onclick=open;document.body.appendChild(b);
+setTimeout(function(){b.classList.add('hint');setTimeout(function(){b.classList.remove('hint')},5000)},4000)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+})();
+</script>
+<!-- Đạo Pro: cài đặt ứng dụng (PWA) -->
+<script>
+(function(){
+ if(/claude|claudeusercontent/.test(location.hostname))return;
+ if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+ var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(standalone)return;
+ var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),dp=null;
+ try{if(localStorage.getItem('dp_inst_hide')==='1')return}catch(e){}
+ var b=document.createElement('div');b.id='dpInstall';
+ b.style.cssText='position:fixed;left:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:9998;display:none;align-items:center;gap:6px;background:#1f2a44;color:#fff;border-radius:999px;padding:6px 6px 6px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35);font:600 14px system-ui,sans-serif';
+ b.innerHTML='<span>⬇ Cài đặt ứng dụng</span><button type="button" id="dpInsGo" style="border:0;border-radius:999px;background:#F5B700;color:#0A1C34;font:700 13px system-ui;min-height:36px;padding:0 12px;cursor:pointer">Cài</button><button type="button" id="dpInsX" aria-label="Ẩn" style="border:0;background:none;color:#fff;min-width:32px;min-height:36px;cursor:pointer;font-size:16px">×</button>';
+ document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(b);
+  b.querySelector('#dpInsX').onclick=function(){b.style.display='none';try{localStorage.setItem('dp_inst_hide','1')}catch(e){}};
+  b.querySelector('#dpInsGo').onclick=function(){
+   if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;b.style.display='none'});return}
+   var m=document.createElement('div');m.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center';
+   m.innerHTML='<div style="background:#fff;color:#0e1a2c;border-radius:18px 18px 0 0;padding:18px;max-width:520px;width:100%;font:15px/1.55 system-ui,sans-serif"><b style="font-size:17px">Cài ứng dụng vào máy</b>'+(ios?'<ol style="padding-left:20px"><li>Mở trang này bằng <b>Safari</b>.</li><li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên).</li><li>Chọn <b>Thêm vào MH chính</b>, bấm <b>Thêm</b>.</li></ol>':'<ol style="padding-left:20px"><li>Điện thoại Android: mở bằng <b>Chrome</b>, bấm menu ⋮, chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.</li><li>Máy tính Windows, Mac: mở bằng <b>Chrome</b> hoặc <b>Edge</b>, bấm biểu tượng cài đặt ở cuối thanh địa chỉ.</li></ol>')+'<p style="margin:6px 0 12px;color:#596a82;font-size:13px">Sau khi cài, app có biểu tượng riêng, mở như app thường, dùng được cả khi mất mạng.</p><button type="button" style="border:0;border-radius:12px;background:#1f6feb;color:#fff;font:700 15px system-ui;min-height:44px;padding:0 18px;cursor:pointer">Đã hiểu</button></div>';
+   m.onclick=function(e){if(e.target===m||e.target.tagName==='BUTTON')m.remove()};document.body.appendChild(m)};
+  if(ios)b.style.display='flex';
+ });
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;b.style.display='flex'});
+ window.addEventListener('appinstalled',function(){b.style.display='none'});
+})();
+</script>
+</body></html>

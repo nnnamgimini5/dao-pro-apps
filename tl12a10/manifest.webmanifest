@@ -1,0 +1,30 @@
+{
+ "name": "GV.AI.Tiếng Anh 10",
+ "short_name": "Anh 10",
+ "description": "Giáo viên AI Tiếng Anh lớp 10 miễn phí",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "theme_color": "#be185d",
+ "background_color": "#fdf2f8",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
