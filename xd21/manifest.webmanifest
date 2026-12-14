@@ -1,0 +1,30 @@
+{
+ "name": "XD-21 · Hợp đồng & Văn bản XD Đạo Pro",
+ "short_name": "Hợp đồng",
+ "description": "Soạn hợp đồng thi công, tư vấn, phụ lục, thanh toán, quyết toán, thanh lý theo NĐ 210/2026; công văn, tờ trình theo NĐ 30/2020; xuất Word",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "theme_color": "#be123c",
+ "background_color": "#fbeef1",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
