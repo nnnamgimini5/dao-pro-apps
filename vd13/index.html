@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VD-13 · Studio Video Đạo Pro · Cài tiện ích Chrome</title>
+<meta name="description" content="Tiện ích Chrome tự tạo video cảnh liền trên Google Flow: nhân vật đồng nhất, chuyển cảnh mượt, gắn giỏ hàng. Dùng tài khoản Google của chính bạn, không cần khóa API.">
+<meta name="theme-color" content="#0c0b10">
+<style>
+:root{color-scheme:dark;--bg:#0c0b10;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--mu:#b9b0b4;--acc:#e5383b;--gold:#f5b700}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 20% 0,#3a1216,var(--bg) 55%);color:#f3eef0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:auto;padding:24px 18px 60px}
+header{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+.ico{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,var(--acc),#7a1d22);flex:none}
+h1{font-size:24px;margin:0;line-height:1.25}
+.k{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--gold)}
+h2{font-size:19px;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+.mu{color:var(--mu)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;font-weight:700;text-decoration:none;color:#fff;background:rgba(255,255,255,.1);border:1px solid var(--line);margin:4px 6px 4px 0}
+.btn.pri{background:linear-gradient(135deg,var(--acc),#a52226);border:0}
+.demo{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:start}
+.demo video{width:100%;border-radius:14px;background:#000;aspect-ratio:9/16}
+@media(max-width:640px){.demo{grid-template-columns:1fr}.demo video{max-width:260px;margin:auto;display:block}}
+ol{padding-left:22px;margin:0}ol li{margin:8px 0}
+ul{padding-left:20px;margin:0}ul li{margin:5px 0}
+code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px}
+.price{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.price div{flex:1;min-width:180px;background:rgba(245,183,0,.1);border:1px solid rgba(245,183,0,.35);border-radius:14px;padding:12px}
+.price b{font-size:20px;color:var(--gold)}
+footer{text-align:center;color:var(--mu);font-size:14px;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+<header><div class="ico" aria-hidden="true">🎬</div><div><div class="k">VD-13 · BẢN 2.0.0</div><h1>Studio Video Đạo Pro</h1><div class="mu">Tiện ích Chrome tự làm video ngắn trên Google Flow</div></div></header>
+
+<div class="card">
+<h2>✨ Làm được gì</h2>
+<ul>
+<li><b>Cảnh liền, không ghép:</b> Flow quay một cảnh tối đa 15 giây rồi <b>kéo dài</b> tiếp từng đoạn 3–10 giây ngay trên dòng thời gian, nên nhân vật giữ đúng mặt, đúng trang phục, chuyển động liền mạch, không bị giật chỗ nối.</li>
+<li><b>Tự chạy từ A đến Z:</b> nhập sản phẩm hoặc chọn video mẫu → app viết kịch bản, lời thoại tiếng Việt → tự mở Flow, dán lệnh, chờ tạo, kéo dài, tải về → thêm giá, nút mua, phụ đề nếu muốn.</li>
+<li><b>Nhiều thể loại:</b> quảng cáo sản phẩm gắn giỏ hàng, dịch vụ (xây dựng, sửa chữa, spa…), bất động sản, phim ngắn, review.</li>
+<li><b>Điều khiển từ điện thoại:</b> quét mã QR, gửi kịch bản từ điện thoại, máy tính tự làm và gửi video về.</li>
+<li><b>Không cần khóa API:</b> dùng tài khoản Google (Gemini, Flow) đang đăng nhập trên Chrome của bạn.</li>
+</ul>
+</div>
+
+<div class="card demo">
+<video controls playsinline preload="none" poster="demo_vd13_canh_lien.jpg" src="demo_vd13_canh_lien.mp4"></video>
+<div>
+<h2>🎥 Video mẫu</h2>
+<p class="mu">Bản nháp 360p, 11 giây, làm bằng VD-13: một cảnh 5 giây rồi kéo dài 2 lần. Cùng một người, cùng áo, cùng căn phòng từ đầu đến cuối. Nhân vật do AI tạo để minh họa.</p>
+<p class="mu">Bản nháp tốn khoảng 1 tín dụng Flow mỗi giây; ưng ý rồi có thể tải bản Flow tăng độ phân giải lên 720p.</p>
+</div>
+</div>
+
+<div class="card">
+<h2>🧩 Cài đặt (5 phút, trên máy tính)</h2>
+<ol>
+<li>Bấm <a class="btn pri" href="VD-13_tien-ich-chrome_v2.0.0.zip" download>⬇️ Tải tiện ích VD-13 (2.0.0)</a> rồi <b>giải nén</b> file zip ra một thư mục cố định (đừng xóa thư mục này).</li>
+<li>Mở Chrome, gõ vào thanh địa chỉ <code>chrome://extensions</code> rồi Enter.</li>
+<li>Bật <b>Chế độ dành cho nhà phát triển</b> (góc trên bên phải).</li>
+<li>Bấm <b>Tải tiện ích đã giải nén</b>, chọn thư mục vừa giải nén.</li>
+<li>Bấm biểu tượng 🧩 trên thanh Chrome, ghim <b>VD-13 · Studio Video Đạo Pro</b>, bấm vào để mở app.</li>
+<li>Đăng nhập <a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">Google Flow</a> và <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> bằng tài khoản Google của bạn trong cùng Chrome.</li>
+</ol>
+<p class="mu" style="margin-top:10px">Yêu cầu: Chrome hoặc Edge trên máy tính; tài khoản Google có Flow (gói Google AI Plus, Pro hoặc Ultra) với mô hình Omni. Tín dụng Flow là của tài khoản bạn.</p>
+</div>
+
+<div class="card">
+<h2>🔑 Bản dùng thử và bản đầy đủ</h2>
+<p class="mu">Dùng thử miễn phí: cảnh liền 1 đoạn tối đa 15 giây. Bản đầy đủ kéo dài không giới hạn số đoạn, tạo nhiều cảnh, điều khiển từ điện thoại.</p>
+<div class="price"><div><div>Bản 1 năm</div><b>199.000 đồng</b></div><div><div>Bản trọn đời</div><b>490.000 đồng</b></div></div>
+<a class="btn pri" href="../#app-VD-13">🛒 Mua mã kích hoạt</a><a class="btn" href="https://zalo.me/0946384126" target="_blank" rel="noopener">💬 Zalo 0946 384 126</a>
+<p class="mu" style="margin-top:8px">Chuyển khoản xong, kỹ sư Đạo gửi mã kích hoạt qua Zalo hoặc email. Dán mã vào ô <b>Kích hoạt</b> ở đầu app.</p>
+</div>
+
+<footer>Mr Đạo Pro · Đạo Pro Apps · <a href="../" style="color:#f3eef0">Xem các ứng dụng khác</a></footer>
+</main>
+</body>
+</html>
