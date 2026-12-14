@@ -11,5 +11,6 @@
 - XD-32 Trình tự pháp lý dự án (miễn phí): https://nnnamgimini5.github.io/dao-pro-apps/xd32/
 - XD-28 Sổ tay HSE: https://nnnamgimini5.github.io/dao-pro-apps/xd28/
 - XD-31 Thư viện pháp luật xây dựng: https://nnnamgimini5.github.io/dao-pro-apps/xd31/
+- XD-12 Quy trình vận hành tập đoàn ABCD: https://nnnamgimini5.github.io/dao-pro-apps/xd12/
 
 Liên hệ Zalo 0946 384 126.
