@@ -1,0 +1,30 @@
+{
+ "name": "XD-22 · WBS & Dữ liệu gốc Đạo Pro",
+ "short_name": "WBS",
+ "description": "Cấu trúc phân chia công việc (WBS) nhiều cấp, mã tự động, kéo thả, mẫu có tham số; dữ liệu gốc dùng chung; mã tài liệu theo TCVN 14177 (ISO 19650); xuất Word, CSV",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "theme_color": "#15803d",
+ "background_color": "#edf7f0",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
