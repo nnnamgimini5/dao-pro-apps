@@ -36,6 +36,13 @@ footer{text-align:center;color:var(--mu);font-size:14px;margin-top:28px}
 <main>
 <header><div class="ico" aria-hidden="true">🎬</div><div><div class="k">VD-13 · BẢN 2.0.0</div><h1>Studio Video Đạo Pro</h1><div class="mu">Tiện ích Chrome tự làm video ngắn trên Google Flow</div></div></header>
 
+<div class="card" id="kcard" hidden style="border-color:rgba(245,183,0,.6);background:rgba(245,183,0,.1)">
+<h2>🔑 Mã kích hoạt của bạn</h2>
+<p class="mu">Cài tiện ích theo các bước bên dưới, mở app VD-13, dán mã này vào ô <b>Kích hoạt</b> ở đầu app.</p>
+<textarea id="kcode" readonly rows="3" style="width:100%;border-radius:12px;padding:10px;background:#000;color:#f3eef0;border:1px solid var(--line);font:13px/1.4 ui-monospace,monospace"></textarea>
+<button class="btn pri" type="button" id="kcopy">📋 Chép mã</button>
+</div>
+
 <div class="card">
 <h2>✨ Làm được gì</h2>
 <ul>
@@ -79,5 +86,9 @@ footer{text-align:center;color:var(--mu);font-size:14px;margin-top:28px}
 
 <footer>Mr Đạo Pro · Đạo Pro Apps · <a href="../" style="color:#f3eef0">Xem các ứng dụng khác</a></footer>
 </main>
+<script>
+(function(){var m=location.hash.match(/kh=([A-Za-z0-9_.-]+)/);if(!m)return;var c=document.getElementById('kcard'),t=document.getElementById('kcode');t.value=m[1];c.hidden=false;
+document.getElementById('kcopy').onclick=function(){t.select();(navigator.clipboard?navigator.clipboard.writeText(m[1]):Promise.reject()).then(function(){document.getElementById('kcopy').textContent='✅ Đã chép mã'}).catch(function(){document.execCommand('copy')})};})();
+</script>
 </body>
 </html>
