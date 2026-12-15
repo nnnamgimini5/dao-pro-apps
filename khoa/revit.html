@@ -308,7 +308,7 @@ var view = document.getElementById('view');
 var OFFICIAL = 'https://hoc-quan-ly-bim.vercel.app/';
 function hostOk(){
   var h = location.hostname;
-  return h === 'hoc-quan-ly-bim.vercel.app' || /^hoc-quan-ly-bim-[a-z0-9-]+\.vercel\.app$/.test(h) || h === 'localhost' || h === '127.0.0.1';
+  return h === 'hoc-quan-ly-bim.vercel.app' || /^hoc-quan-ly-bim-[a-z0-9-]+\.vercel\.app$/.test(h) || h === 'localhost' || h === '127.0.0.1' || (h === 'nnnamgimini5.github.io' && location.pathname.indexOf('/dao-pro-apps/') === 0);
 }
 if(!hostOk()){
   document.title = 'Bản sao không hợp lệ';
