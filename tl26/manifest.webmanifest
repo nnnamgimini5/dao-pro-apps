@@ -1,0 +1,30 @@
+{
+ "name": "TL-26 · Revit + Claude",
+ "short_name": "Revit AI",
+ "description": "Khóa tự học hỏi, dựng, sửa, kiểm mô hình Revit bằng lời qua Claude (MCP): 24 bài, 80 câu trắc nghiệm, đồ án có bộ chấm tự động",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "theme_color": "#1d4ed8",
+ "background_color": "#eff6ff",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SketchUp + Claude</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#9f1239">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SketchUp AI">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cpath d='M120 8 L222 64 L222 176 L120 232 L18 176 L18 64 Z' fill='%23F5B700'/%3E%3Cpath d='M120 22 L209 71 L209 169 L120 218 L31 169 L31 71 Z' fill='%230A1F3D'/%3E%3Cpath d='M78 62 H122 C164 62 186 88 186 120 C186 152 164 178 122 178 H78 Z' fill='none' stroke='%23F5B700' stroke-width='18'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A1C34; --navy2:#13335C; --navy3:#1B4B85;
+  --gold:#F5B700; --gold-l:#FFE08A; --gold-d:#8A6212;
+  --paper:#F4F6F9; --card:#FFFFFF; --ink:#0F1B2D; --ink2:#334155; --mute:#5B6B80; --line:#D8DFE8;
+  --ok:#0F7A4A; --ok-bg:#E6F4EC; --bad:#B42318; --bad-bg:#FDECEA;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--navy3)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:0 var(--s4)}
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+header.top .wrap{display:flex;align-items:center;gap:var(--s3);min-height:60px}
+.brand{display:flex;align-items:center;gap:var(--s2);text-decoration:none;color:#fff;min-width:0}
+.brand svg{width:38px;height:38px;flex:none}
+.brand b{font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b span{color:var(--gold)}
+.top .grow{flex:1}
+.acct-link{display:inline-flex;align-items:center;text-decoration:none;font-weight:700;margin-right:var(--s2);max-width:40vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.acct-link .lbl{border:0;border-radius:0;padding:0 0 0 4px;background:none;font:inherit;color:inherit}
+.tag.lock{background:#EEF1F5;color:var(--navy3)}
+.acct-link.adm{color:#B9831F}
+.acct.adm{border-color:var(--gold);background:#FFFBEA}
+.acct{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);border:1px solid var(--gold);background:#FFFBEA;border-radius:10px;padding:var(--s3) var(--s4);margin:var(--s3) 0}
+.acct .t{flex:1 1 220px}.acct.ok{border-color:var(--line);background:var(--card)}
+.login{border-top:1px solid var(--line);border-radius:var(--r)}
+.login label{display:block;font-weight:600;margin-top:var(--s3)}
+.login input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:var(--r);padding:0 var(--s3);font:inherit;font-size:16px;margin-top:var(--s1,4px);background:#fff}
+.login textarea{width:100%;border:1px solid var(--line);border-radius:var(--r);padding:var(--s2) var(--s3);font:13px/1.4 monospace;margin-top:4px;background:#fff}
+.login input:focus,.login textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+@media (max-width:420px){ .acct-link .lbl{display:none} .acct-link{padding:0 var(--s2)} }
+.iconbtn{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:var(--r);min-height:44px;min-width:44px;padding:0 var(--s3)}
+main.wrap{padding-top:var(--s5);padding-bottom:120px}
+h1{font-size:clamp(22px,4vw,30px);line-height:1.25;margin:0 0 var(--s2)}
+h2{font-size:20px;margin:0 0 var(--s3)}
+.muted{color:var(--mute)}
+.progress{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);margin:var(--s4) 0 var(--s5)}
+.bar{height:10px;background:#E5EAF1;border-radius:99px;overflow:hidden;margin-top:var(--s2)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-d),var(--gold));width:0}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:var(--s3);overflow:hidden}
+.mod h3{margin:0;font-size:16px;padding:var(--s4);display:flex;gap:var(--s2);align-items:center;justify-content:space-between}
+.tag{font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.tag.soon{background:#EEF1F5;color:var(--mute)}
+.tag.done{background:var(--ok-bg);color:var(--ok)}
+.tag.todo{background:#FFF5D6;color:var(--gold-d)}
+.item{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);border-top:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:56px}
+.item:hover{background:#F8FAFC}
+.item .dot{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:14px;font-weight:700;border:2px solid var(--line);color:var(--mute)}
+.item.ok .dot{border-color:var(--ok);background:var(--ok);color:#fff}
+.item .t{flex:1}
+.soonnote{padding:var(--s3) var(--s4);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;margin-bottom:var(--s3);min-height:44px}
+.player{background:#000;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;position:relative}
+.player video{width:100%;height:100%;display:block;background:#000}
+.wm{position:absolute;inset:0;pointer-events:none;z-index:2;background-repeat:repeat}
+.pv{position:relative}
+body.protect main{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.protect main input,body.protect main textarea{-webkit-user-select:text;user-select:text}
+body.protect main img{-webkit-user-drag:none}
+@media print{body.protect:not(.printing-syl):not(.printing-cert) main{display:none!important}body.protect:not(.printing-syl):not(.printing-cert)::after{content:"Nội dung khóa học không cho in. Dùng nút Tải tệp gốc nếu cần.";display:block;padding:40px;font:16px sans-serif}}
+.player .err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;color:#fff;padding:var(--s5);background:var(--navy2)}
+.player.has-err .err{display:flex}
+.tabs{display:flex;gap:var(--s1);margin:var(--s4) 0 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{background:none;border:none;border-bottom:3px solid transparent;padding:var(--s3) var(--s4);font-weight:600;color:var(--mute);min-height:44px;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
+.panel{background:var(--card);border:1px solid var(--line);border-top:none;border-radius:0 0 var(--r) var(--r);padding:var(--s4)}
+.panel ul{margin:0;padding-left:20px}
+.panel li{margin-bottom:var(--s2)}
+.ref{display:flex;flex-direction:column;gap:var(--s3)}
+.ref .yt{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ref .yt button{width:100%;text-align:left;background:#F8FAFC;border:none;padding:var(--s3) var(--s4);min-height:52px;display:flex;gap:var(--s3);align-items:center}
+.ref .yt button::before{content:"▶";color:#C4302B;font-size:18px}
+.ref iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.row{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s4)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 var(--s5);border-radius:var(--r);border:1px solid var(--navy3);background:#fff;color:var(--navy3);font-weight:700;text-decoration:none}
+.btn.pri{background:var(--navy3);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);margin-bottom:var(--s3)}
+.q p{margin:0 0 var(--s3);font-weight:600}
+.q label{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3);border:1px solid var(--line);border-radius:8px;margin-bottom:var(--s2);cursor:pointer;min-height:48px}
+.q input{margin-top:4px;width:18px;height:18px;flex:none}
+.q label.right{border-color:var(--ok);background:var(--ok-bg)}
+.q label.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.q .why{display:none;margin-top:var(--s2);font-size:14px;color:var(--ink2)}
+.q.checked .why{display:block}
+.score{border-radius:var(--r);padding:var(--s4);margin-bottom:var(--s4);font-weight:600}
+.score.pass{background:var(--ok-bg);color:var(--ok)}
+.score.fail{background:var(--bad-bg);color:var(--bad)}
+.empty{text-align:center;padding:var(--s6) var(--s4);color:var(--mute)}
+.loading{text-align:center;padding:var(--s6);color:var(--mute)}
+/* Trợ giảng */
+.fab{position:fixed;right:var(--s4);bottom:var(--s4);z-index:30;background:var(--gold);color:var(--navy);border:none;border-radius:99px;min-height:56px;padding:0 var(--s5);font-weight:800;box-shadow:0 4px 14px rgba(10,28,52,.25)}
+.chat{position:fixed;right:var(--s4);bottom:84px;z-index:40;width:min(420px,calc(100vw - 32px));height:min(560px,calc(100vh - 120px));background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(10,28,52,.25);display:none;flex-direction:column;overflow:hidden}
+.chat.open{display:flex}
+.chat .hd{background:var(--navy);color:#fff;padding:var(--s3) var(--s4);display:flex;align-items:center;gap:var(--s2)}
+.chat .hd b{flex:1}
+.chat .mode{font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.15)}
+.chat .log{flex:1;overflow-y:auto;padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3);background:var(--paper)}
+.msg{max-width:88%;padding:var(--s3);border-radius:12px;white-space:pre-wrap;font-size:15px}
+.msg.me{align-self:flex-end;background:var(--navy3);color:#fff}
+.msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line)}
+.msg.sys{align-self:center;font-size:13px;color:var(--mute);background:none;padding:0}
+.chips{display:flex;gap:var(--s2);flex-wrap:wrap;padding:0 var(--s4) var(--s2);background:var(--paper)}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;min-height:36px}
+.chat form{display:flex;gap:var(--s2);padding:var(--s3);border-top:1px solid var(--line)}
+.chat form .btn{padding:0 var(--s4)}
+.chat input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:var(--r);padding:0 var(--s3);font:inherit}
+dialog{border:none;border-radius:14px;padding:var(--s5);max-width:min(520px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(10,28,52,.5)}
+dialog input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:var(--r);padding:0 var(--s3);font:inherit;margin:var(--s2) 0}
+/* Phòng thực hành */
+.item.lab .dot{border-color:var(--gold);color:var(--gold-d)}
+.stepper{list-style:none;padding:0;margin:var(--s4) 0;display:flex;flex-wrap:wrap;gap:var(--s2)}
+.stepper li{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:#EEF1F5;color:var(--mute)}
+.stepper li.now{background:var(--gold);color:var(--navy)}
+.stepper li.ok{background:var(--ok-bg);color:var(--ok)}
+.labcard{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:var(--s4);margin-bottom:var(--s4)}
+.labcard.now{border-color:var(--gold)}
+.labcard.done{border-color:var(--ok)}
+.labcard h2{font-size:18px}
+.labcard textarea,.labcard input:not([type=checkbox]),.labcard select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:8px var(--s3);font:inherit;background:#fff}
+.labcard textarea{min-height:88px;resize:vertical}
+.flab{display:block;font-weight:600;margin:var(--s3) 0 var(--s1)}
+.note{color:var(--ink2);font-weight:600}
+.inline{display:flex;gap:var(--s2)}.inline input{flex:1}
+.tscroll{overflow-x:auto;margin:var(--s3) 0}
+table.lt{border-collapse:collapse;width:100%;font-size:14px}
+table.lt th,table.lt td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.lt th{background:#F1F4F8}
+table.lt td select,table.lt td input{min-width:110px}
+.mono{font-family:Consolas,monospace;font-size:12px;color:var(--mute)}
+.fb{font-size:13px;margin-top:4px}.fb.yes{color:var(--ok)}.fb.no{color:var(--bad)}
+.lab-video{margin:0 0 var(--s4);background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:var(--s3)}
+.lab-video summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+.lab-video video{display:block;width:100%;margin-top:var(--s3);border-radius:8px;background:#000;aspect-ratio:16/9}
+.labres{margin-top:var(--s3);border-radius:8px;padding:var(--s3)}
+.labres.ok{background:var(--ok-bg);color:var(--ok)}.labres.bad{background:var(--bad-bg);color:var(--bad)}
+.labres ul{margin:6px 0 0;padding-left:20px}
+.hint{margin-top:var(--s3);background:#FFF8E1;border-left:4px solid var(--gold);padding:var(--s3);border-radius:6px}
+.linkbtn{background:none;border:none;color:var(--navy3);text-decoration:underline;margin-top:var(--s3);min-height:44px;padding:0}
+.lab-tree{border:1px solid var(--line);border-radius:8px;padding:var(--s3);margin:var(--s3) 0;font-family:Consolas,monospace;background:#FBFCFE}
+.fold{display:flex;align-items:center;gap:var(--s2);padding:4px 0 4px 24px}.fold.root{padding-left:0;font-weight:700}
+.fold.good{color:var(--ok)}.fold.bad{color:var(--bad)}
+.mini{font-size:12px;border:1px solid var(--line);background:#fff;border-radius:6px;min-height:28px;padding:0 8px}
+.lab-codes{background:#F8FAFC;border:1px solid var(--line);border-radius:8px;padding:var(--s3);font-size:13px;margin:var(--s3) 0}
+.bids{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--s3);margin:var(--s3) 0}
+.bid{border:1px solid var(--line);border-radius:8px;padding:var(--s3);font-size:14px}.bid ul{margin:6px 0 0;padding-left:18px}
+.filecard{border:1px solid var(--line);border-radius:8px;padding:var(--s3);background:#F8FAFC;font-size:14px;margin:var(--s3) 0}.filecard ul{margin:6px 0 0;padding-left:18px}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--s2);margin:var(--s3) 0}
+.lane{border:1px dashed var(--line);border-radius:8px;padding:var(--s2);min-height:80px;font-size:13px}
+.chip{margin-top:6px;background:var(--navy3);color:#fff;border-radius:6px;padding:4px 6px;font-size:12px;word-break:break-all}
+.labels{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}
+.lbl{border:2px solid var(--gold);border-radius:6px;padding:4px 8px;font-size:13px;font-family:Consolas,monospace;background:#FFFBEA}
+.cbrow{display:flex;gap:var(--s3);align-items:center;min-height:44px}.cbrow input{width:20px;height:20px}
+.lab-preview{border:1px solid var(--line);padding:var(--s4);border-radius:8px;background:#fff;margin:var(--s3) 0}
+.tour-arrow{position:absolute;z-index:25;font-size:28px;pointer-events:none;display:none;animation:nudge 1s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,0)}}
+.gate{border:1px solid var(--gold);background:#FFFBEA;border-radius:10px;padding:var(--s4);margin:var(--s4) 0}.gate ul{margin:8px 0 0;padding-left:20px}.gate li{margin:4px 0}
+.donate{margin:var(--s5,24px) 0 var(--s4);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:var(--s4);background:#fff;font-size:15px}
+.item.doc{cursor:default}.item .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:14px}
+.pv-bar{margin:var(--s3) 0}
+.pv{display:flex;flex-direction:column;gap:var(--s4);margin:var(--s4) 0}
+.pv figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 4px 14px rgba(10,31,61,.08)}
+.pv img{display:block;width:100%;height:auto}
+.pv figcaption{font-size:13px;color:var(--mute);text-align:center;padding:6px;border-top:1px solid var(--line)}
+.zip-list{list-style:none;padding:0;margin:var(--s3) 0;border:1px solid var(--line);border-radius:10px;background:#fff}
+.zip-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid var(--line);font-size:14px}
+.zip-list li:first-child{border-top:0}.zip-list .zp{word-break:break-all;min-width:0}.zip-list .btn{white-space:nowrap;flex:none}
+.buy ol{padding-left:20px;margin:8px 0}.buy li{margin:6px 0}.buy .qr,.donate .qr{display:block;width:260px;max-width:85%;height:auto;margin:12px 0;border:1px solid var(--line);border-radius:8px}.buy-st{font-weight:600}.buy li .btn{padding:4px 10px;font-size:13px;margin-left:4px}.hcmc{background:#FFF9E8;border:1px solid #F1D48A;border-left:4px solid #F5B700;border-radius:10px;padding:12px 14px;margin:14px 0}.hcmc h2{font-size:16px;margin:0 0 6px;color:#0A1C34}.hcmc p{margin:6px 0}.hcmc-doc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;border-top:1px dashed #E8CF8A;padding:8px 0}.hcmc-doc .acts{margin:0}.hcmc-note{font-size:13px;color:var(--ink2)}.qrc{position:fixed;top:68px;right:10px;z-index:19;width:150px;background:#fff;border:2px solid var(--gold);border-radius:12px;padding:8px;box-shadow:0 4px 14px rgba(10,28,52,.18);font-size:12px;line-height:1.35;color:var(--navy)}.qrc[hidden]{display:none}.qrc img{display:block;width:100%;height:auto;border-radius:6px}.qrc ol{margin:6px 0 0;padding-left:16px}.qrc li{margin:1px 0}.qrc li a{color:var(--navy3);font-weight:700}.qrc-x{position:absolute;top:-10px;right:-10px;width:26px;height:26px;border-radius:50%;border:2px solid var(--gold);background:#fff;color:var(--navy);font-size:16px;line-height:1;cursor:pointer}.qrc.mini{width:auto;padding:0;border-radius:20px}.qrc-open{border:0;background:var(--gold);color:var(--navy);font-weight:700;font-size:13px;padding:8px 12px;border-radius:18px;cursor:pointer}@media (max-width:600px){.qrc{width:112px;top:64px;right:6px;font-size:11px;padding:6px}}.qrc.shrink{width:84px;padding:5px}.qrc.shrink ol{display:none}@media print{.qrc{display:none}}.buy-info{white-space:pre-wrap;background:#F6F8FB;border:1px solid var(--line);border-radius:8px;padding:10px;font-family:inherit;font-size:13px;line-height:1.5;margin:8px 0}.gate.ok{border-left-color:#1E8E3E}.gate .code{font-size:22px;letter-spacing:2px;color:#0A1C34}
+.donate p{margin:6px 0}.donate .fee{font-size:17px}.donate .fee b{color:#9A6B0C;font-size:20px}.donate .qr{display:block;width:240px;max-width:80%;height:auto;margin:var(--s3) 0;border:1px solid var(--line);border-radius:8px}
+/* Giấy chứng nhận: mọi cỡ chữ tính theo cqw (phần trăm bề rộng giấy) nên co giãn đúng tỉ lệ ở mọi màn hình và khi in */
+.cert-box{margin:var(--s4) 0;box-shadow:0 10px 30px rgba(10,31,61,.18);border-radius:4px;overflow:hidden}
+.cert2{position:relative;container-type:inline-size;aspect-ratio:297/210;background:#fff;color:#0A1F3D;overflow:hidden}
+.cert2 .c-layer,.cert2 .c-layer svg.c-art{position:absolute;inset:0;width:100%;height:100%}
+.cert2 .c-in{position:absolute;inset:8.5% 9% 6.5%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.c-iss{font:800 1.45cqw/1.2 Inter,system-ui,sans-serif;letter-spacing:.35em;color:#9A6B0C;margin-top:1.2cqw}
+.c-h1{font:900 5.6cqw/1.05 'Playfair Display',Georgia,'Times New Roman',serif;letter-spacing:.08em;margin-top:1.6cqw;background:linear-gradient(180deg,#13335C,#0A1F3D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.c-h2{font:700 1.7cqw/1.2 Inter,system-ui,sans-serif;letter-spacing:.42em;color:#B8860B;margin-top:.8cqw;display:flex;align-items:center;gap:1.2cqw}
+.c-h2::before,.c-h2::after{content:"";width:7cqw;height:.18cqw;background:linear-gradient(90deg,transparent,#C9A227)}.c-h2::after{transform:scaleX(-1)}
+.c-to{font:italic 400 1.6cqw/1.3 'Playfair Display',Georgia,serif;color:#475569;margin-top:2.4cqw}
+.c-nm{font:italic 700 5cqw/1.15 'Playfair Display',Georgia,serif;color:#13335C;margin-top:.6cqw;padding:0 3cqw .5cqw;border-bottom:.22cqw solid #C9A227;max-width:90%;overflow-wrap:anywhere}
+.c-dsc{font:400 1.55cqw/1.3 'Playfair Display',Georgia,serif;color:#334155;margin-top:1.4cqw}
+.c-crs{font:800 2.1cqw/1.25 Inter,system-ui,sans-serif;letter-spacing:.06em;color:#0A1F3D;margin-top:.7cqw}
+.c-det{font:500 1.18cqw/1.4 Inter,system-ui,sans-serif;color:#475569;margin-top:.9cqw}
+.c-bot{margin-top:auto;width:100%;display:grid;grid-template-columns:1fr 15cqw 1fr;align-items:end}
+.c-meta{display:grid;grid-template-columns:auto 1fr;gap:.25cqw 1cqw;text-align:left;font:500 1.15cqw/1.3 Inter,system-ui,sans-serif;color:#475569}.c-meta b{color:#0A1F3D;font-weight:800;letter-spacing:.03em}
+.c-sig{text-align:center;font:500 1.15cqw/1.35 Inter,system-ui,sans-serif;color:#475569;display:flex;flex-direction:column;align-items:center}
+.c-sig img{max-height:5cqw;max-width:18cqw}.c-sline{width:20cqw;height:4.5cqw;border-bottom:.12cqw solid #94A3B8}
+.c-sig b{font:700 1.5cqw/1.3 'Playfair Display',Georgia,serif;color:#0A1F3D;margin-top:.4cqw;min-height:1.6cqw}
+.cert2 svg.c-seal{position:absolute;left:50%;bottom:7.5%;width:13cqw;transform:translateX(-50%)}
+.c-note{font:400 .95cqw/1.3 Inter,system-ui,sans-serif;color:#64748B;margin-top:1.2cqw}
+.c-wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 22cqw/1 'Playfair Display',Georgia,serif;color:rgba(185,28,28,.10);transform:rotate(-18deg);pointer-events:none;letter-spacing:.1em}
+/* Lộ trình, đề cương */
+.hero-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s3);margin:var(--s4) 0}
+.hl{display:flex;flex-direction:column;gap:4px;padding:var(--s4);border-radius:10px;background:var(--navy);color:#fff;text-decoration:none;border-left:5px solid var(--gold)}.hl span{color:#CBD5E1;font-size:14px}
+.syl-hd{background:linear-gradient(135deg,#0A1C34,#1B4B85);color:#fff;border-radius:12px;padding:var(--s5,24px);margin:var(--s3) 0}
+.syl-hd h1{color:#fff;margin:6px 0;font-family:'Playfair Display',Georgia,serif}.syl-hd p{color:#E2E8F0;margin:0}.syl-k{color:var(--gold-l);font-weight:800;font-size:13px;letter-spacing:.08em}
+.syl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--s3)}
+.syl-box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:var(--s4);margin:var(--s3) 0}.syl-box h2{font-size:17px;margin:0 0 6px}.syl-box ul{margin:0;padding-left:20px}.syl-box li{margin:4px 0}
+.syl-sec{margin:var(--s5,24px) 0 var(--s3);font-size:20px;border-bottom:3px solid var(--gold);display:inline-block;padding-bottom:4px}
+.weeks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--s3)}
+.week{background:#fff;border:1px solid var(--line);border-top:5px solid var(--navy3);border-radius:10px;padding:var(--s4);display:flex;flex-direction:column;gap:6px}.week.done{border-top-color:#16A34A}
+.week ul{margin:0;padding-left:18px;font-size:14px}.w-m{font-size:13px;font-weight:700;color:var(--navy3)}.w-h{font-size:13px;color:#92400E}.p2{border-left:5px solid var(--gold);background:#FFFBEB}.w-n{font-weight:900;color:var(--navy3);font-size:13px;letter-spacing:.06em}.w-f{margin-top:auto;font-size:13px;color:var(--mute)}
+.syl-mod{background:#fff;border:1px solid var(--line);border-radius:10px;padding:var(--s4);margin:var(--s3) 0;break-inside:avoid}
+.sm-hd{display:flex;gap:var(--s3);align-items:center}.sm-hd h3{margin:0;font-size:17px}
+.sm-no{flex:none;width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:900}
+.sm-lbl{margin-top:var(--s3);font-size:12px;font-weight:800;color:var(--gold-d);letter-spacing:.05em;text-transform:uppercase}
+.sm-list{margin:6px 0;padding-left:20px}.sm-list>li{margin:6px 0}.sm-list a{font-weight:700}.sm-pts{margin:4px 0;padding-left:18px;font-size:14px;color:#475569}
+/* Quy trình (SOP) và dự án mẫu */
+.sop-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--s3);list-style:none;padding:0;margin:var(--s3) 0}
+.sop-card{display:flex;flex-direction:column;gap:4px;height:100%;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:var(--s4);text-decoration:none;color:inherit}
+.sop-card .k{font-size:12px;font-weight:900;color:var(--navy3);letter-spacing:.06em}.sop-card span{font-size:14px;color:var(--mute)}
+.flow{list-style:none;padding:0;margin:var(--s3) 0;counter-reset:f}
+.fstep{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px 56px;margin:0 0 28px;break-inside:avoid}
+.fstep::before{counter-increment:f;content:counter(f);position:absolute;left:12px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:900;display:flex;align-items:center;justify-content:center}
+.fstep:not(:last-child)::after{content:'';position:absolute;left:50%;bottom:-24px;width:2px;height:20px;background:var(--navy3)}
+.fstep:not(:last-child) .arr{position:absolute;left:calc(50% - 6px);bottom:-28px;width:0;height:0;border:6px solid transparent;border-top:8px solid var(--navy3)}
+.fstep.dec{border:2px solid var(--gold);background:#FFFBEB}
+.role{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;margin-bottom:4px;color:#fff}
+.r-CDT{background:#7C2D12}.r-QLTT{background:#9A3412}.r-LAP{background:#1B4B85}.r-NHOM{background:#0F766E}.r-DP{background:#4338CA}.r-FM{background:#4D7C0F}
+.fout{font-size:14px;color:#475569;margin-top:4px}.fq{font-weight:800;color:#92400E;margin-top:6px}.fq small{display:block;font-weight:600;color:#475569}
+.syl-box a,.syl .item a{overflow-wrap:anywhere}
+.p2t{width:100%;border-collapse:collapse;font-size:14px}.p2t th,.p2t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.p2t th{background:var(--navy);color:#fff}.p2t td:last-child{white-space:normal}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:var(--s2) 0}
+/* Video: thanh phần đã xem, tốc độ */
+.vmeta{margin:-8px 0 var(--s4)}.vbar{height:6px;background:#E2E8F0;border-radius:99px;overflow:hidden}.vbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#16A34A)}
+.vrow{display:flex;flex-wrap:wrap;gap:var(--s2);justify-content:space-between;align-items:center;margin-top:6px;font-size:14px}
+.rates{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.rates button{min-height:40px;min-width:52px;border:0;background:#fff;color:var(--navy3);font-weight:700;border-left:1px solid var(--line)}.rates button:first-child{border-left:0}
+.rates button[aria-pressed=true]{background:var(--navy3);color:#fff}
+.tr-h{font-size:15px;margin:var(--s3) 0 4px;color:var(--navy3)}.tr-p{margin:0;line-height:1.6}
+@media print{body *{visibility:hidden}.lab-preview,.lab-preview *,.cert2,.cert2 *,.syl,.syl *{visibility:visible}.lab-preview{position:absolute;left:0;top:0;border:none}
+ .cert2,.cert2 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .syl,.syl *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.sop-pg{break-before:page}.fstep{margin-bottom:22px}
+ body.printing-cert .cert-box{position:fixed;left:0;top:0;width:268mm;margin:0;box-shadow:none}
+ body.printing-syl header.top,body.printing-syl .fab,body.printing-syl .chat,body.printing-syl .no-print,body.printing-syl .donate{display:none!important}
+ body.printing-syl .syl-hd{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+body.printing-cert{page:cert}
+@page cert{size:A4 landscape;margin:10mm}
+@media (max-width:600px){ table.lt thead{display:none} table.lt tr{display:block;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;padding:6px} table.lt td{display:block;border:none;padding:4px 2px} table.lt td::before{content:attr(data-h);display:block;font-size:12px;color:var(--mute);font-weight:600} }
+@media (max-width:600px){ .chat{right:var(--s2);left:var(--s2);width:auto;bottom:80px} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
+.md h2{font-size:18px;margin:22px 0 8px;color:var(--navy3)}.md h3{font-size:16px;margin:18px 0 6px;color:var(--navy3)}.md h4{font-size:15px;margin:14px 0 4px}.md p{margin:0 0 10px;line-height:1.65}.md ul,.md ol{margin:0 0 10px;padding-left:22px;line-height:1.6}.md li{margin:2px 0}.md code{background:#eef2f7;border-radius:4px;padding:1px 4px;font-size:.92em;word-break:break-word}.md pre{background:#0f1c2e;color:#e6edf5;border-radius:8px;padding:12px;overflow:auto;font-size:13px;line-height:1.5}.md pre code{background:none;color:inherit;padding:0}.md .tw{overflow-x:auto;margin:0 0 12px}.md table{border-collapse:collapse;font-size:14px;min-width:100%}.md th,.md td{border:1px solid #d5dde8;padding:6px 8px;text-align:left;vertical-align:top}.md th{background:#eef2f7}.md .pq{border-left:4px solid #F5B700;background:#fff8e1;border-radius:6px;padding:10px 12px;margin:0 0 12px;line-height:1.6}.md .pq button{margin-top:6px;font-size:13px}.md figure{margin:0 0 14px}.md figure img{max-width:100%;height:auto;border:1px solid #d5dde8;border-radius:6px}.md figcaption{font-size:13px;color:#667}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#/" aria-label="Về trang chủ khóa học">
+      <svg viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset=".45" stop-color="#F5B700"/><stop offset="1" stop-color="#B9831F"/></linearGradient><linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B4B85"/><stop offset="1" stop-color="#0A1F3D"/></linearGradient></defs><path d="M120 8 L222 64 L222 176 L120 232 L18 176 L18 64 Z" fill="url(#g)"/><path d="M120 22 L209 71 L209 169 L120 218 L31 169 L31 71 Z" fill="url(#n)"/><path d="M78 62 H122 C164 62 186 88 186 120 C186 152 164 178 122 178 H78 Z" fill="none" stroke="url(#g)" stroke-width="15" stroke-linejoin="round"/><rect x="52" y="113" width="52" height="14" rx="7" fill="#F5B700"/><rect x="104" y="132" width="16" height="34" rx="2" fill="#F5B700"/><rect x="126" y="114" width="16" height="52" rx="2" fill="#FFD25C"/><rect x="148" y="94" width="16" height="72" rx="2" fill="#FFE08A"/></svg>
+      <b>ĐẠO <span>PRO</span> · SketchUp + Claude</b>
+    </a>
+    <span class="grow"></span>
+    <a class="iconbtn acct-link" id="acctLink" href="#/dang-nhap" aria-label="Đăng nhập học viên">👤<span class="lbl"> Đăng nhập</span></a>
+    <button class="iconbtn" id="btnSettings" aria-label="Cài đặt">⚙</button>
+  </div>
+</header>
+
+<aside class="qrc" id="qrCorner" hidden aria-label="Mua khóa học bằng mã QR"></aside>
+<main class="wrap" id="view" aria-live="polite"><div class="loading">Đang tải khóa học…</div></main>
+
+<button class="fab" id="fab" aria-expanded="false" aria-controls="chat">💬 Hỏi trợ giảng</button>
+<section class="chat" id="chat" aria-label="Trợ giảng AI">
+  <div class="hd"><b>Trợ giảng AI</b><span class="mode" id="chatMode"></span><button class="iconbtn" id="chatClose" aria-label="Đóng trợ giảng">✕</button></div>
+  <div class="log" id="chatLog"></div>
+  <div class="chips" id="chips"></div>
+  <form id="chatForm"><input id="chatInput" maxlength="500" placeholder="Gõ câu hỏi về bài học…" aria-label="Câu hỏi"><button class="btn pri" type="submit">Gửi</button></form>
+</section>
+
+<dialog id="dlg">
+  <h2>Cài đặt</h2>
+  <p class="muted">Địa chỉ Trợ giảng AI (Google Apps Script, kết thúc bằng <code>/exec</code>). Để trống thì trợ giảng dùng câu trả lời soạn sẵn.</p>
+  <label for="aiUrl">Địa chỉ Apps Script</label>
+  <input id="aiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+  <div class="row">
+    <button class="btn pri" id="saveSet">Lưu</button>
+    <button class="btn" id="resetProg">Xóa tiến độ học</button>
+    <button class="btn" id="closeSet">Đóng</button>
+  </div>
+</dialog>
+
+<script src="data/cert-config.js"></script>
+<script src="mcp/sketchup/data/config.js"></script>
+<script src="mcp/sketchup/data/course.js"></script>
+<script>
+(function(){
+"use strict";
+var C = window.COURSE;
+var view = document.getElementById('view');
+// ---------- Chống sao chép ứng dụng: chỉ chạy ở trang chính thức ----------
+var OFFICIAL = 'https://hoc-quan-ly-bim.vercel.app/';
+function hostOk(){
+  var h = location.hostname;
+  return h === 'hoc-quan-ly-bim.vercel.app' || /^hoc-quan-ly-bim-[a-z0-9-]+\.vercel\.app$/.test(h) || h === 'localhost' || h === '127.0.0.1' || (h === 'nnnamgimini5.github.io' && location.pathname.indexOf('/dao-pro-apps/') === 0);
+}
+if(!hostOk()){
+  document.title = 'Bản sao không hợp lệ';
+  while(document.body.firstChild) document.body.removeChild(document.body.firstChild);
+  var bx = document.createElement('div'); bx.style.cssText = 'font:16px/1.6 system-ui,sans-serif;padding:32px;max-width:560px;margin:auto;color:#0e1a2c';
+  var h2 = document.createElement('h2'); h2.textContent = 'Bản sao không hợp lệ';
+  var p1 = document.createElement('p'); p1.textContent = 'Ứng dụng này thuộc bản quyền của kỹ sư Ngô Nguyễn Đạo. Sao chép, đăng lại khi chưa được phép là vi phạm quyền tác giả.';
+  var p2 = document.createElement('p'); p2.appendChild(document.createTextNode('Dùng bản chính thức tại '));
+  var a0 = document.createElement('a'); a0.href = OFFICIAL; a0.textContent = OFFICIAL; p2.appendChild(a0);
+  p2.appendChild(document.createTextNode(' · Zalo 0946 384 126.'));
+  bx.appendChild(h2); bx.appendChild(p1); bx.appendChild(p2); document.body.appendChild(bx);
+  return;
+}
+var KEY = 'skpapp.v1';
+
+// ---------- Lưu tiến độ (chỉ trên máy học viên) ----------
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+function save(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
+var S = load();
+function fixS(){ S.watched = S.watched || {}; S.quiz = S.quiz || {}; S.lab = S.lab || {}; S.labData = S.labData || {}; S.cov = S.cov || {}; S.pos = S.pos || {}; }
+fixS();
+var P = window.PRACTICE || null;
+function labOf(mid){ return P ? P.byMod(mid) : null; }
+
+// ---------- Học viên đã đóng học phí ----------
+// Đăng nhập bằng email + mã học viên, máy chủ (Apps Script) kiểm tra trong Sheet và cấp phiên có chữ ký.
+// Video, tài liệu trả phí nằm trong thư mục riêng; tên thư mục chỉ có sau khi đăng nhập.
+// Giới hạn: lời bài giảng, câu hỏi vẫn nằm trong mã nguồn trang; người rành kỹ thuật vẫn đọc được.
+var CFG = window.CERT_CFG || {};
+var OPEN_MODE = CFG.requireLogin === false;            // false = mở cho mọi người như trước
+var FREE_LESSONS = CFG.freeLessons || ['intro-1'];     // bài học thử
+var FREE_SOP = ['QT01'];                               // quy trình xem thử
+var PUBLIC_FILES = ['tai-lieu/De_cuong_lo_trinh_khoa_hoc.pdf', 'tai-lieu/De_cuong_khoa_chuyen_sau_phan_2.pdf', 'video/intro-1.mp4', 'qs/video/qs-1.mp4', 'qs/video/qs-2.mp4'];
+var AKEY = KEY + '.auth';
+var URL_RE = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
+// Đăng nhập chỉ dùng địa chỉ trong cert-config.js (không dùng địa chỉ người dùng tự nhập trong Cài đặt)
+function authUrl(){ return URL_RE.test(CFG.scriptUrl || '') ? CFG.scriptUrl : ''; }
+function cleanBase(b){ return /^[\w-]{1,60}$/.test(b || '') ? b : ''; }
+function loadAuth(){ try{ var a = JSON.parse(localStorage.getItem(AKEY)); return a && typeof a.token === 'string' && a.exp > Date.now() ? a : null; }catch(e){ return null; } }
+var A = loadAuth();
+function saveAuth(a){
+  var both = (a && a.owner) || (!a && A && A.owner), keys = both ? ['bimapp.v1.auth', 'qsapp.v1.auth', 'skpapp.v1.auth', 'rvtapp.v1.auth'] : [AKEY];
+  A = a;
+  try{ keys.forEach(function(k){ if(a) localStorage.setItem(k, JSON.stringify(a)); else localStorage.removeItem(k); }); }catch(e){}
+}
+// Mỗi trang là một khóa (CFG.course: 'bim' mặc định, 'qs'...). Máy chủ mới trả danh sách khóa đã đăng ký (courses);
+// máy chủ cũ không trả thì chỉ khóa BIM được mở.
+var COURSE_ID = CFG.course || 'bim';
+function isOwnerHash(h){ return !!h && (h === CFG.ownerHash || (CFG.ownerHashes || []).indexOf(h) >= 0); }
+function hasCourse(a){ if(isOwnerHash(a.eh) || (a.owner && a.token === 'lic')) return true; return Array.isArray(a.courses) ? a.courses.indexOf(COURSE_ID) >= 0 : COURSE_ID === 'bim'; }
+function sha256Hex(t){ try{ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function(b){ return Array.prototype.map.call(new Uint8Array(b), function(x){ return ('0' + x.toString(16)).slice(-2); }).join(''); }).catch(function(){ return ''; }); }catch(e){ return Promise.resolve(''); } }
+// Chủ khóa: mã chủ giải được đường dẫn tài liệu đã mã hóa trong cấu hình (không cần máy chủ)
+function ownerLogin(email, code){
+  if(!CFG.ownerHash || !(window.crypto && crypto.subtle)) return Promise.resolve(null);
+  var b64 = function(s){ return Uint8Array.from(atob(s), function(ch){ return ch.charCodeAt(0); }); };
+  return sha256Hex(String(email).trim().toLowerCase()).then(function(h){
+    var k = h === CFG.ownerHash ? CFG.ownerKey : (CFG.ownerKeys || {})[h];
+    if(!k || !isOwnerHash(h)) return null;
+    code = String(code).trim().toUpperCase();
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(h + '|' + code), 'PBKDF2', false, ['deriveKey'])
+      .then(function(km){ return crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(k.s), iterations:200000, hash:'SHA-256'}, km, {name:'AES-GCM', length:256}, false, ['decrypt']); })
+      .then(function(key){ return crypto.subtle.decrypt({name:'AES-GCM', iv:b64(k.i)}, key, b64(k.c)); })
+      .then(function(buf){ var o = JSON.parse(new TextDecoder().decode(buf)); return {token:'owner', owner:true, admin:true, eh:h, name:'Ngô Nguyễn Đạo', exp:Date.now() + 100 * 365 * 86400000, base:cleanBase(o.base), checked:Date.now()}; })
+      .catch(function(){ return {denied:true}; });
+  });
+}
+function isAdmin(){ return !!(A && A.owner && A.exp > Date.now() && (isOwnerHash(A.eh) || A.token === 'lic')); }
+// ---------- Mã kích hoạt ký số (giống các app Đạo Pro Apps, cấp ở trang riêng XD-00) ----------
+// Mã = nội dung (app, email, gói, ngày cấp, hạn, khóa nội dung) + chữ ký ECDSA P-256. App chỉ có khóa công khai nên không ai tự tạo được mã.
+var LIC = CFG.lic || null;
+var LIC_ERR = {bad:'Mã không hợp lệ. Dán nguyên văn mã giảng viên gửi, hoặc nhắn Zalo 0946 384 126.', app:'Mã này cấp cho ứng dụng khác, không dùng cho khóa học này.', expired:'⛔ Mã đã hết hạn. Nhắn Zalo 0946 384 126 để gia hạn.'};
+function b64u(t){ t = String(t).replace(/-/g, '+').replace(/_/g, '/'); while(t.length % 4) t += '='; return Uint8Array.from(atob(t), function(ch){ return ch.charCodeAt(0); }); }
+function licApp(){ return CFG.licApp || (LIC && LIC.app) || ''; }
+function licLogin(code){
+  var parts = String(code || '').replace(/\s+/g, '').split('.'), body, sig;
+  if(!LIC || parts.length !== 2 || !(window.crypto && crypto.subtle)) return Promise.resolve({err:'bad'});
+  try{ body = b64u(parts[0]); sig = b64u(parts[1]); }catch(e){ return Promise.resolve({err:'bad'}); }
+  return crypto.subtle.importKey('jwk', {kty:'EC', crv:'P-256', x:LIC.pub.x, y:LIC.pub.y}, {name:'ECDSA', namedCurve:'P-256'}, false, ['verify'])
+    .then(function(k){ return crypto.subtle.verify({name:'ECDSA', hash:'SHA-256'}, k, sig, body); })
+    .then(function(ok){
+      if(!ok) return {err:'bad'};
+      var o = JSON.parse(new TextDecoder().decode(body)), adm = o.a === '*';
+      if(adm ? o.n !== (LIC.admin || 'ADMIN2') : o.a !== licApp()) return {err: adm ? 'bad' : 'app'};
+      var exp = o.x ? new Date(o.x + 'T23:59:59').getTime() : Date.now() + 100 * 365 * 86400000;
+      if(!(exp > Date.now())) return {err:'expired'};
+      if(!o.k) return {err:'bad'};
+      return crypto.subtle.importKey('raw', b64u(o.k), 'AES-GCM', false, ['decrypt'])
+        .then(function(key){ return crypto.subtle.decrypt({name:'AES-GCM', iv:b64u(LIC.key.i)}, key, b64u(LIC.key.c)); })
+        .then(function(buf){
+          var d = JSON.parse(new TextDecoder().decode(buf));
+          return {token:'lic', lic:parts.join('.'), owner:adm, admin:adm, name: adm ? 'Ngô Nguyễn Đạo' : cleanName(o.e), plan: o.p === 'tron' || adm ? 'tron' : 'nam', exp:exp, base:cleanBase(d.base), courses:[COURSE_ID], checked:Date.now()};
+        });
+    })
+    .catch(function(){ return {err:'bad'}; });
+}
+function planText(a){ return a.plan === 'tron' ? 'Gói trọn đời.' : 'Hiệu lực đến ' + fmtDate(a.exp) + '.'; }
+function paid(){ return OPEN_MODE || !!(A && A.exp > Date.now() && hasCourse(A)); }
+// Hình mờ tên học viên trên video và trang tài liệu: ai chụp, quay màn hình chia sẻ thì lộ tên tài khoản
+function wmLayer(){
+  if(!A || !A.name || isAdmin()) return null;
+  var t = (String(A.name).replace(/[<>&"']/g, '').slice(0, 40) + ' · Học viên ĐẠO PRO').replace(/[<>&"']/g, '');
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220"><text x="20" y="130" transform="rotate(-24 180 110)" font-family="sans-serif" font-size="18" font-weight="700" fill="rgba(120,120,120,0.22)">' + t + '</text></svg>';
+  var d = el('div', {cls:'wm', 'aria-hidden':'true'});
+  d.style.backgroundImage = 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
+  return d;
+}
+// Chặn chuột phải, sao chép, kéo ảnh trong nội dung khóa học (trừ ô nhập liệu)
+['contextmenu', 'copy', 'cut', 'dragstart'].forEach(function(ev){
+  document.addEventListener(ev, function(e){
+    if(!document.body.classList.contains('protect')) return;
+    var t = e.target;
+    if(t && t.closest && t.closest('input,textarea,[contenteditable="true"],.chat')) return;
+    e.preventDefault();
+  });
+});
+document.addEventListener('keydown', function(e){
+  if(!document.body.classList.contains('protect')) return;
+  var k = (e.key || '').toLowerCase();
+  if((e.ctrlKey || e.metaKey) && (k === 's' || k === 'u' || k === 'p')){ e.preventDefault(); }
+});
+// Loại thiết bị: mb = điện thoại/máy tính bảng, pc = máy tính (iPad đời mới báo là Mac nên xét thêm cảm ứng)
+function deviceKind(){
+  var ua = navigator.userAgent || '';
+  return /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'mb' : 'pc';
+}
+function deviceId(){
+  var k = KEY + '.dev', d = '';
+  try{ d = localStorage.getItem(k) || ''; }catch(e){}
+  if(!/^[\w-]{8,40}$/.test(d)){
+    var r = new Uint8Array(12); (window.crypto || window.msCrypto).getRandomValues(r);
+    d = 'd-' + Array.prototype.map.call(r, function(b){ return ('0' + b.toString(16)).slice(-2); }).join('');
+    try{ localStorage.setItem(k, d); }catch(e){}
+  }
+  return d;
+}
+// Ảnh xem trước của tài liệu công khai cũng công khai
+var PUBLIC_PREVIEW = PUBLIC_FILES.filter(function(u){ return /\.pdf$/.test(u); }).map(function(u){ return 'tai-lieu/xem-truoc/' + u.split('/').pop().replace(/\.pdf$/, '') + '/'; });
+function isPublicFile(u){ return PUBLIC_FILES.indexOf(u) >= 0 || PUBLIC_PREVIEW.some(function(p){ return u.indexOf(p) === 0; }); }
+function isPaidFile(u){ return /^(qs\/)?(tai-lieu|video)\//.test(u) && !isPublicFile(u); }
+function fileUrl(u){ return isPaidFile(u) && A && cleanBase(A.base) ? A.base + '/' + u : u; }
+function needPaid(h){
+  if(paid()) return false;
+  if(h[0] === 'bai') return FREE_LESSONS.indexOf(h[1]) < 0;
+  if(h[0] === 'quy-trinh') return !!h[1] && FREE_SOP.indexOf(h[1]) < 0;
+  if(h[0] === 'xem') return PUBLIC_FILES.indexOf(decodeURIComponent(h[1] || '')) < 0;
+  if(h[0] === 'thi' && (CFG.freeQuizzes || []).indexOf(h[1]) >= 0) return false;
+  return ['thi', 'lab', 'tai-lieu', 'chung-chi'].indexOf(h[0]) >= 0;
+}
+function lockTag(){ return el('span', {cls:'tag lock', text:'🔒 Học viên'}); }
+
+// ---------- Tiện ích dựng DOM an toàn (không dùng innerHTML với dữ liệu) ----------
+function el(tag, attrs, kids){
+  var n = document.createElement(tag), locked = false;
+  if(attrs) for(var k in attrs){
+    if(k === 'text') n.textContent = attrs[k];
+    else if(k === 'cls') n.className = attrs[k];
+    else if(k.slice(0,2) === 'on') n.addEventListener(k.slice(2), attrs[k]);
+    else if((k === 'href' || k === 'src') && isPaidFile(attrs[k])){
+      // Tệp trả phí: chưa đăng nhập thì nút dẫn tới trang đăng nhập
+      if(paid()) n.setAttribute(k, fileUrl(attrs[k]));
+      else if(k === 'href'){ n.setAttribute('href', '#/dang-nhap'); locked = true; }
+    }
+    else n.setAttribute(k, attrs[k]);
+  }
+  if(locked){ n.removeAttribute('download'); n.setAttribute('title', 'Dành cho học viên đã đăng ký'); }
+  (kids||[]).forEach(function(c){ if(c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+  return n;
+}
+function clear(n){ while(n.firstChild) n.removeChild(n.firstChild); }
+
+// ---------- Đếm tiến độ ----------
+function totals(){
+  var units = 0, done = 0;
+  C.modules.forEach(function(m){
+    m.lessons.forEach(function(id){ units++; if(S.watched[id]) done++; });
+    var lb = labOf(m.id); if(lb){ units++; if(S.lab[lb.id] && S.lab[lb.id].done) done++; }
+    if(m.quiz){ units++; var r = S.quiz[m.quiz]; if(r && r.best >= C.quizzes[m.quiz].pass) done++; }
+  });
+  return {units: units, done: done};
+}
+
+// ---------- Trang chủ ----------
+function renderHome(){
+  clear(view);
+  var t = totals(), pct = t.units ? Math.round(t.done*100/t.units) : 0;
+  view.appendChild(el('h1', {text: C.title}));
+  view.appendChild(el('p', {cls:'muted', text: C.tagline || 'Mỗi bài có video giáo viên AI giảng, tài liệu tham khảo, thực hành trên bộ biểu mẫu và trợ giảng hỏi đáp.'}));
+  var bar = el('i'); bar.style.width = pct + '%';
+  view.appendChild(el('div', {cls:'progress'}, [
+    el('b', {text: 'Tiến độ: ' + t.done + '/' + t.units + ' mục đã hoàn thành (' + pct + '%)'}),
+    el('div', {cls:'bar', role:'progressbar', 'aria-valuenow': String(pct), 'aria-valuemin':'0', 'aria-valuemax':'100'}, [bar])
+  ]));
+  if(!OPEN_MODE){
+    if(isAdmin()) view.appendChild(el('div', {cls:'acct ok adm'}, [
+      el('span', {cls:'t'}, [el('b', {text:'★ Quản trị · trọn đời: ' + (A.name || '')}), el('div', {cls:'muted', style:'font-size:14px', text:'Mở mọi khóa, mọi bài, mọi tệp. Không hình mờ, không chặn sao chép trên tài khoản này.'})]),
+      el('a', {cls:'btn', href:'https://nnnamgimini5.github.io/dao-pro-apps/', text:'Đạo Pro Apps'}),
+      el('button', {cls:'btn', type:'button', text:'Đăng xuất', onclick:logout})
+    ]));
+    else if(paid() && A) view.appendChild(el('div', {cls:'acct ok'}, [
+      el('span', {cls:'t'}, [el('b', {text:'✓ Học viên: ' + (A.name || '')}), el('div', {cls:'muted', style:'font-size:14px', text:'Đã mở toàn bộ khóa học trên máy này. Bản quyền cấp cho: ' + (A.name || '') + ' · Không chia sẻ lại.' + (A.token === 'lic' ? ' ' + planText(A) : '')})]),
+      el('button', {cls:'btn', type:'button', text:'Đăng xuất', onclick:logout})
+    ]));
+    else {
+      var reg = el('button', {cls:'btn', type:'button', text:'Đăng ký học', onclick:function(){ var d = document.getElementById('dangKy'); if(d) d.scrollIntoView({behavior:'smooth'}); }});
+      view.appendChild(el('div', {cls:'acct'}, [
+        el('span', {cls:'t'}, [el('b', {text:'Anh/chị đang xem bản giới thiệu'}), el('div', {cls:'muted', style:'font-size:14px', text: C.visitorNote || 'Học thử miễn phí bài đầu tiên, xem đề cương, quy trình QT01. Đăng ký và đóng học phí để mở toàn bộ khóa học.'})]),
+        el('a', {cls:'btn gold', href:'#/dang-nhap', text:'Đăng nhập'}), reg
+      ]));
+    }
+  }
+  if(C.heroLinks) view.appendChild(el('div', {cls:'hero-links'}, C.heroLinks.map(function(x){ return el('a', {cls:'hl', href:x[0]}, [el('b', {text:x[1]}), el('span', {text:x[2]})]); })));
+  else view.appendChild(el('div', {cls:'hero-links'}, [
+    el('a', {cls:'hl', href:'#/de-cuong'}, [el('b', {text:'🗺 Lộ trình 6 buổi và đề cương chi tiết'}), el('span', {text:'Học gì, theo thứ tự nào, mang về sản phẩm gì'})]),
+    el('a', {cls:'hl', href:'#/du-an-mau'}, [el('b', {text:'🏢 Hồ sơ BIM dự án mẫu hoàn chỉnh'}), el('span', {text:'EIR, BEP, MIDP, LOIN, phụ lục hợp đồng… điền sẵn cho 1 công trình'})]),
+    el('a', {cls:'hl', href:'#/quy-trinh'}, [el('b', {text:'🔁 8 quy trình làm việc BIM'}), el('span', {text:'Sơ đồ từng bước: ai làm, làm gì, kiểm soát ở đâu'})]),
+    el('a', {cls:'hl', href:'#/chung-chi-mau'}, [el('b', {text:'🎓 Giấy chứng nhận hoàn thành'}), el('span', {text:'Xem mẫu giấy chứng nhận học viên nhận cuối khóa'})])
+  ]));
+  if(!C.noDocs) view.appendChild(el('section', {cls:'mod'}, [el('a', {cls:'item', href:'#/tai-lieu'}, [
+    el('span', {cls:'dot', 'aria-hidden':'true', text:'📚'}),
+    el('span', {cls:'t'}, [el('b', {text:'Bộ tài liệu thực hành'}), el('div', {cls:'muted', style:'font-size:14px', text:'Mẫu Excel, Word, cây thư mục CDE, sổ tay tóm tắt — tải về dùng cho dự án thật'})]),
+    paid() ? el('span', {cls:'tag todo', text:'Tải về'}) : lockTag()
+  ])]));
+  C.modules.forEach(function(m){
+    var box = el('section', {cls:'mod'});
+    var tag = m.soon ? el('span', {cls:'tag soon', text:'Sắp có'}) : null;
+    box.appendChild(el('h3', null, [el('span', {text: m.name}), tag]));
+    if(m.soon){ box.appendChild(el('div', {cls:'soonnote', text:'Học phần này đang được biên soạn.'})); }
+    m.lessons.forEach(function(id, i){
+      var L = C.lessons[id], ok = !!S.watched[id];
+      box.appendChild(el('a', {cls:'item' + (ok?' ok':''), href:'#/bai/' + id}, [
+        el('span', {cls:'dot', 'aria-hidden':'true', text: ok ? '✓' : String(i+1)}),
+        el('span', {cls:'t', text: L.title}),
+        ok ? el('span', {cls:'tag done', text:'Đã xem'}) : needPaid(['bai', id]) ? lockTag() : el('span', {cls:'tag todo', text: paid() ? 'Chưa xem' : 'Học thử miễn phí'})
+      ]));
+    });
+    var lb = labOf(m.id);
+    if(lb){
+      var ls = S.lab[lb.id] || {}, ld = !!ls.done;
+      box.appendChild(el('a', {cls:'item lab' + (ld?' ok':''), href:'#/lab/' + lb.id}, [
+        el('span', {cls:'dot', 'aria-hidden':'true', text: ld ? '✓' : '🛠'}),
+        el('span', {cls:'t', text: lb.title}),
+        !paid() ? lockTag() : el('span', {cls:'tag ' + (ld?'done':'todo'), text: ld ? 'Đã làm' : (ls.step ? 'Đang làm bước ' + (ls.step+1) : 'Thực hành')})
+      ]));
+    }
+    if(m.quiz){
+      var Q = C.quizzes[m.quiz], r = S.quiz[m.quiz], passed = r && r.best >= Q.pass;
+      box.appendChild(el('a', {cls:'item' + (passed?' ok':''), href:'#/thi/' + m.quiz}, [
+        el('span', {cls:'dot', 'aria-hidden':'true', text: passed ? '✓' : '?'}),
+        el('span', {cls:'t', text: Q.title}),
+        needPaid(['thi', m.quiz]) ? lockTag() : el('span', {cls:'tag ' + (passed?'done':'todo'), text: r ? ('Cao nhất ' + r.best + '/' + qCount(Q)) : (Q.final && missingForFinal().length ? '🔒 Chưa mở' : 'Chưa làm')})
+      ]));
+      if(Q.final){
+        box.appendChild(el('a', {cls:'item' + (S.cert?' ok':''), href:'#/chung-chi'}, [
+          el('span', {cls:'dot', 'aria-hidden':'true', text: S.cert ? '✓' : '🎓'}),
+          el('span', {cls:'t', text:'Giấy chứng nhận hoàn thành khóa học'}),
+          el('span', {cls:'tag ' + (S.cert?'done':'todo'), text: S.cert ? 'Đã cấp' : (S.final ? 'Nhận ngay' : 'Sau khi thi đạt')})
+        ]));
+        box.appendChild(el('a', {cls:'item', href:'#/xac-minh'}, [
+          el('span', {cls:'dot', 'aria-hidden':'true', text:'🔎'}),
+          el('span', {cls:'t', text:'Tra cứu chứng chỉ bằng mã'})
+        ]));
+      }
+    }
+    view.appendChild(box);
+  });
+  view.appendChild(donateCard());
+}
+
+// ---------- Trang bài học ----------
+
+// ---------- Bai giang dang van ban (khoa MCP): dung tu du lieu, khong dung innerHTML ----------
+function mdInline(parts){
+  return (parts || []).map(function(x){
+    if(x[0] === 'b') return el('b', {text:x[1]});
+    if(x[0] === 'c') return el('code', {text:x[1]});
+    if(x[0] === 'a'){
+      var ext = /^https?:/.test(x[2]), at = {href:x[2], text:x[1]};
+      if(ext){ at.target = '_blank'; at.rel = 'noopener noreferrer'; }
+      return el('a', at);
+    }
+    return document.createTextNode(x[1]);
+  });
+}
+function mdRender(p, B){
+  var box = el('div', {cls:'md'});
+  (B || []).forEach(function(b){
+    if(b.h) box.appendChild(el('h' + Math.min(4, Math.max(2, b.lv)), {text:b.h}));
+    else if(b.p) box.appendChild(el('p', null, mdInline(b.p)));
+    else if(b.list) box.appendChild(el(b.ol ? 'ol' : 'ul', null, b.list.map(function(it){
+      return el('li', it[0] ? {style:'margin-left:' + (it[0]*18) + 'px'} : null, mdInline(it[1])); })));
+    else if(b.table) box.appendChild(el('div', {cls:'tw'}, [el('table', null, b.table.map(function(r, i){
+      return el('tr', null, r.map(function(c){ return el(i ? 'td' : 'th', null, mdInline(c)); })); }))]));
+    else if(b.code !== undefined) box.appendChild(el('pre', null, [el('code', {text:b.code})]));
+    else if(b.quote){
+      var q = el('div', {cls:'pq'}, mdInline(b.quote));
+      q.appendChild(el('div', null, [el('button', {cls:'btn', type:'button', text:'Chép prompt', onclick:function(e){
+        var t = q.firstChild ? Array.prototype.map.call(q.childNodes, function(n){ return n.tagName === 'DIV' ? '' : n.textContent; }).join('').replace(/^"|"$/g, '') : '';
+        if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ e.target.textContent = 'Đã chép'; });
+      }})]));
+      box.appendChild(q);
+    }
+    else if(b.img) box.appendChild(el('figure', null, [el('img', {src:b.img, alt:b.alt || '', loading:'lazy'}), b.alt ? el('figcaption', {text:b.alt}) : null]));
+  });
+  p.appendChild(box);
+}
+function renderLesson(id){
+  var L = C.lessons[id];
+  if(!L){ return renderNotFound(); }
+  clear(view);
+  view.appendChild(el('a', {cls:'back', href:'#/', text:'← Danh sách bài'}));
+  view.appendChild(el('h1', {text: L.title}));
+
+  var vid = el('video', {controls:'', preload:'metadata', playsinline:'', controlslist:'nodownload noremoteplayback', disablepictureinpicture:''});
+  vid.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  var err = el('div', {cls:'err'}, [el('div', null, [
+    el('b', {text:'Chưa phát được video bài giảng.'}),
+    el('p', {text:'Kiểm tra tệp ' + L.video + ' nằm cùng thư mục với ứng dụng, rồi tải lại trang.'})
+  ])]);
+  var player = el('div', {cls:'player'}, [vid, err, wmLayer()].filter(Boolean));
+  // ----- Theo dõi phần đã xem thật (từng giây), nhớ chỗ xem dở, tốc độ phát -----
+  var NEED = 0.85, cov = (S.cov[id] || '').split(''), last = null, saveAt = 0;
+  var meter = el('i'), meterTxt = el('span'), resumeTxt = el('span', {cls:'muted'});
+  var manual = el('button', {cls:'btn', type:'button', style:'display:none', text:'Đánh dấu đã xem', onclick:function(){ S.watched[id] = Date.now(); save(S); upd(); }});
+  function seenPct(){ var n = Math.ceil(vid.duration || 0); if(!n) return 0; var k = 0; for(var i = 0; i < n; i++) if(cov[i] === '1') k++; return k / n; }
+  function upd(){
+    var p = seenPct(); meter.style.width = Math.round(p*100) + '%';
+    meterTxt.textContent = S.watched[id] ? '✓ Đã xem xong bài giảng' : 'Đã xem ' + Math.round(p*100) + '% · xem đủ ' + Math.round(NEED*100) + '% để hoàn thành bài (tua qua không được tính)';
+  }
+  function persist(){ S.cov[id] = cov.join(''); S.pos[id] = vid.ended ? 0 : Math.floor(vid.currentTime); save(S); }
+  function mmss(t){ t = Math.floor(t); return Math.floor(t/60) + ':' + ('0' + t%60).slice(-2); }
+  vid.addEventListener('error', function(){ player.classList.add('has-err'); manual.style.display = ''; });
+  vid.addEventListener('loadedmetadata', function(){
+    for(var i = cov.length; i < Math.ceil(vid.duration); i++) cov[i] = '0';
+    var p = S.pos[id];
+    if(p > 5 && p < vid.duration - 8){ vid.currentTime = p; resumeTxt.textContent = 'Tiếp tục từ ' + mmss(p) + ', chỗ lần trước xem dở.'; }
+    upd();
+  });
+  vid.addEventListener('play', function(){ vid.playbackRate = S.rate || 1; last = vid.currentTime; });
+  vid.addEventListener('seeking', function(){ last = null; });
+  vid.addEventListener('pause', function(){ last = null; persist(); });
+  vid.addEventListener('ended', function(){ persist(); });
+  vid.addEventListener('timeupdate', function(){
+    var t = vid.currentTime;
+    // Chỉ tính đoạn phát liên tục (bước nhảy nhỏ); tua thì bước nhảy lớn và bị bỏ qua
+    if(last !== null && !vid.seeking && t > last && t - last < 2.5){ for(var s = Math.floor(last); s <= Math.floor(t); s++) cov[s] = '1'; }
+    last = t;
+    if(!S.watched[id] && seenPct() >= NEED){ S.watched[id] = Date.now(); persist(); }
+    if(Date.now() - saveAt > 5000){ saveAt = Date.now(); persist(); }
+    upd();
+  });
+  if(L.video){ vid.src = fileUrl(L.video); view.appendChild(player); }
+  var rates = el('div', {cls:'rates', role:'group', 'aria-label':'Tốc độ phát'});
+  [1, 1.25, 1.5].forEach(function(r){
+    var b = el('button', {type:'button', text: String(r).replace('.', ',') + 'x', 'aria-pressed': String((S.rate||1) === r), onclick:function(){
+      S.rate = r; save(S); vid.playbackRate = r;
+      Array.prototype.forEach.call(rates.children, function(x){ x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true');
+    }});
+    rates.appendChild(b);
+  });
+  if(L.video){ view.appendChild(el('div', {cls:'vmeta'}, [
+    el('div', {cls:'vbar', 'aria-hidden':'true'}, [meter]),
+    el('div', {cls:'vrow'}, [meterTxt, rates]), resumeTxt
+  ])); upd(); }
+  else { manual.style.display = ''; view.appendChild(el('div', {cls:'soonnote', text:'🎬 Video bài giảng đang được dựng. Trong lúc chờ, anh/chị đọc tab Bài giảng rồi bấm "Đánh dấu đã xem".'})); }
+
+  var H = (window.HCMC_VIDU || {})[id];
+  var panels = {
+    'Bài giảng': L.md ? function(p){ mdRender(p, L.md); } : null,
+    'Tóm tắt': function(p){
+      p.appendChild(el('ul', null, L.summary.map(function(s){ return el('li', {text:s}); })));
+      if(H) p.appendChild(hcmcBox(H, false));
+      if(L.nguon && L.nguon.length){
+        p.appendChild(el('h2', {text:'Nguồn tra cứu', style:'margin-top:16px;font-size:16px'}));
+        p.appendChild(el('ul', null, L.nguon.map(function(n){ return el('li', null, [el('a', {href:n[1], target:'_blank', rel:'noopener noreferrer', text:n[0]})]); })));
+      }
+    },
+    'Lời giảng': (L.slides && L.slides.length) ? function(p){
+      p.appendChild(el('p', {cls:'muted', text:'Toàn bộ lời giảng của video, chia theo từng slide, để đọc lại hoặc ôn bài.'}));
+      (L.slides || []).forEach(function(s, i){
+        if(!s.say || !s.say.length) return;
+        p.appendChild(el('h3', {cls:'tr-h', text: (i+1) + '. ' + (s.title || 'Mở đầu')}));
+        p.appendChild(el('p', {cls:'tr-p', text: s.say.join(' ')}));
+      });
+    } : null,
+    'Video tham khảo': (L.refVideos && L.refVideos.length) ? function(p){
+      var box = el('div', {cls:'ref'});
+      L.refVideos.forEach(function(v){
+        var holder = el('div', {cls:'yt'});
+        var b = el('button', {type:'button', text: v[0], onclick: function(){
+          var f = el('iframe', {src:'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v[1]) + '?autoplay=1', title: v[0], allow:'autoplay; encrypted-media; picture-in-picture', allowfullscreen:''});
+          holder.replaceChild(f, b);
+        }});
+        holder.appendChild(b); box.appendChild(holder);
+      });
+      p.appendChild(el('p', {cls:'muted', text:'Video của các tác giả trên YouTube, nhúng để tham khảo. Bấm để phát.'}));
+      p.appendChild(box);
+    } : null,
+    'Thực hành': function(p){
+      var modOf = C.modules.filter(function(m){ return m.lessons.indexOf(id) >= 0; })[0], lb = modOf && labOf(modOf.id);
+      if(lb){
+        p.appendChild(el('p', null, [el('b', {text:'Làm ngay trong app: '}), el('a', {href:'#/lab/' + lb.id, text: lb.title})]));
+        p.appendChild(el('p', {cls:'muted', text:'App tự chấm từng bước, có gợi ý và trợ giảng khi bị kẹt.'}));
+      }
+      if(H) p.appendChild(hcmcBox(H, true));
+      p.appendChild(el('p', null, [el('b', {text: H ? 'Làm lại trên dự án của anh/chị: ' : 'Làm trên dự án của anh/chị: '}), document.createTextNode(H && H.tu || L.practice)]));
+      if(C.excel !== null) p.appendChild(el('p', null, [el('a', {href: C.excel || 'tai-lieu/Bo_Mau_Excel_BIM_ISO19650.xlsx', download:'', text:'⬇ Tải bộ mẫu Excel'}), document.createTextNode(' · '), el('a', {href:'#/tai-lieu', text:'Xem toàn bộ tài liệu'})]));
+    }
+  };
+  var tabs = el('div', {cls:'tabs', role:'tablist'});
+  var panel = el('div', {cls:'panel', role:'tabpanel'});
+  Object.keys(panels).forEach(function(k){ if(!panels[k]) delete panels[k]; });
+  Object.keys(panels).forEach(function(name, i){
+    var b = el('button', {type:'button', role:'tab', 'aria-selected': i===0 ? 'true' : 'false', text:name, onclick:function(){
+      Array.prototype.forEach.call(tabs.children, function(x){ x.setAttribute('aria-selected','false'); });
+      b.setAttribute('aria-selected','true'); clear(panel); panels[name](panel);
+    }});
+    tabs.appendChild(b);
+  });
+  view.appendChild(tabs); view.appendChild(panel);
+  panels[Object.keys(panels)[0]](panel);
+
+  // Nút điều hướng
+  var mod = C.modules.filter(function(m){ return m.lessons.indexOf(id) >= 0; })[0];
+  var idx = mod.lessons.indexOf(id), row = el('div', {cls:'row'});
+  if(idx < mod.lessons.length - 1) row.appendChild(el('a', {cls:'btn pri', href:'#/bai/' + mod.lessons[idx+1], text:'Bài tiếp theo →'}));
+  else if(mod.quiz) row.appendChild(el('a', {cls:'btn gold', href:'#/thi/' + mod.quiz, text:'Làm bài trắc nghiệm →'}));
+  row.appendChild(manual);
+  view.appendChild(row);
+  Chat.setLesson(id);
+}
+
+// ---------- Trang trắc nghiệm ----------
+function shuffle(a){ for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function qCount(Q){ return Q.draw ? Math.min(Q.draw, Q.questions.length) : Q.questions.length; }
+
+// Điều kiện dự thi cuối khóa: xem hết bài, đạt mọi trắc nghiệm học phần, làm xong mọi bài thực hành
+function missingForFinal(){
+  var miss = [];
+  C.modules.forEach(function(m){
+    m.lessons.forEach(function(id){ if(!S.watched[id]) miss.push(['Xem bài: ' + C.lessons[id].title, '#/bai/' + id]); });
+    var lb = labOf(m.id); if(lb && !(S.lab[lb.id] && S.lab[lb.id].done)) miss.push(['Làm: ' + lb.title, '#/lab/' + lb.id]);
+    if(m.quiz && !C.quizzes[m.quiz].final){ var r = S.quiz[m.quiz]; if(!(r && r.best >= C.quizzes[m.quiz].pass)) miss.push(['Đạt: ' + C.quizzes[m.quiz].title, '#/thi/' + m.quiz]); }
+  });
+  return miss;
+}
+
+function renderQuiz(qid){
+  var Q = C.quizzes[qid];
+  if(!Q){ return renderNotFound(); }
+  clear(view);
+  view.appendChild(el('a', {cls:'back', href:'#/', text:'← Danh sách bài'}));
+  view.appendChild(el('h1', {text: Q.title}));
+  Chat.setLesson(null);
+  if(Q.final){
+    var miss = missingForFinal();
+    if(miss.length){
+      view.appendChild(el('div', {cls:'gate'}, [
+        el('b', {text:'Chưa đủ điều kiện dự thi'}),
+        el('p', {text:'Bài thi mở khi anh/chị xem hết bài giảng, đạt mọi bài trắc nghiệm học phần và làm xong 7 bài thực hành. Còn ' + miss.length + ' mục:'}),
+        el('ul', null, miss.map(function(x){ return el('li', null, [el('a', {href:x[1], text:x[0]})]); }))
+      ]));
+      return;
+    }
+  }
+  // Bài thi có "draw": rút ngẫu nhiên từ ngân hàng đề mỗi lần làm
+  var QS = Q.draw ? shuffle(Q.questions.slice()).slice(0, qCount(Q)) : Q.questions;
+  view.appendChild(el('p', {cls:'muted', text: QS.length + ' câu' + (Q.draw ? ' rút ngẫu nhiên từ ngân hàng ' + Q.questions.length + ' câu' : '') + ' · Đạt từ ' + Q.pass + ' câu đúng · Làm lại không giới hạn'}));
+  var result = el('div', {'aria-live':'polite'});
+  view.appendChild(result);
+  var blocks = QS.map(function(item, qi){
+    var box = el('fieldset', {cls:'q', style:'border:1px solid var(--line)'});
+    box.appendChild(el('legend', {cls:'sr', style:'position:absolute;left:-9999px', text:'Câu ' + (qi+1)}));
+    box.appendChild(el('p', {text: (qi+1) + '. ' + item.q}));
+    // Xáo thứ tự đáp án mỗi lần làm bài để không đoán theo vị trí; value giữ chỉ số gốc
+    var order = item.a.map(function(_, i){ return i; });
+    for(var i = order.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; }
+    order.forEach(function(ai, pos){
+      var lb = el('label', null, [el('input', {type:'radio', name:'q'+qi, value:String(ai)}), el('span', {text: String.fromCharCode(65+pos) + '. ' + item.a[ai]})]);
+      lb.setAttribute('data-ai', String(ai));
+      box.appendChild(lb);
+    });
+    box.appendChild(el('div', {cls:'why', text:'Giải thích: ' + item.why}));
+    view.appendChild(box);
+    return box;
+  });
+  var submit = el('button', {cls:'btn gold', type:'button', text:'Nộp bài', onclick:function(){
+    var unanswered = [], score = 0;
+    blocks.forEach(function(box, qi){
+      var pick = box.querySelector('input:checked');
+      if(!pick) unanswered.push(qi+1);
+    });
+    if(unanswered.length){
+      clear(result); result.appendChild(el('div', {cls:'score fail', text:'Còn ' + unanswered.length + ' câu chưa chọn: ' + unanswered.join(', ') + '.'}));
+      result.scrollIntoView({behavior:'smooth', block:'center'}); return;
+    }
+    blocks.forEach(function(box, qi){
+      var pick = Number(box.querySelector('input:checked').value), right = QS[qi].c;
+      if(pick === right) score++;
+      box.classList.add('checked');
+      Array.prototype.forEach.call(box.querySelectorAll('label'), function(lb){
+        var ai = Number(lb.getAttribute('data-ai'));
+        lb.classList.remove('right','wrong');
+        if(ai === right) lb.classList.add('right');
+        else if(ai === pick) lb.classList.add('wrong');
+        var mark = lb.querySelector('.mk'); if(mark) mark.remove();
+        if(ai === right) lb.appendChild(el('b', {cls:'mk', text:' ✓ Đúng'}));
+        else if(ai === pick) lb.appendChild(el('b', {cls:'mk', text:' ✗ Sai'}));
+      });
+    });
+    var prev = S.quiz[qid] || {best:0};
+    S.quiz[qid] = {best: Math.max(prev.best, score), last: score, at: Date.now()}; save(S);
+    var pass = score >= Q.pass;
+    submit.disabled = true;
+    clear(result);
+    if(Q.final && pass){
+      // Lưu kết quả thi đạt (điểm cao nhất) để cấp chứng chỉ
+      if(!S.final || score > S.final.score) S.final = {score: score, total: QS.length, at: Date.now()};
+      save(S);
+      result.appendChild(el('div', {cls:'score pass'}, [
+        document.createTextNode('✓ Đạt: ' + score + '/' + QS.length + ' câu đúng. Chúc mừng anh/chị đã hoàn thành khóa học! '),
+        el('a', {cls:'btn gold', href:'#/chung-chi', text:'Nhận chứng chỉ →'})
+      ]));
+    } else {
+      result.appendChild(el('div', {cls:'score ' + (pass?'pass':'fail'), text: (pass ? '✓ Đạt: ' : '✗ Chưa đạt: ') + score + '/' + QS.length + ' câu đúng. ' + (pass ? 'Anh/chị đã hoàn thành học phần.' : (Q.draw ? 'Xem giải thích bên dưới. Lần làm lại sẽ rút bộ câu hỏi khác.' : 'Xem giải thích bên dưới rồi làm lại.'))}));
+    }
+    result.scrollIntoView({behavior:'smooth', block:'center'});
+  }});
+  var redo = el('button', {cls:'btn', type:'button', text: Q.draw ? 'Làm đề khác' : 'Làm lại', onclick:function(){ renderQuiz(qid); window.scrollTo(0,0); }});
+  view.appendChild(el('div', {cls:'row'}, [submit, redo]));
+}
+
+// ---------- Chứng chỉ ----------
+function scriptUrl(){ var u = CFG.scriptUrl || ''; if(!u){ try{ u = localStorage.getItem(KEY + '.ai') || ''; }catch(e){} } return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u) ? u : ''; }
+function newCode(){
+  // Mã chứng chỉ: TIỀN TỐ-YYMMDD-6 ký tự ngẫu nhiên (bỏ các ký tự dễ nhầm 0/O, 1/I)
+  var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = new Uint8Array(6), s = '';
+  (window.crypto || window.msCrypto).getRandomValues(r);
+  for(var i = 0; i < 6; i++) s += A[r[i] % A.length];
+  var d = new Date(), p = String(CFG.codePrefix || 'DPBIM').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8) || 'DPBIM';
+  return p + '-' + String(d.getFullYear()).slice(2) + ('0' + (d.getMonth()+1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '-' + s;
+}
+function fmtDate(t){ var d = new Date(t); return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth()+1)).slice(-2) + '/' + d.getFullYear(); }
+function cleanName(s){ return String(s || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 60); }
+
+function registerCert(c, note){
+  var u = scriptUrl();
+  if(!u){ note.textContent = 'Chứng chỉ đã lưu trên máy này. Đơn vị cấp chưa bật tra cứu trực tuyến.'; return; }
+  note.textContent = 'Đang ghi chứng chỉ vào sổ tra cứu…';
+  fetch(u, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'cert_register', token: A ? A.token : '', code:c.code, name:c.name, score:c.score, total:c.total, date:fmtDate(c.at)})})
+    .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
+    .then(function(d){ if(!d || !d.ok) throw new Error('fail'); c.registered = true; save(S); note.textContent = 'Đã ghi vào sổ tra cứu. Người khác có thể kiểm tra bằng mã chứng chỉ.'; })
+    .catch(function(){ note.textContent = 'Chưa ghi được vào sổ tra cứu (mất mạng hoặc máy chủ bận). Chứng chỉ vẫn hợp lệ trên máy này; mở lại trang này để thử lại.'; });
+}
+
+function renderCert(){
+  clear(view); Chat.setLesson(null);
+  view.appendChild(el('a', {cls:'back', href:'#/', text:'← Danh sách bài'}));
+  view.appendChild(el('h1', {text:'Giấy chứng nhận hoàn thành khóa học'}));
+  if(!S.final){
+    var miss = missingForFinal();
+    view.appendChild(el('div', {cls:'gate'}, [
+      el('b', {text:'Chưa có giấy chứng nhận'}),
+      el('p', {text: miss.length ? 'Hoàn thành ' + miss.length + ' mục còn lại rồi thi đạt bài thi cuối khóa (từ 18/25 câu) để nhận giấy chứng nhận.' : 'Anh/chị đã đủ điều kiện. Thi đạt bài thi cuối khóa (từ 18/25 câu) để nhận giấy chứng nhận.'}),
+      el('a', {cls:'btn gold', href: miss.length ? miss[0][1] : '#/thi/' + (C.finalQuiz || 'quiz-9'), text: miss.length ? 'Làm mục tiếp theo →' : 'Vào bài thi →'})
+    ]));
+    view.appendChild(donateCard());
+    return;
+  }
+  if(!S.cert){
+    // Nhập họ tên một lần; sau khi cấp, tên và mã cố định
+    var inp = el('input', {id:'certName', maxlength:'60', autocomplete:'name', placeholder:'Ví dụ: Nguyễn Văn An'});
+    var err = el('p', {cls:'muted', 'aria-live':'polite'});
+    view.appendChild(el('div', {cls:'panel'}, [
+      el('p', {text:'Anh/chị đã thi đạt ' + S.final.score + '/' + S.final.total + ' câu. Nhập họ tên có dấu để in lên chứng chỉ. Sau khi cấp sẽ không đổi được tên.'}),
+      el('label', {'for':'certName', text:'Họ và tên'}), inp, err,
+      el('div', {cls:'row'}, [el('button', {cls:'btn gold', type:'button', text:'Cấp chứng chỉ', onclick:function(){
+        var n = cleanName(inp.value);
+        if(n.length < 4 || n.indexOf(' ') < 0){ err.textContent = 'Nhập đầy đủ họ và tên (ít nhất 2 chữ).'; inp.focus(); return; }
+        if(!confirm('In tên "' + n + '" lên chứng chỉ?')) return;
+        S.cert = {name:n, code:newCode(), score:S.final.score, total:S.final.total, at:Date.now()}; save(S); renderCert();
+      }})])
+    ]));
+    return;
+  }
+  var c = S.cert;
+  view.appendChild(certNode(c, false));
+  var note = el('p', {cls:'muted', 'aria-live':'polite'});
+  view.appendChild(el('div', {cls:'row'}, [
+    el('button', {cls:'btn gold', type:'button', text:'In / Lưu PDF', onclick:printCert}),
+    el('a', {cls:'btn', href:'#/xac-minh/' + c.code, text:'Tra cứu mã'})
+  ]));
+  view.appendChild(el('p', {cls:'muted', text:'Bấm "In / Lưu PDF", chọn máy in "Lưu dưới dạng PDF" (Save as PDF), khổ A4 nằm ngang.'}));
+  view.appendChild(note);
+  if(c.registered) note.textContent = 'Chứng chỉ đã có trong sổ tra cứu.'; else registerCert(c, note);
+  view.appendChild(donateCard());
+}
+
+function renderVerify(code){
+  clear(view); Chat.setLesson(null);
+  view.appendChild(el('a', {cls:'back', href:'#/', text:'← Danh sách bài'}));
+  view.appendChild(el('h1', {text:'Tra cứu chứng chỉ'}));
+  var inp = el('input', {id:'vcode', maxlength:'24', placeholder:'DPBIM-261203-ABC234', value: code || ''});
+  var out = el('div', {'aria-live':'polite'});
+  function go(){
+    var v = inp.value.trim().toUpperCase(); clear(out);
+    if(!/^[A-Z0-9]{1,8}-\d{6}-[A-Z0-9]{6}$/.test(v)){ out.appendChild(el('div', {cls:'score fail', text:'Mã chưa đúng dạng, ví dụ DPBIM-261203-ABC234.'})); return; }
+    var u = scriptUrl();
+    if(!u){
+      if(S.cert && S.cert.code === v) out.appendChild(el('div', {cls:'score pass', text:'Mã này là chứng chỉ trên máy này: ' + S.cert.name + ', cấp ngày ' + fmtDate(S.cert.at) + '.'}));
+      else out.appendChild(el('div', {cls:'score fail', text:'Đơn vị cấp chưa bật tra cứu trực tuyến, nên chưa kiểm tra được mã này.'}));
+      return;
+    }
+    out.appendChild(el('p', {cls:'muted', text:'Đang tra cứu…'}));
+    fetch(u + '?action=verify&code=' + encodeURIComponent(v))
+      .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
+      .then(function(d){ clear(out);
+        if(d && d.ok && d.found) out.appendChild(el('div', {cls:'score pass', text:'✓ Chứng chỉ hợp lệ: ' + d.name + ' · ' + d.score + '/' + d.total + ' câu · cấp ngày ' + d.date + '.'}));
+        else out.appendChild(el('div', {cls:'score fail', text:'✗ Không tìm thấy mã ' + v + ' trong sổ tra cứu.'}));
+      })
+      .catch(function(){ clear(out); out.appendChild(el('div', {cls:'score fail', text:'Chưa kết nối được máy chủ tra cứu. Thử lại sau.'})); });
+  }
+  view.appendChild(el('div', {cls:'panel'}, [
+    el('label', {'for':'vcode', text:'Mã chứng chỉ'}), inp,
+    el('div', {cls:'row'}, [el('button', {cls:'btn pri', type:'button', text:'Tra cứu', onclick:go})]), out
+  ]));
+  if(code) go();
+}
+
+// ---------- Giấy chứng nhận: khung trang trí (SVG tĩnh, không chứa dữ liệu người dùng) ----------
+function certArt(){
+  // Hoa văn guilloche: đường cong hypotrochoid vẽ chồng nhiều vòng
+  function rose(cx, cy, R, r, d, turns, steps){
+    var s = '', k = (R - r) / r;
+    for(var i = 0; i <= steps; i++){
+      var t = i / steps * Math.PI * 2 * turns;
+      var x = cx + (R - r) * Math.cos(t) + d * Math.cos(k * t), y = cy + (R - r) * Math.sin(t) - d * Math.sin(k * t);
+      s += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+    }
+    return s;
+  }
+  var corner = '<g fill="none" stroke="url(#cg)" stroke-width="1.6"><path d="M0 0 C40 4 70 20 82 52 C60 34 36 30 18 40 C30 24 20 8 0 0Z" fill="url(#cg)" opacity=".9"/><path d="M6 96 C10 50 50 10 96 6"/><path d="M14 120 C18 60 60 18 120 14" opacity=".6"/><circle cx="30" cy="30" r="5" fill="url(#cg)"/></g>';
+  var seal = '';
+  for(var i = 0; i < 32; i++){ var a = i / 32 * Math.PI * 2, a2 = (i + .5) / 32 * Math.PI * 2; seal += (i ? 'L' : 'M') + (Math.cos(a) * 62).toFixed(1) + ' ' + (Math.sin(a) * 62).toFixed(1) + 'L' + (Math.cos(a2) * 54).toFixed(1) + ' ' + (Math.sin(a2) * 54).toFixed(1); }
+  return '<svg class="c-art" viewBox="0 0 1000 707" preserveAspectRatio="none" aria-hidden="true">' +
+    '<defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset=".5" stop-color="#E0A500"/><stop offset="1" stop-color="#9A6B0C"/></linearGradient>' +
+    '<radialGradient id="cbg" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F1EA"/></radialGradient>' +
+    '<pattern id="wave" width="24" height="16" patternUnits="userSpaceOnUse"><path d="M0 8 Q6 0 12 8 T24 8" fill="none" stroke="#C9A227" stroke-width="1.2"/><path d="M0 8 Q6 16 12 8 T24 8" fill="none" stroke="#1B4B85" stroke-width=".8" opacity=".7"/></pattern></defs>' +
+    '<rect width="1000" height="707" fill="url(#cbg)"/>' +
+    '<path d="' + rose(500, 360, 230, 37, 150, 37, 2400) + '" fill="none" stroke="#1B4B85" stroke-width=".5" opacity=".07"/>' +
+    '<path d="' + rose(500, 360, 170, 29, 110, 29, 1800) + '" fill="none" stroke="#C9A227" stroke-width=".5" opacity=".12"/>' +
+    '<rect x="10" y="10" width="980" height="687" fill="none" stroke="#0A1F3D" stroke-width="20"/>' +
+    '<rect x="26" y="26" width="948" height="655" fill="none" stroke="url(#cg)" stroke-width="3"/>' +
+    '<rect x="33" y="33" width="934" height="641" fill="none" stroke="url(#wave)" stroke-width="12"/>' +
+    '<rect x="42" y="42" width="916" height="623" fill="none" stroke="url(#cg)" stroke-width="1.2"/>' +
+    '<g transform="translate(46 46)">' + corner + '</g><g transform="translate(954 46) scale(-1 1)">' + corner + '</g>' +
+    '<g transform="translate(46 661) scale(1 -1)">' + corner + '</g><g transform="translate(954 661) scale(-1 -1)">' + corner + '</g>' +
+    '</svg>' +
+    '<svg class="c-seal" viewBox="-80 -80 160 190" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset=".5" stop-color="#E0A500"/><stop offset="1" stop-color="#9A6B0C"/></linearGradient>' +
+    '<path id="sp" d="M-38 0 A38 38 0 1 1 38 0 A38 38 0 1 1 -38 0"/></defs>' +
+    '<path d="M-30 40 L-44 104 L-26 92 L-14 108 L-4 46Z" fill="#1B4B85"/><path d="M30 40 L44 104 L26 92 L14 108 L4 46Z" fill="#0A1F3D"/>' +
+    '<path d="' + seal + 'Z" fill="url(#sg)"/><circle r="50" fill="#0A1F3D"/><circle r="47" fill="none" stroke="url(#sg)" stroke-width="1.5"/><circle r="29" fill="none" stroke="url(#sg)" stroke-width="1"/>' +
+    '<text font-size="8.6" font-weight="800" fill="#FFE08A" letter-spacing="1.2" font-family="Arial,sans-serif"><textPath href="#sp" startOffset="0">' + (C.certRing || 'KHÓA HỌC QUẢN LÝ BIM · ISO 19650 · HOÀN THÀNH ·') + '</textPath></text>' +
+    '<path d="M0 -22 L19 -11 L19 11 L0 22 L-19 11 L-19 -11Z" fill="url(#sg)"/><path d="M0 -18 L15 -9 L15 9 L0 18 L-15 9 L-15 -9Z" fill="#13335C"/>' +
+    '<path d="M-7 -10 H-1 C8 -10 12 -5 12 0 C12 5 8 10 -1 10 H-7Z" fill="none" stroke="url(#sg)" stroke-width="2.6"/><rect x="-12" y="-1.2" width="9" height="2.4" fill="#F5B700"/></svg>';
+}
+
+function certGrade(score, total){ var r = score / total; return r >= .92 ? 'Xuất sắc' : r >= .8 ? 'Giỏi' : 'Khá'; }
+
+// Dựng giấy chứng nhận. sample = true: bản mẫu có chữ "MẪU"
+function certNode(c, sample){
+  var iss = C.certIssuer || CFG.issuer || 'ĐẠO PRO · HỌC QUẢN LÝ BIM';
+  var node = el('div', {cls:'cert2' + (sample ? ' sample' : ''), id:'cert'});
+  var art = el('div', {cls:'c-layer'}); art.innerHTML = certArt(); node.appendChild(art);
+  var sig = el('div', {cls:'c-sig'});
+  if(CFG.signatureImg){ var im = el('img', {src:CFG.signatureImg, alt:'Chữ ký'}); im.addEventListener('error', function(){ im.remove(); }); sig.appendChild(im); }
+  else sig.appendChild(el('div', {cls:'c-sline'}));
+  sig.appendChild(el('b', {text: CFG.signerName || ' '}));
+  sig.appendChild(el('span', {text: CFG.signerTitle || 'Giảng viên khóa học'}));
+  node.appendChild(el('div', {cls:'c-in'}, [
+    el('div', {cls:'c-iss', text: iss}),
+    el('div', {cls:'c-h1', text:'GIẤY CHỨNG NHẬN'}),
+    el('div', {cls:'c-h2', text:'HOÀN THÀNH KHÓA HỌC'}),
+    el('div', {cls:'c-to', text:'Trân trọng chứng nhận'}),
+    el('div', {cls:'c-nm', text: c.name}),
+    el('div', {cls:'c-dsc', text:'đã hoàn thành chương trình đào tạo thực chiến'}),
+    el('div', {cls:'c-crs', text: C.certCourse || 'QUẢN LÝ BIM (BIM MANAGER) THEO ISO 19650'}),
+    el('div', {cls:'c-det', text:(C.certDetail || '16 bài giảng · 7 bài thực hành nghiệp vụ · 8 bài trắc nghiệm học phần') + ' · Thi cuối khóa ' + c.score + '/' + c.total + ' câu · Xếp loại ' + certGrade(c.score, c.total)}),
+    el('div', {cls:'c-bot'}, [
+      el('div', {cls:'c-meta'}, [el('span', {text:'Ngày cấp'}), el('b', {text: fmtDate(c.at)}), el('span', {text:'Số hiệu'}), el('b', {text: c.code})]),
+      el('div', {cls:'c-gap'}),
+      sig
+    ]),
+    el('div', {cls:'c-note', text:'Giấy chứng nhận xác nhận học viên đã hoàn thành khóa học; không phải văn bằng hay chứng chỉ hành nghề.'})
+  ]));
+  if(sample) node.appendChild(el('div', {cls:'c-wm', text:'MẪU'}));
+  return el('div', {cls:'cert-box'}, [node]);
+}
+
+function printCert(){ document.body.classList.add('printing-cert'); window.print(); setTimeout(function(){ document.body.classList.remove('printing-cert'); }, 500); }
+
+function renderCertSample(){
+  clear(view); Chat.setLesson(null);
+  view.appendChild(el('a', {cls:'back', href:'#/', text:'← Danh sách bài'}));
+  view.appendChild(el('h1', {text:'Giấy chứng nhận mẫu'}));
+  view.appendChild(el('p', {cls:'muted', text:'Học viên hoàn thành khóa học nhận giấy chứng nhận như mẫu dưới đây, ghi đúng họ tên, kết quả thi, ngày cấp và số hiệu riêng.'}));
+  var t = new Date(); t.setHours(0,0,0,0);
+  view.appendChild(certNode({name:'Nguyễn Văn An', score:23, total:25, at:t.getTime(), code:(String(CFG.codePrefix || 'DPBIM').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8) || 'DPBIM') + '-000000-MAU000'}, true));
+  view.appendChild(el('div', {cls:'row'}, [
+    el('a', {cls:'btn gold', href:'#/de-cuong', text:'Xem lộ trình học →'}),
+    el('button', {cls:'btn', type:'button', text:'In thử bản mẫu', onclick:printCert})
+  ]));
+}
+
+// ---------- Lộ trình và đề cương chi tiết ----------
+function renderSyllabus(){
+  var Y = window.SYLLABUS;
+  if(!Y) return renderNotFound();
+  clear(view); Chat.setLesson(null);
+  view.appendChild(el('a', {cls:'back no-print', href:'#/', text:'← Danh sách bài'}));
+  var page = el('div', {cls:'syl'});
+  view.appendChild(page);
+  page.appendChild(el('div', {cls:'syl-hd'}, [
+    el('div', {cls:'syl-k', text:'ĐẠO PRO · LỘ TRÌNH VÀ ĐỀ CƯƠNG CHI TIẾT'}),
+    el('h1', {text: C.title}),
+    el('p', {text: Y.hours + ' ' + Y.schedule})
+  ]));
+  page.appendChild(el('div', {cls:'row no-print'}, [
+    el('button', {cls:'btn gold', type:'button', text:'In / Lưu PDF đề cương', onclick:function(){ document.body.classList.add('printing-syl'); window.print(); setTimeout(function(){ document.body.classList.remove('printing-syl'); }, 500); }}),
+    el('a', {cls:'btn', href:'tai-lieu/De_cuong_lo_trinh_khoa_hoc.pdf', download:'', text:'⬇ Tải đề cương PDF'}),
+    el('a', {cls:'btn', href:'#/chung-chi-mau', text:'🎓 Xem giấy chứng nhận mẫu'})
+  ]));
+  function box(title, items){ return el('section', {cls:'syl-box'}, [el('h2', {text:title}), el('ul', null, items.map(function(x){ return el('li', {text:x}); }))]); }
+  page.appendChild(el('div', {cls:'syl-grid'}, [box('Dành cho ai', Y.audience), box('Hình thức học', Y.format)]));
+  page.appendChild(box('Học xong anh/chị làm được', Y.outcomes));
+
+  // Trạng thái hoàn thành của từng mục (để học viên biết mình đang ở đâu trên lộ trình)
+  function modState(mid){
+    var m = C.modules.filter(function(x){ return x.id === mid; })[0], tot = 0, ok = 0;
+    m.lessons.forEach(function(id){ tot++; if(S.watched[id]) ok++; });
+    var lb = labOf(mid); if(lb){ tot++; if(S.lab[lb.id] && S.lab[lb.id].done) ok++; }
+    if(m.quiz){ tot++; var r = S.quiz[m.quiz]; if(r && r.best >= C.quizzes[m.quiz].pass) ok++; }
+    return {m:m, tot:tot, ok:ok};
+  }
+  page.appendChild(el('h2', {cls:'syl-sec', text:'Lộ trình 6 buổi'}));
+  var wk = el('ol', {cls:'weeks'});
+  Y.sessions.forEach(function(w){
+    var tot = 0, ok = 0;
+    w.mods.forEach(function(mid){ var s = modState(mid); tot += s.tot; ok += s.ok; });
+    wk.appendChild(el('li', {cls:'week' + (tot && ok === tot ? ' done' : '')}, [
+      el('div', {cls:'w-n', text: w.name}),
+      el('b', {text: w.focus}),
+      el('div', {cls:'w-m', text: w.mods.map(function(mid){ return modState(mid).m.name; }).join(' · ')}),
+      el('ul', null, (w.live || []).map(function(x){ return el('li', {text:x}); })),
+      el('div', {cls:'w-h', text:'Về nhà: ' + (w.home || '')}),
+      el('div', {cls:'w-f', text: Y.sessionHours + ' trực tuyến · Đã xong ' + ok + '/' + tot + ' mục'})
+    ]));
+  });
+  page.appendChild(wk);
+
+  page.appendChild(el('h2', {cls:'syl-sec', text:'Đề cương chi tiết'}));
+  C.modules.forEach(function(m, mi){
+    var info = Y.mods[m.id] || {}, st = modState(m.id), lb = labOf(m.id);
+    var wkName = (Y.sessions.filter(function(w){ return w.mods.indexOf(m.id) >= 0; })[0] || {}).name || '';
+    var sec = el('section', {cls:'syl-mod'});
+    sec.appendChild(el('div', {cls:'sm-hd'}, [
+      el('span', {cls:'sm-no', text: m.id === 'final' ? '★' : String(mi)}),
+      el('div', null, [el('h3', {text: m.name}), el('div', {cls:'muted', text: wkName + (info.mins ? ' · khoảng ' + info.mins + ' phút' : '') + ' · đã xong ' + st.ok + '/' + st.tot})])
+    ]));
+    if(info.goal) sec.appendChild(el('p', null, [el('b', {text:'Mục tiêu: '}), document.createTextNode(info.goal)]));
+    if(m.lessons.length){
+      var ul = el('ul', {cls:'sm-list'});
+      m.lessons.forEach(function(id){
+        var L = C.lessons[id];
+        ul.appendChild(el('li', null, [
+          el('a', {href:'#/bai/' + id, text: (S.watched[id] ? '✓ ' : '') + L.title}),
+          el('ul', {cls:'sm-pts'}, L.summary.slice(0, 3).map(function(s){ return el('li', {text:s}); }))
+        ]));
+      });
+      sec.appendChild(el('div', {cls:'sm-lbl', text:'Bài giảng (video + tóm tắt + lời giảng + nguồn tra cứu)'}));
+      sec.appendChild(ul);
+    }
+    if(lb){
+      sec.appendChild(el('div', {cls:'sm-lbl', text:'Thực hành trong app (có video làm mẫu)'}));
+      sec.appendChild(el('p', null, [el('a', {href:'#/lab/' + lb.id, text: ((S.lab[lb.id] && S.lab[lb.id].done) ? '✓ ' : '') + lb.title}), el('br'), el('span', {cls:'muted', text: lb.goal || ''})]));
+    }
+    if(m.quiz){
+      var Q = C.quizzes[m.quiz];
+      sec.appendChild(el('div', {cls:'sm-lbl', text: Q.final ? 'Thi cuối khóa' : 'Trắc nghiệm học phần'}));
+      sec.appendChild(el('p', null, [el('a', {href:'#/thi/' + m.quiz, text: Q.title}), document.createTextNode(' — ' + qCount(Q) + ' câu' + (Q.draw ? ' rút từ ' + Q.questions.length + ' câu' : '') + ', đạt từ ' + Q.pass + ' câu')]));
+    }
+    if(info.product) sec.appendChild(el('p', null, [el('b', {text:'Sản phẩm mang về: '}), document.createTextNode(info.product)]));
+    if(info.docs && info.docs.length) sec.appendChild(el('p', null, [el('b', {text:'Tài liệu dùng: '}), document.createTextNode(info.docs.join('; '))]));
+    page.appendChild(sec);
+  });
+  page.appendChild(box('Điều kiện hoàn thành và giấy chứng nhận', Y.complete));
+  if(Y.part2){ var p2 = box(Y.part2.title, Y.part2.items); p2.classList.add('p2'); p2.insertBefore(el('p', {cls:'muted', text:Y.part2.note}), p2.children[1]); p2.appendChild(el('a', {cls:'btn gold no-print', href:'#/chuyen-sau', text:'Xem đề cương chi tiết phần 2 →'})); page.appendChild(p2); }
+}
+
+// ---------- Thẻ đăng ký học chính thức ----------
+function donateCard(){
+  var D = CFG.donate || {}, zalo = String(D.zalo || '').replace(/[^\d ]/g, '');
+  var card = el('section', {cls:'donate', id:'dangKy'}, [
+    el('b', {text:'📝 Đăng ký học chính thức'}),
+    D.appFee ? el('p', {cls:'fee'}, [document.createTextNode('Gói tự học trên ứng dụng: '), el('b', {text:D.appFee})]) : null,
+    D.appFee ? el('p', {text:'Mở toàn bộ bài học, video, tài liệu và trợ giảng AI. Mỗi mã dùng trên 1 máy tính và 1 điện thoại. ' + (D.buyMode === 'manual' ? 'Quét mã QR chuyển khoản, nhắn Zalo cho Mr Đạo, nhận mã học viên ' + (D.buyEta || 'trong ngày') + '.' : 'Chuyển khoản xong, mã học viên tự hiện và gửi về email.')}) : null,
+    D.appFee && D.buyOpen ? el('p', null, [el('a', {cls:'btn gold', href:'#/mua', text:'🛒 Mua gói tự học ' + D.appFee})]) : null,
+    D.appFee && !D.buyOpen && D.buyNote ? el('p', {cls:'fee', text:'📅 ' + D.buyNote}) : null,
+    el('p', {text: C.enrollText || 'Học viên đăng ký học 6 buổi trực tuyến với giảng viên (2,5 giờ/buổi): chữa bài thực hành, hỏi đáp áp dụng vào dự án của mình, cấp giấy chứng nhận có mã tra cứu. Khóa chuyên sâu phần 2 (bài tập lớn trên dự án thật, có giảng viên kèm) mở khi có nhu cầu.'}),
+    D.fee ? el('p', {cls:'fee'}, [document.createTextNode('Học phí khóa 6 buổi: '), el('b', {text:D.fee})]) : null,
+    el('p', {text: D.fee ? 'Liên hệ để nhận lịch khai giảng và cách đóng học phí.' : 'Liên hệ để nhận lịch khai giảng và học phí.'})
+  ].filter(Boolean));
+  if(D.qrImg && !D.appFee){
+    var qr = el('img', {cls:'qr', src:D.qrImg, alt:'Mã QR chuyển khoản', loading:'lazy'});
+    var qa = el('a', {href:D.qrImg, target:'_blank', rel:'noopener', title:'Mở ảnh QR cỡ lớn'}, [qr]);
+    qr.addEventListener('error', function(){ qa.remove(); });
+    card.appendChild(qa);
+    card.appendChild(el('p', {cls:'muted', style:'font-size:13px', text:'Quét mã bằng ứng dụng ngân hàng. Đang xem trên điện thoại thì bấm vào ảnh để mở to, rồi lưu ảnh và quét từ thư viện ảnh.'}));
+  }
+  if(zalo) card.appendChild(el('p', null, [document.createTextNode('Zalo/ĐT: '), el('a', {href:'https://zalo.me/' + zalo.replace(/ /g, ''), target:'_blank', rel:'noopener noreferrer', text:zalo})]));
+  return card;
+}
+
+// ---------- Mua gói tự học: tạo đơn → QR có sẵn số tiền + mã đơn → tiền về thì máy chủ tự cấp mã ----------
+var OKEY = KEY + '.order';   // chỉ lưu mã đơn + email, không lưu mã học viên
+var buyTimer = null;
+function renderBuy(){
+  clear(view); Chat.setLesson(null);
+  var D = CFG.donate || {}, u = authUrl(), zalo = String(D.zalo || '').replace(/[^\d ]/g, '');
+  view.appendChild(el('a', {cls:'back', href:'#/', text:'← Trang chủ'}));
+  view.appendChild(el('h1', {text:'Mua gói tự học ' + (D.appFee || '')}));
+  var box = el('div'); view.appendChild(box);
+  if(!D.buyOpen){ box.appendChild(el('div', {cls:'gate'}, [el('b', {text:'📅 Sắp mở bán'}), el('p', {text:D.buyNote || 'Gói tự học sắp mở bán.'}), el('a', {cls:'btn gold', href:'#/bai/intro-1', text:'Học thử Bài 1 miễn phí →'})])); return; }
+  if(D.buyMode === 'manual'){ manualForm(); return; }
+  var saved = null; try{ saved = JSON.parse(localStorage.getItem(OKEY)); }catch(e){}
+  if(saved && /^BIM\d{3}$/.test(saved.order) && saved.email) showOrder(saved); else showForm();
+  // Mua thủ công: QR cố định của anh Đạo → khách nhắn Zalo kèm ảnh chuyển khoản → anh Đạo kiểm tra tiền và gửi mã.
+  // Không gửi thông tin khách lên máy chủ, không lưu vào máy.
+  function copyText(t, btn){
+    var done = function(){ var o = btn.textContent; btn.textContent = '✓ Đã sao chép'; setTimeout(function(){ btn.textContent = o; }, 1800); };
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(done, fb); } else fb();
+    function fb(){ var a = el('textarea', {style:'position:fixed;left:-9999px'}); a.value = t; document.body.appendChild(a); a.select(); try{ document.execCommand('copy'); done(); }catch(e){} a.remove(); }
+  }
+  function manualForm(){
+    clear(box);
+    var nm = el('input', {id:'byName', maxlength:'60', autocomplete:'name', placeholder:'Nguyễn Văn An'});
+    var em = el('input', {id:'byEmail', type:'email', maxlength:'100', autocomplete:'email', inputmode:'email', placeholder:'ten@email.com'});
+    var ph = el('input', {id:'byPhone', type:'tel', maxlength:'14', autocomplete:'tel', inputmode:'tel', placeholder:'09xx xxx xxx'});
+    var msg = el('p', {cls:'muted', 'aria-live':'polite'});
+    var f = el('form', {cls:'panel login', novalidate:''}, [
+      el('p', {text:'Mở toàn bộ 16 bài giảng, 7 bài thực hành, tài liệu, trợ giảng AI và chứng nhận hoàn thành. Mỗi mã dùng trên 1 máy tính và 1 điện thoại.'}),
+      el('label', {'for':'byName', text:'Họ tên (in trên giấy chứng nhận)'}), nm,
+      el('label', {'for':'byEmail', text:'Email (dùng để đăng nhập)'}), em,
+      el('label', {'for':'byPhone', text:'Số điện thoại / Zalo'}), ph,
+      msg, el('div', {cls:'row'}, [el('button', {cls:'btn gold', type:'submit', text:'Tiếp tục → mã QR chuyển khoản'})])
+    ]);
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      var b = {name:cleanName(nm.value), email:em.value.trim().toLowerCase(), phone:ph.value.replace(/\D/g, '')};
+      if(b.name.length < 2){ msg.textContent = 'Anh/chị nhập họ tên.'; nm.focus(); return; }
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email)){ msg.textContent = 'Email chưa đúng dạng.'; em.focus(); return; }
+      if(b.phone.length < 9 || b.phone.length > 12){ msg.textContent = 'Số điện thoại chưa đúng.'; ph.focus(); return; }
+      manualPay(b);
+    });
+    box.appendChild(f); var z = zaloLine(); if(z) box.appendChild(z);
+  }
+  function manualPay(b){
+    clear(box);
+    var ck = (D.buyTag || 'BIM') + ' ' + b.phone, fee = D.appFee || '300.000 đ';
+    var info = 'Đăng ký gói tự học ' + (D.buyName || 'Quản lý BIM') + ' ' + fee + '\nHọ tên: ' + b.name + '\nEmail: ' + b.email + '\nSĐT: ' + b.phone + '\nNội dung chuyển khoản: ' + ck;
+    var b1 = el('button', {cls:'btn', type:'button', text:'Sao chép nội dung', onclick:function(){ copyText(ck, b1); }});
+    var b2 = el('button', {cls:'btn', type:'button', text:'Sao chép thông tin', onclick:function(){ copyText(info, b2); }});
+    var qr = D.qrImg ? el('a', {href:D.qrImg, target:'_blank', rel:'noopener', title:'Mở ảnh QR cỡ lớn'}, [el('img', {cls:'qr', src:D.qrImg, alt:'Mã QR chuyển khoản của Mr Đạo'})]) : null;
+    var zl = zalo ? el('a', {cls:'btn gold', href:'https://zalo.me/' + zalo.replace(/ /g, ''), target:'_blank', rel:'noopener noreferrer', text:'💬 Nhắn Zalo Mr Đạo ' + zalo}) : null;
+    box.appendChild(el('div', {cls:'panel login buy'}, [
+      el('p', null, [el('b', {text:b.name}), document.createTextNode(' · ' + b.email + ' · ' + b.phone)]),
+      el('ol', null, [
+        el('li', {text:'Mở ứng dụng ngân hàng, quét mã QR dưới đây (đang xem trên điện thoại: bấm giữ ảnh → lưu ảnh → quét từ thư viện ảnh).'}),
+        el('li', null, [document.createTextNode('Nhập số tiền '), el('b', {text:fee}), document.createTextNode(', nội dung chuyển khoản: '), el('b', {cls:'code', text:ck}), document.createTextNode(' '), b1]),
+        el('li', {text:'Chuyển xong, chụp màn hình giao dịch thành công.'}),
+        el('li', null, [document.createTextNode('Bấm nút Zalo bên dưới, gửi Mr Đạo ảnh chụp màn hình và thông tin đăng ký '), b2, document.createTextNode('.')]),
+        el('li', {text:'Mr Đạo kiểm tra tiền về rồi gửi mã học viên qua Zalo ' + (D.buyEta || 'trong ngày') + '. Có mã thì vào Đăng nhập, nhập email và mã.'})
+      ]),
+      qr,
+      el('pre', {cls:'buy-info', text:info}),
+      el('div', {cls:'row'}, [zl, el('a', {cls:'btn', href:'#/dang-nhap', text:'Đã có mã → Đăng nhập'})].filter(Boolean)),
+      el('p', null, [el('a', {href:'#/mua', text:'← Sửa thông tin', onclick:function(e){ e.preventDefault(); manualForm(); }})])
+    ].filter(Boolean)));
+  }
+  function zaloLine(){ return zalo ? el('p', {cls:'muted'}, [document.createTextNode('Cần hỗ trợ: Zalo '), el('a', {href:'https://zalo.me/' + zalo.replace(/ /g, ''), target:'_blank', rel:'noopener noreferrer', text:zalo})]) : null; }
+  function showForm(){
+    clear(box);
+    var nm = el('input', {id:'byName', maxlength:'60', autocomplete:'name', placeholder:'Nguyễn Văn An'});
+    var em = el('input', {id:'byEmail', type:'email', maxlength:'100', autocomplete:'email', inputmode:'email', placeholder:'ten@email.com'});
+    var ph = el('input', {id:'byPhone', type:'tel', maxlength:'14', autocomplete:'tel', inputmode:'tel', placeholder:'09xx xxx xxx'});
+    var msg = el('p', {cls:'muted', 'aria-live':'polite'}), btn = el('button', {cls:'btn gold', type:'submit', text:'Tiếp tục → nhận mã QR'});
+    var f = el('form', {cls:'panel login', novalidate:''}, [
+      el('p', {text:'Mở toàn bộ 16 bài giảng, 7 bài thực hành, tài liệu, trợ giảng AI và chứng nhận hoàn thành. Mỗi mã dùng trên 1 máy tính và 1 điện thoại.'}),
+      el('label', {'for':'byName', text:'Họ tên (in trên giấy chứng nhận)'}), nm,
+      el('label', {'for':'byEmail', text:'Email (dùng để đăng nhập và nhận mã)'}), em,
+      el('label', {'for':'byPhone', text:'Số điện thoại / Zalo'}), ph,
+      msg, el('div', {cls:'row'}, [btn])
+    ]);
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      var b = {action:'order', name:cleanName(nm.value), email:em.value.trim().toLowerCase(), phone:ph.value.replace(/\D/g, '')};
+      if(b.name.length < 2){ msg.textContent = 'Anh/chị nhập họ tên.'; nm.focus(); return; }
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email)){ msg.textContent = 'Email chưa đúng dạng.'; em.focus(); return; }
+      if(b.phone.length < 9){ msg.textContent = 'Số điện thoại chưa đúng.'; ph.focus(); return; }
+      if(!u){ msg.textContent = 'Hệ thống mua tự động đang cài đặt. Anh/chị nhắn Zalo để đăng ký.'; return; }
+      btn.disabled = true; msg.textContent = 'Đang tạo đơn…';
+      fetch(u, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(b)})
+        .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
+        .then(function(d){
+          btn.disabled = false;
+          if(d && d.ok && /^BIM\d{3}$/.test(d.order)){
+            var o = {order:d.order, email:b.email, name:b.name};
+            try{ localStorage.setItem(OKEY, JSON.stringify(o)); }catch(e){}
+            showOrder(o); return;
+          }
+          msg.textContent = ({exists:'Email này đã có tài khoản học viên còn hạn. Anh/chị vào Đăng nhập; quên mã thì nhắn Zalo.', sold_out:'Đợt này đã hết suất mua tự động. Anh/chị nhắn Zalo để được hỗ trợ.', busy:'Hệ thống đang bận, thử lại sau ít phút.', invalid:'Thông tin chưa đúng, anh/chị kiểm tra lại.'})[d && d.error] || 'Chưa tạo được đơn. Anh/chị nhắn Zalo để đăng ký.';
+        })
+        .catch(function(){ btn.disabled = false; msg.textContent = 'Chưa kết nối được máy chủ (mất mạng?). Thử lại sau.'; });
+    });
+    box.appendChild(f); var z = zaloLine(); if(z) box.appendChild(z);
+  }
+  function showOrder(o){
+    clear(box);
+    var st = el('p', {cls:'buy-st', 'aria-live':'polite', text:'⏳ Đang chờ nhận tiền… Mã học viên sẽ tự hiện ở đây.'});
+    var img = el('img', {cls:'qr', src:'img/qr/' + o.order + '.png', alt:'Mã QR chuyển khoản đơn ' + o.order});
+    var chk = el('button', {cls:'btn gold', type:'button', text:'Tôi đã chuyển khoản – kiểm tra ngay', onclick:function(){ poll(true); }});
+    box.appendChild(el('div', {cls:'panel login buy'}, [
+      el('p', null, [document.createTextNode('Đơn '), el('b', {text:o.order}), document.createTextNode(' · ' + o.name + ' · ' + o.email)]),
+      el('ol', null, [
+        el('li', {text:'Mở ứng dụng ngân hàng, quét mã QR dưới đây (đang xem trên điện thoại: bấm giữ ảnh → lưu ảnh → quét từ thư viện ảnh).'}),
+        el('li', null, [document.createTextNode('Kiểm tra số tiền '), el('b', {text:(D.appFee || '300.000 đ')}), document.createTextNode(' và nội dung có '), el('b', {text:o.order}), document.createTextNode('. Không sửa nội dung.')]),
+        el('li', {text:'Chuyển xong, giữ trang này. Mã học viên tự hiện và gửi về email (thường vài phút).'})
+      ]),
+      el('a', {href:'img/qr/' + o.order + '.png', target:'_blank', rel:'noopener', title:'Mở ảnh QR cỡ lớn'}, [img]),
+      st, el('div', {cls:'row'}, [chk, el('button', {cls:'btn', type:'button', text:'Sửa thông tin / đơn khác', onclick:function(){ try{ localStorage.removeItem(OKEY); }catch(e){} stop(); showForm(); }})])
+    ]));
+    var z = zaloLine(); if(z) box.appendChild(z);
+    var t0 = Date.now();
+    function stop(){ if(buyTimer){ clearInterval(buyTimer); buyTimer = null; } }
+    function poll(manual){
+      if(location.hash !== '#/mua'){ stop(); return; }
+      if(!u){ st.textContent = 'Hệ thống chưa sẵn sàng, anh/chị nhắn Zalo kèm mã đơn ' + o.order + '.'; stop(); return; }
+      if(manual){ chk.disabled = true; st.textContent = 'Đang kiểm tra…'; }
+      fetch(u, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'order_status', order:o.order, email:o.email})})
+        .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
+        .then(function(d){
+          chk.disabled = false;
+          if(d && d.ok && d.paid && /^[A-Z0-9]{6,12}$/.test(d.code)){ stop(); showDone(o, d.code); return; }
+          if(d && d.ok && d.review) st.textContent = '⚠ Đã nhận giao dịch nhưng cần giảng viên kiểm tra (ví dụ số tiền chưa đủ). Anh/chị nhắn Zalo kèm mã đơn ' + o.order + '.';
+          else if(d && !d.ok && d.error === 'notfound'){ stop(); try{ localStorage.removeItem(OKEY); }catch(e){} st.textContent = 'Không tìm thấy đơn này nữa. Bấm "Sửa thông tin / đơn khác" để tạo đơn mới.'; }
+          else st.textContent = manual ? 'Chưa thấy tiền về. Ngân hàng có thể chậm vài phút, trang sẽ tự kiểm tra tiếp.' : '⏳ Đang chờ nhận tiền… Mã học viên sẽ tự hiện ở đây.';
+        })
+        .catch(function(){ chk.disabled = false; if(manual) st.textContent = 'Chưa kết nối được máy chủ, thử lại sau.'; });
+      if(Date.now() - t0 > 30 * 60000) stop();
+    }
+    stop(); buyTimer = setInterval(poll, 8000); poll(false);
+  }
+  function showDone(o, code){
+    try{ localStorage.removeItem(OKEY); sessionStorage.setItem(KEY + '.prefill', JSON.stringify({email:o.email, code:code})); }catch(e){}
+    clear(box);
+    box.appendChild(el('div', {cls:'gate ok'}, [
+      el('b', {text:'✅ Đã nhận học phí. Tài khoản đã kích hoạt!'}),
+      el('p', null, [document.createTextNode('Email: '), el('b', {text:o.email})]),
+      el('p', null, [document.createTextNode('Mã học viên: '), el('b', {cls:'code', text:code})]),
+      el('p', {cls:'muted', text:'Mã cũng đã gửi về email. Anh/chị ghi lại mã; mỗi mã dùng trên 1 máy tính và 1 điện thoại.'}),
+      el('div', {cls:'row'}, [el('a', {cls:'btn gold', href:'#/dang-nhap', text:'Đăng nhập ngay →'})])
+    ]));
+  }
+}
+
+// ---------- Bộ tài liệu ----------
+var DOCS = [
+  ['Hồ sơ BIM dự án mẫu HCMC Tower (zip, 12 Word + 4 Excel)', 'tai-lieu/Ho_so_BIM_du_an_mau_HCMT.zip', 'EIR, BEP trước và sau bổ nhiệm, phụ lục hợp đồng BIM, SMP, kế hoạch huy động, an ninh thông tin, biên bản họp, nghiệm thu, bàn giao GSL, Excel 13 sheet'],
+  ['Sổ tay 8 quy trình làm việc BIM (PDF)', 'tai-lieu/So_tay_8_quy_trinh_BIM.pdf', 'Sơ đồ từng bước, vai trò, điểm kiểm soát, KPI, lỗi hay gặp cho 8 quy trình theo ISO 19650-2'],
+  ['Đề cương và lộ trình 6 buổi (PDF)', 'tai-lieu/De_cuong_lo_trinh_khoa_hoc.pdf', 'Mục tiêu, nội dung từng buổi học và từng học phần, sản phẩm mang về, điều kiện nhận giấy chứng nhận'],
+  ['Đề cương Khóa chuyên sâu phần 2 (PDF)', 'tai-lieu/De_cuong_khoa_chuyen_sau_phan_2.pdf', '6 buổi làm trên dự án thật của học viên: 8 hồ sơ nộp chấm, thang điểm 100, tình huống dân dụng, hạ tầng, công nghiệp'],
+  ['Bộ mẫu Excel (nhiều trang tính)', 'tai-lieu/Bo_Mau_Excel_BIM_ISO19650.xlsx', 'Bảng mã đặt tên + kiểm tra tên tệp, RACI, TIDP/MIDP, LOIN, phân quyền CDE, danh mục kiểm tra chất lượng, theo dõi va chạm + KPI, COBie, nghiệm thu giao nộp, cập nhật AIM, ROI'],
+  ['Cây thư mục CDE mẫu (zip)', 'tai-lieu/CDE_Mau_HCMT.zip', '4 trạng thái WIP / SHARED / PUBLISHED / ARCHIVED, chia theo bộ môn, kèm tệp mẫu đặt tên đúng và vài tệp sai để luyện'],
+  ['Mẫu đề xuất áp dụng BIM 1 trang (Word)', 'tai-lieu/01_Mau_De_xuat_BIM_1_trang.docx', 'Trình lãnh đạo: vấn đề, mục tiêu đo được, thí điểm, chi phí – lợi ích, rủi ro, đề nghị'],
+  ['Mẫu EIR (Word)', 'tai-lieu/02_Mau_EIR.docx', 'Yêu cầu trao đổi thông tin: kỹ thuật, quản lý, thương mại, tiêu chí nghiệm thu'],
+  ['Mẫu BEP (Word)', 'tai-lieu/03_Mau_BEP.docx', 'Kế hoạch thực hiện BIM: nhân sự, chiến lược giao nộp, liên kết mô hình, RACI, phần mềm'],
+  ['Mẫu biên bản nghiệm thu thông tin (Word)', 'tai-lieu/04_Mau_Bien_ban_nghiem_thu_thong_tin.docx', 'Nghiệm thu theo EIR: LOIN, tên tệp, mã trạng thái, định dạng, báo cáo QA'],
+  ['Mẫu bài học kinh nghiệm (Word)', 'tai-lieu/05_Mau_Bai_hoc_kinh_nghiem.docx', 'Vấn đề – Nguyên nhân – Đề xuất – Người phụ trách'],
+  ['Mẫu kế hoạch áp dụng ISO 19650 trong 6 tháng (Word)', 'tai-lieu/06_Mau_Ke_hoach_ap_dung_6_thang.docx', 'Lộ trình theo tháng cho đơn vị'],
+  ['Sổ tay tóm tắt 7 module (PDF)', 'tai-lieu/So_tay_tom_tat_ISO19650.pdf', 'Mỗi module 1 trang: việc phải làm, biểu mẫu, lỗi hay gặp']
+];
+function renderDocs(){
+  clear(view);
+  view.appendChild(el('a', {cls:'back', href:'#/', text:'← Danh sách bài'}));
+  view.appendChild(el('h1', {text:'Bộ tài liệu thực hành'}));
+  view.appendChild(el('p', {cls:'muted', text:'Bấm 👁 Xem trước để đọc ngay trên màn hình, ưng thì bấm ⬇ Tải về để sửa và dùng cho công việc. Dữ liệu trong mẫu là dự án giả định HCMC Tower.'}));
+  var box = el('section', {cls:'mod'});
+  DOCS.forEach(function(d){
+    box.appendChild(el('div', {cls:'item doc'}, [
+      el('span', {cls:'dot', 'aria-hidden':'true', text:fileIcon(d[1])}),
+      el('span', {cls:'t'}, [el('b', {text:d[0]}), el('div', {cls:'muted', style:'font-size:14px', text:d[2]}), docActs(d[1])])
+    ]));
+  });
+  view.appendChild(box);
+  Chat.setLesson(null);
+}
+
+// ---------- Xem trước tài liệu ----------
+function fileIcon(u){ return /\.xlsx$/.test(u) ? '📊' : /\.pdf$/.test(u) ? '📕' : /\.zip$/.test(u) ? '🗂' : '📄'; }
+function previewOf(u){ return (window.PREVIEW || {})[u] || null; }
+function hcmcBox(H, full){
+  var b = el('section', {cls:'hcmc'}, [el('h2', {text:'📍 Ở dự án HCMC Tower'}), el('p', {text:H.vd})]);
+  if(full){
+    b.appendChild(el('p', null, [el('b', {text:'Thực hành trên hồ sơ dự án: '}), document.createTextNode(H.lam)]));
+    (H.hs || []).forEach(function(h){
+      b.appendChild(el('div', {cls:'hcmc-doc'}, [el('span', {text: (/xlsx$/.test(h[0]) ? '📊 ' : /zip$/.test(h[0]) ? '🗂 ' : '📄 ') + h[1]}), docActs(h[0])]));
+    });
+  } else {
+    b.appendChild(el('p', {cls:'muted', text:'Mở tab Thực hành để làm bài trên hồ sơ của dự án này.'}));
+  }
+  b.appendChild(el('p', {cls:'hcmc-note', text: window.HCMC_INFO || ''}));
+  return b;
+}
+function docActs(u){
+  var row = el('div', {cls:'acts'});
+  if(previewOf(u)) row.appendChild(el('a', {cls:'btn sm', href:'#/xem/' + encodeURIComponent(u), text: /\.zip$/.test(u) ? '👁 Xem bên trong' : '👁 Xem trước'}));
+  row.appendChild(el('a', {cls:'btn sm gold', href:u, download:'', text:'⬇ Tải về'}));
+  return row;
+}
+function docTitle(u){
+  var d = DOCS.filter(function(x){ return x[1] === u; })[0]; if(d) return d[0];
+  var s = SAMPLE.filter(function(x){ return SAMPLE_DIR + x[0] === u; })[0]; if(s) return s[1];
+  return u.split('/').pop();
+}
+function renderPreview(u){
+  clear(view); Chat.setLesson(null);
+  var P = previewOf(u);
+  if(!P) return renderNotFound();
+  var back = el('a', {cls:'back', href:'#/tai-lieu', text:'← Quay lại'});
+  back.addEventListener('click', function(e){ if(history.length > 1){ e.preventDefault(); history.back(); } });
+  view.appendChild(back);
+  view.appendChild(el('h1', {text:docTitle(u)}));
+  var bar = el('div', {cls:'row pv-bar'}, [el('a', {cls:'btn gold', href:u, download:'', text:'⬇ Tải tệp gốc về máy'})]);
+  view.appendChild(bar);
+  if(P.zip){
+    view.appendChild(el('p', {cls:'muted', text:'Tệp nén gồm ' + P.zip.length + ' tệp. Tệp nào có nút 👁 thì xem trước được.'}));
+    var ul = el('ul', {cls:'zip-list'});
+    P.zip.forEach(function(name){
+      var base = name.split('/').pop();
+      var hit = Object.keys(window.PREVIEW || {}).filter(function(k){ return k.split('/').pop() === base && !PREVIEW[k].zip; })[0];
+      ul.appendChild(el('li', null, [el('span', {cls:'zp', text:fileIcon(name) + ' ' + name}),
+        hit ? el('a', {cls:'btn sm', href:'#/xem/' + encodeURIComponent(hit), text:'👁 Xem'}) : null].filter(Boolean)));
+    });
+    view.appendChild(ul);
+    return;
+  }
+  var note = 'Bản xem trước ' + P.n + ' trang' + (P.total > P.n ? ' đầu (tệp có ' + P.total + ' trang)' : '') + '.';
+  if(/\.(docx|xlsx)$/.test(u)) note += ' Tải tệp gốc để sửa nội dung' + (/\.xlsx$/.test(u) ? ' và dùng công thức tự kiểm.' : '.');
+  view.appendChild(el('p', {cls:'muted', text:note}));
+  var pages = el('div', {cls:'pv'});
+  var wm = wmLayer(); if(wm) pages.appendChild(wm);
+  for(var i = 1; i <= P.n; i++){
+    var src = P.dir + '/p' + (i < 10 ? '0' : '') + i + '.jpg';
+    pages.appendChild(el('figure', null, [
+      el('a', {href:src, target:'_blank', rel:'noopener', title:'Mở trang này cỡ lớn để phóng to'}, [el('img', {src:src, alt:'Trang ' + i, loading: i > 2 ? 'lazy' : 'eager'})]),
+      el('figcaption', {text:'Trang ' + i + '/' + P.n + ' · bấm vào trang để mở to'})]));
+  }
+  view.appendChild(pages);
+}
+
+// ---------- 8 quy trình (SOP) ----------
+var SAMPLE_DIR = 'tai-lieu/du-an-mau/';
+var SAMPLE = [
+  ['HCMT_01_EIR.docx', 'Yêu cầu trao đổi thông tin (EIR)', 'Mốc quyết định, PIR, yêu cầu kỹ thuật – quản lý – thương mại, 6 tiêu chí nghiệm thu đo được', 'QT01'],
+  ['HCMT_02_BEP_truoc_bo_nhiem.docx', 'BEP trước bổ nhiệm (nộp kèm hồ sơ dự thầu)', 'Nhân sự chủ chốt, cách đáp ứng EIR, chiến lược giao nộp, rủi ro', 'QT02'],
+  ['HCMT_03_BEP_sau_bo_nhiem.docx', 'BEP chính thức', 'Đội thực hiện, mốc, RACI, quy trình áp dụng, ma trận kiểm tra va chạm', 'QT03'],
+  ['HCMT_04_Phu_luc_hop_dong_BIM.docx', 'Phụ lục hợp đồng về BIM (BIM Protocol)', '10 điều: nghĩa vụ, thứ tự ưu tiên mô hình – bản vẽ, quyền sử dụng, thanh toán gắn nghiệm thu', 'QT02'],
+  ['HCMT_05_SMP.docx', 'Tiêu chuẩn – Phương pháp – Quy trình (SMP) rút gọn', 'Đặt tên 7 trường, mã trạng thái, nguyên tắc dựng mô hình', 'QT03'],
+  ['HCMT_06_Ke_hoach_huy_dong.docx', 'Kế hoạch huy động đội thực hiện', 'Lịch 10 ngày, quyền truy cập, sổ rủi ro', 'QT04'],
+  ['HCMT_07_Ke_hoach_an_ninh_thong_tin.docx', 'Kế hoạch an ninh thông tin', 'Phân loại thông tin, biện pháp, xử lý sự cố (ISO 19650-5)', 'QT04'],
+  ['HCMT_08_Bien_ban_hop_dieu_phoi.docx', 'Biên bản họp điều phối BIM', 'KPI tuần, vấn đề – quyết định – người xử lý – hạn', 'QT06'],
+  ['HCMT_09_Bien_ban_nghiem_thu_thong_tin.docx', 'Biên bản nghiệm thu thông tin mốc TKKT', 'Kiểm tra 6 tiêu chí, kết luận chấp nhận có điều kiện', 'QT07'],
+  ['HCMT_10_Ke_hoach_ban_giao_GSL.docx', 'Kế hoạch bàn giao vận hành (GSL)', 'Lộ trình từ phê duyệt vật tư đến 12 tháng sau bàn giao', 'QT08'],
+  ['HCMT_11_Bao_cao_va_cham.xlsx', 'Báo cáo va chạm tháng (giai đoạn thi công)', '30 va chạm đã gom nhóm, mức độ, người xử lý, hạn, tự báo quá hạn; tổng hợp và biểu đồ tự tính', 'QT06'],
+  ['HCMT_12_Hop_cong_truong.docx', 'Biên bản họp phối hợp công trường tuần', 'Tiến độ so với 4D, kết quả va chạm, vấn đề – quyết định – người – hạn, RFI hiện trường', 'QT06'],
+  ['HCMT_13_Kiem_tra_LOIN.xlsx', 'Danh mục kiểm tra LOIN trước khi giao nộp', 'Kết cấu, cơ điện, kiến trúc; nhập số mẫu và số đạt, tự kết luận đạt hay trả lại', 'QT07'],
+  ['HCMT_14_Phu_luc_BIM_thi_cong.docx', 'Phụ lục BIM trong hợp đồng thi công', 'Shop drawing, 4D, mô hình hoàn công, COBie, dung sai hoàn công, giữ lại thanh toán', 'QT03'],
+  ['HCMT_15_KPI_BIM_thang.xlsx', 'Bảng KPI BIM theo tháng cho chủ đầu tư', '10 chỉ số, tự tô xanh/đỏ theo mục tiêu, biểu đồ xu hướng, mẫu nhận xét gửi CĐT', 'QT06'],
+  ['HCMT_Ho_so_du_an_mau.xlsx', 'Tệp Excel hồ sơ dự án (13 sheet, có công thức tự kiểm)', 'Bảng mã, sổ đăng ký tệp, RACI 15 việc, TIDP/MIDP, LOIN 15 đối tượng, phân quyền, danh mục kiểm tra 3 bộ môn, va chạm + KPI, sổ vấn đề, COBie, nghiệm thu', 'QT03']
+];
+function sopHead(page, title, sub){
+  page.appendChild(el('div', {cls:'syl-hd'}, [el('div', {cls:'syl-k', text:'ĐẠO PRO · BỘ QUY TRÌNH QUẢN LÝ THÔNG TIN BIM'}), el('h1', {text:title}), el('p', {text:sub})]));
+}
+function sopBody(page, q){
+  var R = window.SOP_ROLES;
+  page.appendChild(el('div', {cls:'syl-grid'}, [
+    el('section', {cls:'syl-box'}, [el('h2', {text:'Mục đích'}), el('p', {text:q.goal}), el('h2', {text:'Khi nào làm'}), el('p', {text:q.when})]),
+    el('section', {cls:'syl-box'}, [el('h2', {text:'Đầu vào'}), el('ul', null, q.inputs.map(function(x){ return el('li', {text:x}); }))])
+  ]));
+  page.appendChild(el('h2', {cls:'syl-sec', text:'Sơ đồ các bước'}));
+  var used = {}; q.steps.forEach(function(s){ used[s.who] = 1; });
+  page.appendChild(el('div', {cls:'legend'}, Object.keys(used).map(function(k){ return el('span', {cls:'role r-' + k, text:R[k]}); })));
+  page.appendChild(el('ol', {cls:'flow'}, q.steps.map(function(s){
+    var kids = [el('span', {cls:'role r-' + s.who, text:R[s.who]}), el('div', {text:s.do})];
+    if(s.out) kids.push(el('div', {cls:'fout', text:'→ Kết quả: ' + s.out}));
+    if(s.check) kids.push(el('div', {cls:'fq'}, [document.createTextNode('◆ Kiểm soát: ' + s.check), el('small', {text:'Có → sang bước tiếp · Không → quay lại bước ' + s.back})]));
+    kids.push(el('i', {cls:'arr', 'aria-hidden':'true'}));
+    return el('li', {cls:'fstep' + (s.check ? ' dec' : '')}, kids);
+  })));
+  function box(t, arr){ return el('section', {cls:'syl-box'}, [el('h2', {text:t}), el('ul', null, arr.map(function(x){ return el('li', {text:x}); }))]); }
+  page.appendChild(el('div', {cls:'syl-grid'}, [box('Kết quả đầu ra', q.outputs), box('Chỉ số đo (KPI)', q.kpi)]));
+  page.appendChild(box('Lỗi hay gặp', q.mistakes));
+  var fb = el('section', {cls:'syl-box'}, [el('h2', {text:'Biểu mẫu dùng (dự án mẫu HCMC Tower)'})]);
+  var ul = el('ul'); q.forms.forEach(function(f){
+    var hit = SAMPLE.filter(function(x){ return x[0] === f; })[0];
+    ul.appendChild(el('li', null, [hit ? el('a', {href:SAMPLE_DIR + f, download:'', text:hit[1] + ' (' + f + ')'}) : document.createTextNode(f)]));
+  }); fb.appendChild(ul); page.appendChild(fb);
+}
+function renderSOP(id){
+  var L = window.SOP || [];
+  clear(view); Chat.setLesson(null);
+  var page = el('div', {cls:'syl'});
+  if(!id){
+    view.appendChild(el('a', {cls:'back no-print', href:'#/', text:'← Danh sách bài'}));
+    view.appendChild(page);
+    sopHead(page, '8 quy trình làm việc BIM theo ISO 19650-2', 'Mỗi quy trình ghi rõ ai làm, làm gì, kết quả gì và điểm kiểm soát. Áp dụng mẫu cho dự án giả định HCMC Tower.');
+    page.appendChild(el('div', {cls:'row no-print'}, [
+      el('a', {cls:'btn gold', href:'tai-lieu/So_tay_8_quy_trinh_BIM.pdf', download:'', text:'⬇ Tải sổ tay 8 quy trình (PDF)'}),
+      el('a', {cls:'btn', href:'#/du-an-mau', text:'🏢 Hồ sơ dự án mẫu'})
+    ]));
+    page.appendChild(el('ol', {cls:'sop-cards'}, L.map(function(q){
+      return el('li', null, [el('a', {cls:'sop-card', href:'#/quy-trinh/' + q.id}, [el('div', {cls:'k', text:q.id + ' · ' + q.iso}), el('b', {text:q.title}), el('span', {text:q.goal})])]);
+    })));
+    return;
+  }
+  if(id === 'tat-ca'){
+    view.appendChild(page);
+    sopHead(page, 'Sổ tay 8 quy trình làm việc BIM', 'Theo ISO 19650-2. Ví dụ áp dụng: dự án giả định HCMC Tower. Kèm bộ hồ sơ mẫu trong khóa học.');
+    L.forEach(function(q){ page.appendChild(el('h2', {cls:'syl-sec sop-pg', text:q.id + ' – ' + q.title + ' (' + q.iso + ')'})); sopBody(page, q); });
+    return;
+  }
+  var i = L.map(function(q){ return q.id; }).indexOf(id);
+  if(i < 0) return renderNotFound();
+  var q = L[i];
+  view.appendChild(el('a', {cls:'back no-print', href:'#/quy-trinh', text:'← 8 quy trình'}));
+  view.appendChild(page);
+  sopHead(page, q.id + ' · ' + q.title, q.iso);
+  sopBody(page, q);
+  var nav = el('div', {cls:'row no-print'});
+  if(i > 0) nav.appendChild(el('a', {cls:'btn', href:'#/quy-trinh/' + L[i - 1].id, text:'← ' + L[i - 1].id}));
+  var m = C.modules.filter(function(x){ return x.id === q.module; })[0];
+  if(m && m.lessons[0]) nav.appendChild(el('a', {cls:'btn', href:'#/bai/' + m.lessons[0], text:'Học bài liên quan: ' + m.name}));
+  if(i < L.length - 1) nav.appendChild(el('a', {cls:'btn gold', href:'#/quy-trinh/' + L[i + 1].id, text:L[i + 1].id + ' →'}));
+  view.appendChild(nav);
+}
+function renderSample(){
+  clear(view); Chat.setLesson(null);
+  view.appendChild(el('a', {cls:'back', href:'#/', text:'← Danh sách bài'}));
+  var page = el('div', {cls:'syl'}); view.appendChild(page);
+  sopHead(page, 'Hồ sơ BIM dự án mẫu: HCMC Tower', 'Bộ hồ sơ hoàn chỉnh từ thiết kế đến thi công, điền sẵn cho một công trình giả định: tháp văn phòng 40 tầng, khối đế 5 tầng, 2 hầm, khoảng 85.000 m² sàn. Dùng làm bài giải mẫu khi lập hồ sơ cho dự án của anh/chị.');
+  page.appendChild(el('div', {cls:'row'}, [
+    el('a', {cls:'btn gold', href:'tai-lieu/Ho_so_BIM_du_an_mau_HCMT.zip', download:'', text:'⬇ Tải cả bộ (zip)'}),
+    el('a', {cls:'btn', href:'#/quy-trinh', text:'🔁 Xem 8 quy trình'})
+  ]));
+  page.appendChild(el('p', {cls:'muted', text:'Dự án, công ty và số liệu đều là giả định để học. Khi áp dụng, thay bằng thông tin thật và rà soát theo hợp đồng, quy định hiện hành.'}));
+  var box = el('section', {cls:'mod'});
+  SAMPLE.forEach(function(d){
+    box.appendChild(el('div', {cls:'item'}, [
+      el('span', {cls:'dot', 'aria-hidden':'true', text: /xlsx$/.test(d[0]) ? '📊' : '📄'}),
+      el('span', {cls:'t'}, [el('b', {text:d[1]}), el('div', {cls:'muted', style:'font-size:14px', text:d[2]}), docActs(SAMPLE_DIR + d[0])]),
+      el('a', {cls:'tag todo', href:'#/quy-trinh/' + d[3], text:d[3]})
+    ]));
+  });
+  page.appendChild(box);
+}
+
+// ---------- Đề cương khóa chuyên sâu phần 2 ----------
+function renderPart2(){
+  var X = window.PART2; if(!X) return renderNotFound();
+  clear(view); Chat.setLesson(null);
+  view.appendChild(el('a', {cls:'back no-print', href:'#/de-cuong', text:'← Đề cương phần 1'}));
+  var page = el('div', {cls:'syl'}); view.appendChild(page);
+  page.appendChild(el('div', {cls:'syl-hd'}, [el('div', {cls:'syl-k', text:'ĐẠO PRO · ĐỀ CƯƠNG KHÓA CHUYÊN SÂU'}), el('h1', {text:X.title}), el('p', {text:X.lead + ' ' + X.open})]));
+  page.appendChild(el('div', {cls:'row no-print'}, [
+    el('a', {cls:'btn gold', href:'tai-lieu/De_cuong_khoa_chuyen_sau_phan_2.pdf', download:'', text:'⬇ Tải đề cương phần 2 (PDF)'}),
+    el('a', {cls:'btn', href:'#/du-an-mau', text:'🏢 Hồ sơ dự án mẫu'})
+  ]));
+  function box(t, arr){ return el('section', {cls:'syl-box'}, [el('h2', {text:t}), el('ul', null, arr.map(function(x){ return el('li', {text:x}); }))]); }
+  page.appendChild(el('div', {cls:'syl-grid'}, [box('Hình thức học', X.format), box('Điều kiện tham gia', X.entry)]));
+  page.appendChild(box('Học xong anh/chị làm được', X.outcomes));
+  page.appendChild(el('h2', {cls:'syl-sec', text:'Nội dung 6 buổi'}));
+  X.sessions.forEach(function(s, i){
+    var sec = el('section', {cls:'syl-mod'}, [
+      el('div', {cls:'sm-hd'}, [el('span', {cls:'sm-no', text:String(i + 1)}), el('div', null, [el('h3', {text:s.name + ' · ' + s.title}), el('div', {cls:'muted', text:'2,5 giờ trực tuyến'})])]),
+      el('div', {cls:'sm-lbl', text:'Trên lớp'}), el('ul', {cls:'sm-list'}, s.live.map(function(x){ return el('li', {text:x}); })),
+      el('div', {cls:'sm-lbl', text:'Tình huống thảo luận'}), el('p', {text:s.case}),
+      el('p', null, [el('b', {text:'Sản phẩm sau buổi: '}), document.createTextNode(s.out)])
+    ]);
+    if(s.review) sec.appendChild(el('p', {cls:'w-h', text:'👤 ' + s.review}));
+    page.appendChild(sec);
+  });
+  page.appendChild(el('h2', {cls:'syl-sec', text:'Bộ hồ sơ nộp chấm và phiếu chấm'}));
+  var t1 = el('table', {cls:'p2t'}, [el('thead', null, [el('tr', null, [el('th', {text:'Hồ sơ'}), el('th', {text:'Điểm tối đa'})])])]);
+  var tb = el('tbody'); X.deliverables.forEach(function(d){ tb.appendChild(el('tr', null, [el('td', {text:d[0]}), el('td', {text:String(d[1])})])); });
+  tb.appendChild(el('tr', null, [el('td', null, [el('b', {text:'Tổng'})]), el('td', null, [el('b', {text:String(X.deliverables.reduce(function(a, d){ return a + d[1]; }, 0))})])]));
+  t1.appendChild(tb);
+  page.appendChild(el('section', {cls:'syl-box'}, [el('h2', {text:'8 hồ sơ của dự án học viên'}), t1]));
+  var t2 = el('table', {cls:'p2t'}, [el('thead', null, [el('tr', null, [el('th', {text:'Tiêu chí (mỗi hồ sơ chấm theo 4 tiêu chí, mỗi tiêu chí 25%)'}), el('th', {text:'Thế nào là đạt'})])])]);
+  var tb2 = el('tbody'); X.criteria.forEach(function(c){ tb2.appendChild(el('tr', null, [el('td', null, [el('b', {text:c[0]})]), el('td', {text:c[1]})])); }); t2.appendChild(tb2);
+  page.appendChild(el('section', {cls:'syl-box'}, [el('h2', {text:'Tiêu chí chấm'}), t2, el('p', {text:X.pass})]));
+  page.appendChild(el('section', {cls:'syl-box p2'}, [el('h2', {text:'Giấy chứng nhận'}), el('p', {text:X.cert}), el('p', {cls:'muted', text:X.legalNote})]));
+}
+
+// ---------- Đăng nhập học viên ----------
+var AUTH_ERR = {
+  wrong: 'Email hoặc mã học viên chưa đúng. Mã học viên là mã 8 ký tự giảng viên gửi qua Zalo (không phải mật khẩu email).',
+  invalid: 'Nhập email đúng dạng và mã học viên 8 ký tự.',
+  locked: 'Nhập sai quá 5 lần. Đợi 15 phút rồi thử lại.',
+  unpaid: 'Tài khoản chưa được kích hoạt hoặc đang tạm khóa. Liên hệ giảng viên.',
+  expired: 'Tài khoản đã hết hạn học. Liên hệ giảng viên để gia hạn.',
+  devices: 'Tài khoản đã dùng đủ số thiết bị. Nhắn giảng viên qua Zalo để đổi thiết bị.',
+  dev_pc: 'Tài khoản đã đăng nhập trên 1 máy tính khác. Mỗi tài khoản dùng 1 máy tính + 1 điện thoại. Muốn đổi máy, nhắn giảng viên qua Zalo.',
+  dev_mb: 'Tài khoản đã đăng nhập trên 1 điện thoại khác. Mỗi tài khoản dùng 1 máy tính + 1 điện thoại. Muốn đổi máy, nhắn giảng viên qua Zalo.',
+  busy: 'Máy chủ đang bận, thử lại sau ít phút.',
+  revoked: 'Phiên đăng nhập trên máy này đã bị gỡ. Đăng nhập lại.'
+};
+function logout(){ saveAuth(null); setAcct(); location.hash = '#/'; route(); }
+// Góc phải trên: mã QR mua khóa + 3 bước rất ngắn (ẩn khi đã đăng nhập hoặc đang ở trang Mua)
+function qrCorner(page){
+  var box = document.getElementById('qrCorner'); if(!box) return;
+  var CFG = window.CERT_CFG && window.CERT_CFG.donate || {};
+  var on = CFG.buyOpen && CFG.qrImg && !paid() && page !== 'mua' && page !== 'dang-nhap';
+  box.hidden = !on; if(!on) return;
+  var mini = false; try{ mini = sessionStorage.getItem(KEY + '.qrmini') === '1'; }catch(e){}
+  clear(box); box.classList.toggle('mini', mini);
+  function setMini(v){ try{ sessionStorage.setItem(KEY + '.qrmini', v ? '1' : '0'); }catch(e){} qrCorner(page); }
+  if(mini){
+    box.appendChild(el('button', {type:'button', cls:'qrc-open', 'aria-label':'Hiện mã QR mua khóa học', onclick:function(){ setMini(false); }, text:'📲 QR mua khóa'}));
+    return;
+  }
+  var zl = String(CFG.zalo || '').replace(/\D/g, '');
+  box.appendChild(el('button', {type:'button', cls:'qrc-x', 'aria-label':'Thu gọn', onclick:function(){ setMini(true); }, text:'×'}));
+  box.appendChild(el('a', {href:'#/mua', 'aria-label':'Mở trang mua khóa học'}, [el('img', {src:CFG.qrImg, alt:'Mã QR chuyển khoản mua khóa học'})]));
+  box.appendChild(el('ol', null, [
+    el('li', {text:'Quét QR, chuyển ' + (CFG.appFee || '300.000 đ')}),
+    el('li', {text:'Nội dung: ' + (CFG.buyTag || 'BIM') + ' + SĐT'}),
+    el('li', null, [document.createTextNode('Gửi ảnh qua '), el('a', {href:'https://zalo.me/' + zl, target:'_blank', rel:'noopener noreferrer', text:'Zalo ' + (CFG.zalo || '')})])
+  ]));
+}
+function setAcct(){
+  var a = document.getElementById('acctLink'); if(!a) return;
+  a.hidden = OPEN_MODE;
+  var lbl = isAdmin() ? 'Quản trị' : paid() && A ? (A.name ? A.name.split(' ').slice(-1)[0] : 'Học viên') : 'Đăng nhập';
+  clear(a); a.appendChild(document.createTextNode('👤')); a.appendChild(el('span', {cls:'lbl', text:' ' + lbl}));
+  a.setAttribute('aria-label', isAdmin() ? 'Tài khoản quản trị' : paid() && A ? 'Tài khoản học viên ' + lbl : 'Đăng nhập học viên');
+  a.classList.toggle('adm', isAdmin());
+}
+function renderLogin(next, reason){
+  clear(view); Chat.setLesson(null);
+  view.appendChild(el('a', {cls:'back', href:'#/', text:'← Danh sách bài'}));
+  view.appendChild(el('h1', {text:'Đăng nhập học viên'}));
+  if(paid() && A){
+    view.appendChild(el('div', {cls:'gate'}, [
+      el('b', {text:'Đã đăng nhập: ' + (A.name || 'Học viên') + (isAdmin() ? ' · Quản trị · trọn đời' : '')}),
+      el('p', {text: isAdmin() ? 'Tài khoản quản trị: mở mọi khóa học, mọi bài, mọi tệp trên mọi máy anh đăng nhập.' : A.token === 'lic' ? 'Bản quyền cấp cho: ' + (A.name || '') + '. ' + planText(A) : 'Phiên đăng nhập trên máy này còn hiệu lực đến ' + fmtDate(A.exp) + '.'}),
+      el('div', {cls:'row'}, [el('a', {cls:'btn gold', href:'#/', text:'Vào học →'}), el('button', {cls:'btn', type:'button', text:'Đăng xuất', onclick:logout})])
+    ]));
+    return;
+  }
+  if(reason) view.appendChild(el('div', {cls:'gate'}, [el('b', {text:'🔒 Nội dung dành cho học viên đã đăng ký'}), el('p', {text: C.gateNote || 'Anh/chị đang xem bản giới thiệu: đề cương, bài học thử, quy trình QT01 và giấy chứng nhận mẫu. Đăng nhập để học toàn bộ khóa.'})]));
+  var u = authUrl();
+  var em = el('input', {id:'lgEmail', type:'email', maxlength:'100', autocomplete:'email', inputmode:'email', placeholder:'ten@email.com'});
+  var cd = el('input', {id:'lgCode', maxlength:'12', autocomplete:'off', autocapitalize:'characters', spellcheck:'false', placeholder:'Ví dụ: K7PX3MQA'});
+  var msg = el('p', {cls:'muted', 'aria-live':'polite'});
+  var btn = el('button', {cls:'btn gold', type:'submit', text:'Đăng nhập'});
+  // Vừa mua xong: điền sẵn email + mã (chỉ trong phiên trình duyệt này, đọc xong xóa)
+  try{ var pf = JSON.parse(sessionStorage.getItem(KEY + '.prefill')); sessionStorage.removeItem(KEY + '.prefill'); if(pf){ em.value = String(pf.email || '').slice(0, 100); cd.value = String(pf.code || '').slice(0, 12); } }catch(e){}
+  if(LIC){
+    var lc = el('textarea', {id:'lgLic', rows:'4', spellcheck:'false', autocomplete:'off', placeholder:'Dán mã kích hoạt'});
+    var lmsg = el('p', {cls:'muted', 'aria-live':'polite'});
+    var lbtn = el('button', {cls:'btn gold', type:'submit', text:'Kích hoạt'});
+    var lform = el('form', {cls:'panel login', novalidate:''}, [
+      el('b', {text:'Cách 1 · Dán mã kích hoạt'}),
+      el('p', {text:'Sau khi đóng học phí, giảng viên gửi link kích hoạt qua Zalo. Bấm link là xong; nếu không bấm được thì dán nguyên văn mã vào đây.'}),
+      el('label', {'for':'lgLic', text:'Mã kích hoạt'}), lc, lmsg, el('div', {cls:'row'}, [lbtn])
+    ]);
+    lform.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!lc.value.trim()){ lmsg.textContent = 'Dán mã vào ô trên.'; lc.focus(); return; }
+      lbtn.disabled = true; lmsg.textContent = 'Đang kiểm tra…';
+      licLogin(lc.value).then(function(r){
+        lbtn.disabled = false;
+        if(!r || r.err){ lmsg.textContent = LIC_ERR[r && r.err] || LIC_ERR.bad; return; }
+        saveAuth(r); setAcct();
+        var to1 = next && next !== '#/dang-nhap' ? next : '#/';
+        if(location.hash === to1) route(); else location.hash = to1;
+      });
+    });
+    view.appendChild(lform);
+  }
+  var form = el('form', {cls:'panel login', novalidate:''}, [
+    LIC ? el('b', {text:'Cách 2 · Email + mã học viên 8 ký tự'}) : null,
+    el('p', {text:'Dùng email và mã học viên giảng viên gửi qua Zalo sau khi anh/chị đóng học phí. Mỗi tài khoản dùng trên 1 máy tính và 1 điện thoại.'}),
+    el('label', {'for':'lgEmail', text:'Email'}), em,
+    el('label', {'for':'lgCode', text:'Mã học viên'}), cd,
+    msg, el('div', {cls:'row'}, [btn])
+  ]);
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = em.value.trim().toLowerCase(), code = cd.value.toUpperCase().replace(/[\s-]/g, '');
+    if(!u){ msg.textContent = 'Đơn vị tổ chức đang cài đặt hệ thống đăng nhập. Liên hệ giảng viên qua Zalo.'; return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.textContent = 'Email chưa đúng dạng.'; em.focus(); return; }
+    if(code.length < 6){ msg.textContent = 'Mã học viên gồm 8 ký tự.'; cd.focus(); return; }
+    btn.disabled = true; msg.textContent = 'Đang kiểm tra…';
+    ownerLogin(email, code).then(function(oa){
+    if(oa && oa.denied){ btn.disabled = false; msg.textContent = 'Email này là tài khoản quản trị riêng của kỹ sư Ngô Nguyễn Đạo. Mã quản trị chưa đúng (không phải mật khẩu email). Học viên đăng nhập bằng email của mình và mã giảng viên gửi qua Zalo.'; return; }
+    if(oa){ btn.disabled = false; saveAuth(oa); setAcct(); var to0 = next && next !== '#/dang-nhap' ? next : '#/'; if(location.hash === to0) route(); else location.hash = to0; return; }
+    fetch(u, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'login', email:email, code:code, device:deviceId(), kind:deviceKind(), course:COURSE_ID})})
+      .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
+      .then(function(d){
+        btn.disabled = false;
+        if(!d || !d.ok || typeof d.token !== 'string'){ msg.textContent = AUTH_ERR[d && d.error] || 'Chưa đăng nhập được. Thử lại sau.'; return; }
+        var na = {token:d.token, name:cleanName(d.name), exp:Number(d.exp) || Date.now() + 86400000, base:cleanBase(d.base), checked:Date.now()};
+        if(Array.isArray(d.courses)) na.courses = d.courses.map(String).slice(0, 10);
+        return sha256Hex(email.toLowerCase()).then(function(h){
+          if(isOwnerHash(h)) na.eh = h;
+          if(!hasCourse(na)){ msg.textContent = 'Tài khoản này chưa đăng ký khóa học trên trang này. Nhắn Zalo 0946 384 126 để được hỗ trợ.'; return; }
+          saveAuth(na);
+          setAcct();
+          var to = next && next !== '#/dang-nhap' ? next : '#/';
+          if(location.hash === to) route(); else location.hash = to;
+        });
+      })
+      .catch(function(){ btn.disabled = false; msg.textContent = 'Chưa kết nối được máy chủ (mất mạng?). Thử lại sau.'; });
+    });
+  });
+  view.appendChild(form);
+  view.appendChild(donateCard());
+}
+// Mở lại app: hỏi máy chủ phiên còn hiệu lực không (tối đa 6 giờ một lần; mất mạng thì vẫn cho học)
+function recheck(){
+  var u = authUrl();
+  if(OPEN_MODE || !A || A.owner || A.token === 'lic' || !u || (A.checked && Date.now() - A.checked < 6 * 3600000)) return;
+  fetch(u, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'check', token:A.token})})
+    .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
+    .then(function(d){
+      if(d && d.ok){ A.name = cleanName(d.name) || A.name; A.exp = Number(d.exp) || A.exp; A.base = cleanBase(d.base); if(Array.isArray(d.courses)) A.courses = d.courses.map(String).slice(0, 10); A.checked = Date.now(); saveAuth(A); setAcct(); }
+      else if(d && d.error && d.error !== 'busy'){ saveAuth(null); setAcct(); var h = location.hash.replace(/^#\/?/, '').split('/'); if(needPaid(h)) renderLogin(location.hash, true); }
+    })
+    .catch(function(){});
+}
+
+function renderNotFound(){
+  clear(view);
+  view.appendChild(el('div', {cls:'empty'}, [el('p', {text:'Không tìm thấy nội dung này.'}), el('a', {cls:'btn pri', href:'#/', text:'Về danh sách bài'})]));
+}
+
+// ---------- Trợ giảng ----------
+var Chat = (function(){
+  var box = document.getElementById('chat'), log = document.getElementById('chatLog'), chips = document.getElementById('chips');
+  var form = document.getElementById('chatForm'), input = document.getElementById('chatInput'), fab = document.getElementById('fab'), modeEl = document.getElementById('chatMode');
+  var lesson = null, greeted = false;
+  // Trợ giảng AI trực tuyến chỉ dành cho học viên đã đăng nhập; còn lại dùng câu trả lời soạn sẵn
+  function url(){ if(!paid()) return ''; var u = authUrl(); if(!u){ try{ u = localStorage.getItem(KEY + '.ai') || ''; }catch(e){} } return u; }
+  function setMode(){ modeEl.textContent = url() ? 'AI trực tuyến' : 'Soạn sẵn'; }
+  function add(cls, text){ var m = el('div', {cls:'msg ' + cls, text:text}); log.appendChild(m); log.scrollTop = log.scrollHeight; return m; }
+  // Bỏ dấu, chỉ giữ chữ/số, cách nhau 1 dấu cách, có cách ở 2 đầu để khớp nguyên từ
+  function norm(s){ return ' ' + s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9%]+/g,' ').trim() + ' '; }
+  function offline(q){
+    var nq = norm(q), best = null, bestScore = 0;
+    (C.faq || []).forEach(function(f){
+      var sc = 0; f.k.forEach(function(k){ if(nq.indexOf(norm(k)) >= 0) sc += k.length; });
+      if(sc > bestScore){ bestScore = sc; best = f; }
+    });
+    if(best) return best.a;
+    // Tìm câu gần nhất trong phần tóm tắt các bài
+    var STOP = ' nay hom the nao gi la va cua cho co khong duoc mot cac nhu thi ma voi trong tren khi nhung bao lam sao ';
+    var words = nq.trim().split(' ').filter(function(w){ return w.length > 1 && STOP.indexOf(' ' + w + ' ') < 0; }), top = null, topSc = 0;
+    Object.keys(C.lessons).forEach(function(id){ C.lessons[id].summary.forEach(function(s){
+      var ns = norm(s), sc = 0; words.forEach(function(w){ if(ns.indexOf(' ' + w + ' ') >= 0) sc++; });
+      if(sc > topSc){ topSc = sc; top = s; }
+    }); });
+    if(top && topSc >= 3 && topSc >= words.length * 0.6) return 'Trong bài học có nội dung liên quan:\n' + top;
+    return 'Câu này chưa có trong phần trả lời soạn sẵn. Anh/chị thử hỏi theo từ khóa (ví dụ: CDE, EIR, BEP, LOIN, ROI, Nghị định 217), hoặc nhờ quản trị viên bật Trợ giảng AI trực tuyến trong ⚙ Cài đặt.';
+  }
+  function context(){
+    var parts = [];
+    if(lesson && C.lessons[lesson]) parts.push('Bài đang học: ' + C.lessons[lesson].title + '\n' + C.lessons[lesson].summary.join('\n'));
+    else Object.keys(C.lessons).forEach(function(id){ parts.push(C.lessons[id].title + '\n' + C.lessons[id].summary.join('\n')); });
+    return parts.join('\n\n').slice(0, 6000);
+  }
+  function ask(q){
+    q = q.trim().slice(0, 500); if(!q) return;
+    add('me', q); input.value = '';
+    var u = url();
+    if(!u){ add('bot', offline(q)); return; }
+    var wait = add('sys', 'Trợ giảng đang trả lời…');
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 20000);
+    fetch(u, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({question:q, context:context(), token: A ? A.token : ''}), signal: ctrl ? ctrl.signal : undefined})
+      .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
+      .then(function(d){ clearTimeout(timer); wait.remove(); if(!d || typeof d.answer !== 'string' || !d.answer) throw new Error('empty'); add('bot', d.answer); })
+      .catch(function(){ clearTimeout(timer); wait.remove(); add('sys', 'Chưa kết nối được Trợ giảng AI, dùng câu trả lời soạn sẵn:'); add('bot', offline(q)); });
+  }
+  function open(v){
+    box.classList.toggle('open', v); fab.setAttribute('aria-expanded', v ? 'true' : 'false');
+    if(v){ setMode(); if(!greeted){ greeted = true; add('bot', C.chatGreet || 'Chào anh/chị! Hỏi tôi bất cứ điều gì về bài học, ví dụ "CDE là gì?" hoặc "Nghị định 217 quy định gì về BIM?".'); } input.focus(); }
+  }
+  (C.chatChips || ['BIM là gì?', 'CDE có mấy trạng thái?', 'EIR khác BEP thế nào?', 'Cách tính ROI?']).forEach(function(t){
+    chips.appendChild(el('button', {type:'button', text:t, onclick:function(){ ask(t); }}));
+  });
+  fab.addEventListener('click', function(){ open(!box.classList.contains('open')); });
+  document.getElementById('chatClose').addEventListener('click', function(){ open(false); fab.focus(); });
+  form.addEventListener('submit', function(e){ e.preventDefault(); ask(input.value); });
+  return { setLesson: function(id){ lesson = id; }, setMode: setMode, prefill: function(t){ open(true); input.value = t; input.focus(); } };
+})();
+
+// ---------- Cài đặt ----------
+var dlg = document.getElementById('dlg'), aiUrl = document.getElementById('aiUrl');
+document.getElementById('btnSettings').addEventListener('click', function(){
+  try{ aiUrl.value = localStorage.getItem(KEY + '.ai') || ''; }catch(e){}
+  if(dlg.showModal) dlg.showModal();
+});
+document.getElementById('closeSet').addEventListener('click', function(){ dlg.close(); });
+document.getElementById('saveSet').addEventListener('click', function(){
+  var v = aiUrl.value.trim();
+  if(v && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(v)){ alert('Địa chỉ chưa đúng dạng https://script.google.com/macros/s/…/exec'); return; }
+  try{ if(v) localStorage.setItem(KEY + '.ai', v); else localStorage.removeItem(KEY + '.ai'); }catch(e){}
+  Chat.setMode(); dlg.close();
+});
+document.getElementById('resetProg').addEventListener('click', function(){
+  if(!confirm('Xóa toàn bộ tiến độ học trên máy này?')) return;
+  S = {}; fixS(); save(S); dlg.close(); route();
+});
+
+// ---------- Điều hướng ----------
+function route(){
+  if(/^#kh=/.test(location.hash)){
+    var kc = decodeURIComponent(location.hash.slice(4));
+    try{ history.replaceState(null, '', location.pathname + location.search + '#/'); }catch(e){ location.hash = '#/'; }
+    clear(view); view.appendChild(el('div', {cls:'loading', text:'Đang kích hoạt…'}));
+    licLogin(kc).then(function(r){
+      if(!r || r.err){ renderLogin('#/'); var m0 = document.querySelector('#view .login p[aria-live]'); if(m0) m0.textContent = r && r.err === 'bad' ? 'Link kích hoạt không hợp lệ. Nhắn Zalo 0946 384 126.' : LIC_ERR[r.err]; return; }
+      saveAuth(r); route();
+      var ok0 = el('div', {cls:'gate', role:'status'}, [el('b', {text:'✓ Đã kích hoạt bản đầy đủ cho ' + (r.name || '')}), el('p', {text: r.owner ? 'Quản trị · trọn đời.' : planText(r)})]);
+      view.insertBefore(ok0, view.firstChild);
+    });
+    return;
+  }
+  var h = location.hash.replace(/^#\/?/, '').split('/');
+  setAcct();
+  qrCorner(h[0]);
+  document.body.classList.toggle('protect', paid() && !isAdmin());
+  document.body.classList.toggle('admin', isAdmin());
+  if(h[0] === 'dang-nhap') renderLogin('#/');
+  else if(needPaid(h)) renderLogin(location.hash, true);
+  else if(h[0] === 'bai') renderLesson(h[1]);
+  else if(h[0] === 'thi') renderQuiz(h[1]);
+  else if(h[0] === 'lab'){ if(!P || !P.render(h[1], view, {el:el, clear:clear, S:S, save:save, ask:function(t){ Chat.prefill(t); }})) renderNotFound(); else Chat.setLesson(null); }
+  else if(h[0] === 'tai-lieu') renderDocs();
+  else if(h[0] === 'chung-chi') renderCert();
+  else if(h[0] === 'chung-chi-mau') renderCertSample();
+  else if(h[0] === 'de-cuong') renderSyllabus();
+  else if(h[0] === 'quy-trinh') renderSOP(h[1] || '');
+  else if(h[0] === 'du-an-mau') renderSample();
+  else if(h[0] === 'xem') renderPreview(decodeURIComponent(h[1] || ''));
+  else if(h[0] === 'chuyen-sau') renderPart2();
+  else if(h[0] === 'mua') renderBuy();
+  else if(h[0] === 'xac-minh') renderVerify(decodeURIComponent(h[1] || ''));
+  else { renderHome(); Chat.setLesson(null); }
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+window.addEventListener('scroll', function(){ var b = document.getElementById('qrCorner'); if(b) b.classList.toggle('shrink', window.scrollY > 120); }, {passive:true});
+if(!C || !C.lessons){ clear(view); view.appendChild(el('div', {cls:'empty', text:'Không tải được dữ liệu khóa học (data/course.js). Kiểm tra lại thư mục ứng dụng.'})); }
+else {
+  route(); recheck();
+  if(A && A.token === 'lic') licLogin(A.lic).then(function(r){ if(!r || r.err){ saveAuth(null); route(); } else if(r.base !== A.base || r.exp < A.exp){ r.checked = Date.now(); saveAuth(r); route(); } });
+}
+})();
+</script>
+<!-- Đạo Pro: cài đặt ứng dụng (PWA) -->
+<script>
+(function(){
+ if(/claude|claudeusercontent/.test(location.hostname))return;
+ if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+ var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(standalone)return;
+ var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),dp=null;
+ try{if(localStorage.getItem('dp_inst_hide')==='1')return}catch(e){}
+ var b=document.createElement('div');b.id='dpInstall';
+ b.style.cssText='position:fixed;left:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:9998;display:none;align-items:center;gap:6px;background:#1f2a44;color:#fff;border-radius:999px;padding:6px 6px 6px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35);font:600 14px system-ui,sans-serif';
+ b.innerHTML='<span>⬇ Cài đặt ứng dụng</span><button type="button" id="dpInsGo" style="border:0;border-radius:999px;background:#F5B700;color:#0A1C34;font:700 13px system-ui;min-height:36px;padding:0 12px;cursor:pointer">Cài</button><button type="button" id="dpInsX" aria-label="Ẩn" style="border:0;background:none;color:#fff;min-width:32px;min-height:36px;cursor:pointer;font-size:16px">×</button>';
+ document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(b);
+  b.querySelector('#dpInsX').onclick=function(){b.style.display='none';try{localStorage.setItem('dp_inst_hide','1')}catch(e){}};
+  b.querySelector('#dpInsGo').onclick=function(){
+   if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;b.style.display='none'});return}
+   var m=document.createElement('div');m.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center';
+   m.innerHTML='<div style="background:#fff;color:#0e1a2c;border-radius:18px 18px 0 0;padding:18px;max-width:520px;width:100%;font:15px/1.55 system-ui,sans-serif"><b style="font-size:17px">Cài ứng dụng vào máy</b>'+(ios?'<ol style="padding-left:20px"><li>Mở trang này bằng <b>Safari</b>.</li><li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên).</li><li>Chọn <b>Thêm vào MH chính</b>, bấm <b>Thêm</b>.</li></ol>':'<ol style="padding-left:20px"><li>Điện thoại Android: mở bằng <b>Chrome</b>, bấm menu ⋮, chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.</li><li>Máy tính Windows, Mac: mở bằng <b>Chrome</b> hoặc <b>Edge</b>, bấm biểu tượng cài đặt ở cuối thanh địa chỉ.</li></ol>')+'<p style="margin:6px 0 12px;color:#596a82;font-size:13px">Sau khi cài, app có biểu tượng riêng, mở như app thường, dùng được cả khi mất mạng.</p><button type="button" style="border:0;border-radius:12px;background:#1f6feb;color:#fff;font:700 15px system-ui;min-height:44px;padding:0 18px;cursor:pointer">Đã hiểu</button></div>';
+   m.onclick=function(e){if(e.target===m||e.target.tagName==='BUTTON')m.remove()};document.body.appendChild(m)};
+  if(ios)b.style.display='flex';
+ });
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;b.style.display='flex'});
+ window.addEventListener('appinstalled',function(){b.style.display='none'});
+})();
+</script>
+</body>
+</html>

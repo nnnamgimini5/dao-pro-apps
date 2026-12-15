@@ -1,0 +1,30 @@
+{
+ "name": "TL-25 · SketchUp + Claude",
+ "short_name": "SketchUp AI",
+ "description": "Khóa tự học dựng và quản lý mô hình SketchUp bằng lời qua Claude (MCP): 20 bài, 80 câu trắc nghiệm, đồ án có bộ chấm tự động",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "theme_color": "#9f1239",
+ "background_color": "#fff1f2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
