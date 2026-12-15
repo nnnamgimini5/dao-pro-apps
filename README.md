@@ -14,3 +14,5 @@
 - XD-12 Quy trình vận hành tập đoàn ABCD: https://nnnamgimini5.github.io/dao-pro-apps/xd12/
 
 Liên hệ Zalo 0946 384 126.
+
+Cập nhật 15/12/2026: thêm XD-12 Quy trình vận hành tập đoàn ABCD.
