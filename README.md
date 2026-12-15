@@ -12,7 +12,8 @@
 - XD-28 Sổ tay HSE: https://nnnamgimini5.github.io/dao-pro-apps/xd28/
 - XD-31 Thư viện pháp luật xây dựng: https://nnnamgimini5.github.io/dao-pro-apps/xd31/
 - XD-12 Quy trình vận hành tập đoàn ABCD: https://nnnamgimini5.github.io/dao-pro-apps/xd12/
+- Khóa học (SketchUp + Claude, Revit + Claude, Quản lý BIM, Kỹ sư QS): https://nnnamgimini5.github.io/dao-pro-apps/khoa/
 
 Liên hệ Zalo 0946 384 126.
 
-Cập nhật 15/12/2026: thêm XD-12 Quy trình vận hành tập đoàn ABCD.
+Cập nhật 15/12/2026: thêm XD-12 Quy trình vận hành tập đoàn ABCD; thêm trang Khóa học với 2 khóa mới SketchUp + Claude và Revit + Claude.
