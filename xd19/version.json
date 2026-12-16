@@ -1,1 +1,1 @@
-{"version":"2.0.0","date":"16/12/2026","note":"Bản 2: thư viện định mức, tổng hợp và chênh lệch giá vật liệu, nhân công, máy, cước vận chuyển, hệ số, giá dự thầu, thanh toán từng đợt, nhập Excel, xuất Excel 9 bảng có công thức, thuyết minh Word"}
+{"version": "2.0.1", "date": "16/12/2026", "note": "Bản 2.0.1: công tác mới áp định mức theo mã tự lấy giá vật liệu, nhân công, máy đã có trong dự toán (trước đây ra đơn giá 0)"}
