@@ -1,0 +1,446 @@
+{
+ "v": "2026-12-17",
+ "tiers": {
+  "cafe": "Mời cà phê",
+  "pro": "Chuyên nghiệp",
+  "dn": "Doanh nghiệp",
+  "khoa": "Khóa học",
+  "test": "Đơn thử"
+ },
+ "apps": [
+  {
+   "k": "BM-09",
+   "n": "Khóa học Quản lý BIM (BIM Manager) theo ISO 19650",
+   "u": "https://hoc-quan-ly-bim.vercel.app/",
+   "t": "khoa",
+   "pr": [
+    [
+     "Gói tự học trên ứng dụng",
+     300000
+    ],
+    [
+     "Khóa 6 buổi trực tuyến với giảng viên",
+     4000000
+    ]
+   ],
+   "old": [
+    [
+     "Gói tự học trên ứng dụng",
+     300000
+    ],
+    [
+     "Khóa 6 buổi trực tuyến với giảng viên",
+     4000000
+    ]
+   ],
+   "lic": "bm09"
+  },
+  {
+   "k": "XD-18",
+   "n": "Nhật ký & Nghiệm thu Đạo Pro",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/xd18/",
+   "t": "pro",
+   "pr": [
+    [
+     "Trọn đời",
+     499000
+    ]
+   ],
+   "old": [
+    [
+     "1 năm",
+     399000
+    ],
+    [
+     "Trọn đời",
+     990000
+    ]
+   ],
+   "lic": "xd18"
+  },
+  {
+   "k": "XD-28",
+   "n": "Sổ tay HSE · An toàn lao động",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/xd28/",
+   "t": "cafe",
+   "pr": [
+    [
+     "Trọn đời",
+     50000
+    ]
+   ],
+   "old": [
+    [
+     "1 năm",
+     199000
+    ],
+    [
+     "Trọn đời",
+     490000
+    ]
+   ],
+   "lic": "xd28"
+  },
+  {
+   "k": "XD-19",
+   "n": "Dự toán AI Đạo Pro",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/xd19/",
+   "t": "pro",
+   "pr": [
+    [
+     "Trọn đời",
+     499000
+    ]
+   ],
+   "old": [
+    [
+     "1 năm",
+     299000
+    ],
+    [
+     "Trọn đời",
+     790000
+    ]
+   ],
+   "lic": "xd19"
+  },
+  {
+   "k": "XD-20",
+   "n": "Ngân sách & Dòng tiền dự án",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/xd20/",
+   "t": "pro",
+   "pr": [
+    [
+     "Trọn đời",
+     499000
+    ]
+   ],
+   "old": [
+    [
+     "1 năm",
+     299000
+    ],
+    [
+     "Trọn đời",
+     790000
+    ]
+   ],
+   "lic": "xd20"
+  },
+  {
+   "k": "XD-21",
+   "n": "Hợp đồng & Văn bản XD",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/xd21/",
+   "t": "pro",
+   "pr": [
+    [
+     "Trọn đời",
+     499000
+    ]
+   ],
+   "old": [
+    [
+     "1 năm",
+     299000
+    ],
+    [
+     "Trọn đời",
+     790000
+    ]
+   ],
+   "lic": "xd21"
+  },
+  {
+   "k": "XD-22",
+   "n": "WBS & Dữ liệu gốc dự án",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/xd22/",
+   "t": "cafe",
+   "pr": [
+    [
+     "Trọn đời",
+     50000
+    ]
+   ],
+   "old": [
+    [
+     "1 năm",
+     299000
+    ],
+    [
+     "Trọn đời",
+     790000
+    ]
+   ],
+   "lic": "xd22"
+  },
+  {
+   "k": "XD-24",
+   "n": "Tổ chức & Nhân sự dự án",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/xd24/",
+   "t": "cafe",
+   "pr": [
+    [
+     "Trọn đời",
+     50000
+    ]
+   ],
+   "old": [
+    [
+     "1 năm",
+     299000
+    ],
+    [
+     "Trọn đời",
+     790000
+    ]
+   ],
+   "lic": "xd24"
+  },
+  {
+   "k": "XD-29",
+   "n": "Hồ sơ dự thầu",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/xd29/",
+   "t": "pro",
+   "pr": [
+    [
+     "Trọn đời",
+     499000
+    ]
+   ],
+   "old": [
+    [
+     "1 năm",
+     299000
+    ],
+    [
+     "Trọn đời",
+     790000
+    ]
+   ],
+   "lic": "xd29"
+  },
+  {
+   "k": "XD-30",
+   "n": "Biện pháp thi công AI",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/xd30/",
+   "t": "pro",
+   "pr": [
+    [
+     "Trọn đời",
+     499000
+    ]
+   ],
+   "old": [
+    [
+     "1 năm",
+     299000
+    ],
+    [
+     "Trọn đời",
+     790000
+    ]
+   ],
+   "lic": "xd30"
+  },
+  {
+   "k": "XD-25",
+   "n": "Tiến độ Đạo Pro",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/xd25/",
+   "t": "pro",
+   "pr": [
+    [
+     "Trọn đời",
+     499000
+    ]
+   ],
+   "old": [
+    [
+     "1 năm",
+     299000
+    ],
+    [
+     "Trọn đời",
+     790000
+    ]
+   ],
+   "lic": "xd25"
+  },
+  {
+   "k": "XD-26",
+   "n": "Kho vật tư công trình Đạo Pro",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/xd26/",
+   "t": "cafe",
+   "pr": [
+    [
+     "Trọn đời",
+     50000
+    ]
+   ],
+   "old": [
+    [
+     "1 năm",
+     199000
+    ],
+    [
+     "Trọn đời",
+     490000
+    ]
+   ],
+   "lic": "xd26"
+  },
+  {
+   "k": "XD-12",
+   "n": "Quy trình vận hành tập đoàn ABCD",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/xd12/",
+   "t": "dn",
+   "pr": [],
+   "old": [
+    [
+     "1 năm",
+     299000
+    ],
+    [
+     "Trọn đời",
+     790000
+    ]
+   ],
+   "lic": "xd12"
+  },
+  {
+   "k": "XD-27",
+   "n": "Thanh toán & Công nợ Đạo Pro",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/xd27/",
+   "t": "pro",
+   "pr": [
+    [
+     "Trọn đời",
+     499000
+    ]
+   ],
+   "old": [
+    [
+     "1 năm",
+     299000
+    ],
+    [
+     "Trọn đời",
+     790000
+    ]
+   ],
+   "lic": "xd27"
+  },
+  {
+   "k": "VD-13",
+   "n": "Studio Video Đạo Pro (tiện ích Chrome)",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/vd13/",
+   "t": "cafe",
+   "pr": [
+    [
+     "Trọn đời",
+     50000
+    ]
+   ],
+   "old": [
+    [
+     "1 năm",
+     199000
+    ],
+    [
+     "Trọn đời",
+     490000
+    ]
+   ],
+   "lic": "vd13"
+  },
+  {
+   "k": "TL-20",
+   "n": "Cẩm nang QS Đạo Pro (ebook)",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/tl20/",
+   "t": "cafe",
+   "pr": [
+    [
+     "Trọn đời",
+     50000
+    ]
+   ],
+   "old": [
+    [
+     "Trọn đời",
+     199000
+    ]
+   ],
+   "lic": "tl20"
+  },
+  {
+   "k": "TL-08",
+   "n": "Khóa tự học Làm chủ Claude cho kỹ sư",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/tl08/",
+   "t": "cafe",
+   "pr": [
+    [
+     "Trọn đời",
+     50000
+    ]
+   ],
+   "old": [
+    [
+     "Trọn đời",
+     199000
+    ]
+   ],
+   "lic": "tl08"
+  },
+  {
+   "k": "KH-01",
+   "n": "THIÊN MỆNH · Lá số tử vi & xem tuổi làm nhà",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/kh01/",
+   "t": "cafe",
+   "pr": [
+    [
+     "Trọn đời",
+     50000
+    ]
+   ],
+   "old": [
+    [
+     "Trọn đời",
+     49000
+    ]
+   ],
+   "lic": "kh01"
+  },
+  {
+   "k": "KH-07",
+   "n": "Cờ Tướng Đạo Pro",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/kh07/",
+   "t": "cafe",
+   "pr": [
+    [
+     "Trọn đời",
+     50000
+    ]
+   ],
+   "old": [
+    [
+     "Trọn đời",
+     49000
+    ]
+   ],
+   "lic": "kh07"
+  },
+  {
+   "k": "KD-13",
+   "n": "Đơn thử hệ thống cấp mã tự động",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/",
+   "t": "test",
+   "pr": [
+    [
+     "Đơn thử",
+     2000
+    ]
+   ],
+   "old": null,
+   "lic": "kd13"
+  }
+ ]
+}
