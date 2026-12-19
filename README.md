@@ -15,6 +15,17 @@
 - TL-25 Khóa tự học SketchUp + Claude: https://nnnamgimini5.github.io/dao-pro-apps/tl25/
 - TL-26 Khóa tự học Revit + Claude: https://nnnamgimini5.github.io/dao-pro-apps/tl26/
 
+- KD-14 Gọi món theo bàn: https://nnnamgimini5.github.io/dao-pro-apps/kd14/
+- KD-15 Quản lý nhà nghỉ, khách sạn: https://nnnamgimini5.github.io/dao-pro-apps/kd15/
+- KD-16 Kho IMEI (điện thoại cũ): https://nnnamgimini5.github.io/dao-pro-apps/kd16/
+- KD-17 Bán hàng quán cà phê: https://nnnamgimini5.github.io/dao-pro-apps/kd17/
+- KD-18 Báo Giá Pro: https://nnnamgimini5.github.io/dao-pro-apps/kd18/
+- KD-19 Kho định lượng & Lãi lỗ quán ăn: https://nnnamgimini5.github.io/dao-pro-apps/kd19/
+- KD-20 Data Hub · Báo cáo lợi nhuận cửa hàng: https://nnnamgimini5.github.io/dao-pro-apps/kd20/
+- KD-21 Nhân sự & Hợp đồng lao động: https://nnnamgimini5.github.io/dao-pro-apps/kd21/
+
 Liên hệ Zalo 0946 384 126.
 
 Cập nhật 15/12/2026: thêm XD-12 Quy trình vận hành tập đoàn ABCD; thêm TL-25 Khóa SketchUp + Claude và TL-26 Khóa Revit + Claude.
+
+Cập nhật 19/12/2026: thêm 8 app bán hàng KD-14 đến KD-21 (bản dùng thử, chạy trên Google Sheets khi cài).
