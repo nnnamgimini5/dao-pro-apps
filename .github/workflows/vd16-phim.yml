@@ -1,0 +1,41 @@
+name: VD-16 cập nhật phim
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      che_do:
+        description: 'day-du hoặc thu'
+        default: 'day-du'
+permissions:
+  contents: write
+concurrency:
+  group: vd16-phim
+  cancel-in-progress: false
+jobs:
+  cap-nhat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -U yt-dlp
+      - name: Lấy phim
+        run: python vd16/robot/phim.py --ra vd16/du-lieu "${{ inputs.che_do || 'day-du' }}"
+      - name: Báo cáo
+        if: always()
+        run: cat vd16/du-lieu/bao-cao.txt || true
+      - name: Đẩy dữ liệu lên gh-pages
+        run: |
+          git config user.name "Teo robot VD-16"
+          git config user.email "nnnamgimini5@users.noreply.github.com"
+          git add vd16/du-lieu
+          if git diff --cached --quiet; then echo "Không có gì mới"; exit 0; fi
+          git commit -m "VD-16: cập nhật phim $(date -u +%Y-%m-%d_%H%M)"
+          for i in 1 2 3; do git pull --rebase origin gh-pages && git push origin HEAD:gh-pages && exit 0; sleep 5; done
+          exit 1
