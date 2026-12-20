@@ -24,8 +24,14 @@
 - KD-20 Data Hub · Báo cáo lợi nhuận cửa hàng: https://nnnamgimini5.github.io/dao-pro-apps/kd20/
 - KD-21 Nhân sự & Hợp đồng lao động: https://nnnamgimini5.github.io/dao-pro-apps/kd21/
 
+- VD-16 Phim Tổng Tài (miễn phí): https://nnnamgimini5.github.io/dao-pro-apps/vd16/
+- VD-17 Phim Xuyên Không (miễn phí): https://nnnamgimini5.github.io/dao-pro-apps/vd17/
+- VD-18 Phim Trọng Sinh (miễn phí): https://nnnamgimini5.github.io/dao-pro-apps/vd18/
+
 Liên hệ Zalo 0946 384 126.
 
 Cập nhật 15/12/2026: thêm XD-12 Quy trình vận hành tập đoàn ABCD; thêm TL-25 Khóa SketchUp + Claude và TL-26 Khóa Revit + Claude.
 
 Cập nhật 19/12/2026: thêm 8 app bán hàng KD-14 đến KD-21 (bản dùng thử, chạy trên Google Sheets khi cài).
+
+Cập nhật 20/12/2026: thêm 3 app xem phim trọn bộ YouTube VD-16, VD-17, VD-18. Danh sách phim do robot GitHub Actions (vd16/robot, .github/workflows/vd16-phim.yml) cập nhật mỗi 6 giờ vào vd16/du-lieu trên nhánh gh-pages; khi đẩy gh-pages nhớ kéo bản mới trước.

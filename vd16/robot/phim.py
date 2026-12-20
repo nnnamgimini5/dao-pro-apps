@@ -179,6 +179,8 @@ def expand(ydl, pid):
 
 
 def ok_title(t, bad, k=''):
+    if 'truyện' in (t or '').lower():
+        return False
     tn = norm(t)
     if any(has_word(tn, b) for b in bad):
         return False
