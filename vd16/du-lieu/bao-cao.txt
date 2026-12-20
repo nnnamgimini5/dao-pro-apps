@@ -1,33 +1,27 @@
-VD-16 · Báo cáo lấy phim 2026-12-20T14:45:40Z
-Tổng phim: 59
+VD-16 · Báo cáo lấy phim 2026-12-20T14:55:58Z
+Tổng phim: 254
 
-Tổng tài, hào môn (9 phim): TV360 Phim ✓ ×2; Trại Phim ✓ ×1; iQIYI Phim Thuyết Minh - Get the iQIYI APP ✓ ×1; MangoTV Vietnam ✓ ×1; Phim Hay ® ✓ ×1; Huace Croton TV Vietnam ✓ ×1; iQIYI Vietnam - Get the iQIYI APP ✓ ×1; Cún Xinh TV ×1
-Xuyên không (15 phim): CCAP Phim Hay ✓ ×1; KỊCH HIỆN ĐẠI ✓ ×1; MangoTV Vietnam ✓ ×1; iQIYI Phim Thuyết Minh - Get the iQIYI APP ✓ ×1; Mọt Phim Cổ Trang ×2; Sang Sến ×2; Tiểu Ni Review và Mầm Review ×1; Vua Mèo Phim Ngắn ×1
-Trọng sinh, báo thù (4 phim): iQIYI Vietnam - Get the iQIYI APP ✓ ×3; Vua Mèo Phim Ngắn ×1
-Cổ trang, cung đấu (14 phim): WeTV Vietnam - Get the WeTV APP ✓ ×5; CCAP Phim Hay ✓ ×1; MangoTV Vietnam ✓ ×1; iQIYI Vietnam - Get the iQIYI APP ✓ ×1; Tiểu Ni Review và Mầm Review ×1; Vua Mèo Phim Ngắn ×1; của SUMALEE RATNAGAE và 7 người khác ×1; Mọt Phim Cổ Trang ×1
-Tiên hiệp, huyền huyễn (1 phim): iQIYI Vietnam - Get the iQIYI APP ✓ ×1
-Ngôn tình hiện đại (10 phim): iQIYI Vietnam - Get the iQIYI APP ✓ ×3; MangoTV Vietnam ✓ ×2; TV360 Phim ✓ ×2; Trại Phim ✓ ×1; iQIYI Phim Thuyết Minh - Get the iQIYI APP ✓ ×1; Sang Sến ×1
-Ngược tâm (2 phim): WeTV Vietnam - Get the WeTV APP ✓ ×1; iQIYI Vietnam - Get the iQIYI APP ✓ ×1
-Chiến thần, ở rể (0 phim): 
-Thần y, thần đồng (4 phim): iQIYI Vietnam - Get the iQIYI APP ✓ ×1; Tiểu Ni Review và Mầm Review ×1; Cún Xinh TV ×1; Mọt Phim Cổ Trang ×1
-Hệ thống, game, tu tiên (4 phim): iQIYI Vietnam - Get the iQIYI APP ✓ ×2; Mọt Phim Cổ Trang ×1; Xuyên Không Tam Quốc ×1
-Mạt thế, zombie (1 phim): Biển Truyện Mạt Thế ×1
-Hài hước, gia đình (8 phim): WeTV Vietnam - Get the WeTV APP ✓ ×4; iQIYI Vietnam - Get the iQIYI APP ✓ ×1; Tiểu Ni Review và Mầm Review ×1; Mọt Phim Cổ Trang ×1; Biển Truyện Mạt Thế ×1
-Học đường, thanh xuân (5 phim): iQIYI Vietnam - Get the iQIYI APP ✓ ×5
-Hành động, võ thuật, kiếm hiệp (5 phim): iQIYI Vietnam - Get the iQIYI APP ✓ ×3; WeTV Vietnam - Get the WeTV APP ✓ ×1; IG Film ×1
-Trinh thám, hình sự (7 phim): iQIYI Vietnam - Get the iQIYI APP ✓ ×7
-Kinh dị, linh dị (6 phim): iQIYI Vietnam - Get the iQIYI APP ✓ ×5; Fresh Vietnam  ×1
-Phim ngắn dọc (2 phim): iQIYI Vietnam - Get the iQIYI APP ✓ ×1; Fresh Vietnam  ×1
-Phim Việt (1 phim): iQIYI Vietnam - Get the iQIYI APP ✓ ×1
-Phim Trung Quốc dài tập (40 phim): iQIYI Vietnam - Get the iQIYI APP ✓ ×23; WeTV Vietnam - Get the WeTV APP ✓ ×13; TV360 Phim ✓ ×2; của SUMALEE RATNAGAE và 7 người khác ×1; IG Film ×1
-Phim Hàn (2 phim): Sang Sến ×2
-Phim Thái (0 phim): 
-Hoạt hình, anime (1 phim): Xuyên Không Tam Quốc ×1
-Thuyết minh, lồng tiếng Việt (32 phim): iQIYI Vietnam - Get the iQIYI APP ✓ ×19; MangoTV Vietnam ✓ ×2; TV360 Phim ✓ ×2; Trại Phim ✓ ×1; iQIYI Phim Thuyết Minh - Get the iQIYI APP ✓ ×1; WeTV Vietnam - Get the WeTV APP ✓ ×1; Sang Sến ×2; của SUMALEE RATNAGAE và 7 người khác ×1
+Tổng tài, hào môn (97 phim): Huace Croton TV Vietnam ✓ ×4; MangoTV Vietnam ✓ ×4; iQIYI Phim Thuyết Minh ✓ ×3; Phim Hay ® ✓ ×3; YOUKU Vietnam ✓ ×2; TV360 Phim ✓ ×2; iQIYI Vietnam ✓ ×2; Yêu Là Dính Drama ✓ ×1
+Xuyên không (90 phim): Phim4U ✓ ×6; Bình Luận Phim ✓ ×2; MangoTV Vietnam ✓ ×2; iQIYI Phim Thuyết Minh ✓ ×2; THVL Giải Trí ✓ ×2; Vũ trụ phim ✓ ×1; NetTV Official ✓ ×1; Yêu Là Dính Drama ✓ ×1
+Trọng sinh, báo thù (91 phim): YOUKU Vietnam ✓ ×5; iQIYI Movie Vietnam ✓ ×4; Yêu Là Dính Drama ✓ ×3; Kem Xôi TV - Viettel Media ✓ ×3; iQIYI Vietnam ✓ ×3; KK Studio - Phim Điện Ảnh ✓ ×2; SCTV Phim Việt Độc Quyền ✓ ×2; Hoa Thành Film - Chinese Drama VN ✓ ×2
 
 Nhật ký:
 Kênh WeTV Vietnam UCH-_NjZ3ojREOwBZt-3pYLA 340 danh sách phát
 Kênh iQIYI Vietnam UCcgBweYEv_Wc_fFoQwoS7_g 400 danh sách phát
-Tab tong-tai tìm thấy 38
-Tab xuyen-khong tìm thấy 39
-Tổng ứng viên 237 chọn 63
+Kênh YOUKU Vietnam UCGL4rIvKrANb0_t0G-2hY0A 400 danh sách phát
+Kênh Mango TV Vietnam UCYVRDZy1Jg_twiJJ2jjnYKg 203 danh sách phát
+  ! không đọc được kênh https://www.youtube.com/@VTVGiaiTri ERROR: [youtube:tab] @VTVGiaiTri: This channel does not have a playlists tab
+Kênh THVL Giải Trí UCruaM4824Rr_ry7fsD5Jwag 165 danh sách phát
+  ! không đọc được kênh https://www.youtube.com/@HTVEntertainment ERROR: [youtube:tab] @HTVEntertainment/playlists: Unable to download API page: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
+Kênh KBS WORLD TV UC5BMQOsAB8hKUyHu9KI6yig 400 danh sách phát
+Kênh GMMTV UC8BzJM6_VbZTdiNLD4R1jxQ 400 danh sách phát
+Kênh Ch3Thailand UC48h7Dst_hX82HxOf3xJw_w 400 danh sách phát
+Kênh Muse Việt Nam UCcl68wy9AS1ttPyRVs9mh5w 0 danh sách phát
+Kênh POPS Anime UCkgdDBHO7zl3tWIjldQeK7g 45 danh sách phát
+Kênh Ani-One Asia UC0wNSTMWIL3qaorLx0jie6A 26 danh sách phát
+Kênh TV360 Phim UCsgxmB2axV2hDvhYTFDrgbw 46 danh sách phát
+  ! không đọc được kênh https://www.youtube.com/@HuaceCrotonTVVietnam ERROR: [youtube:tab] @HuaceCrotonTVVietnam/playlists: Unable to download API page: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
+Tab tong-tai tìm thấy 263
+Tab xuyen-khong tìm thấy 269
+Tab trong-sinh tìm thấy 257
+Tổng ứng viên 361 chọn 254
