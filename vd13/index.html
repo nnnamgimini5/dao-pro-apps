@@ -90,5 +90,5 @@ footer{text-align:center;color:var(--mu);font-size:14px;margin-top:28px}
 (function(){var m=location.hash.match(/kh=([A-Za-z0-9_.-]+)/);if(!m)return;var c=document.getElementById('kcard'),t=document.getElementById('kcode');t.value=m[1];c.hidden=false;
 document.getElementById('kcopy').onclick=function(){t.select();(navigator.clipboard?navigator.clipboard.writeText(m[1]):Promise.reject()).then(function(){document.getElementById('kcopy').textContent='✅ Đã chép mã'}).catch(function(){document.execCommand('copy')})};})();
 </script>
-</body>
+<script src="../admin.js" defer></script></body>
 </html>
