@@ -183,7 +183,7 @@ def ok_title(t, bad, k=''):
     if any(has_word(tn, b) for b in bad):
         return False
     kn = norm(k)
-    return not any(has_word(kn, b) for b in ('review', 'truyen', 'audio', 'reaction', 'tom tat', 'podcast', 'radio'))
+    return not any(has_word(kn, b) for b in ('review', 'truyen', 'audio', 'reaction', 'tom tat', 'podcast', 'radio', 'binh luan', 'link kenh', 'ke chuyen', 'reup', 'reupload'))
 
 
 def clean_k(k):
