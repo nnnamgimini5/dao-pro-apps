@@ -1,5 +1,5 @@
-/* Service worker Đạo Pro: mở được khi mất mạng, tự cập nhật bản mới */
-const CACHE='dp-kh13-20261220a-ad';
+/* Service worker Nguyên Đạo Apps: mở được khi mất mạng, tự cập nhật bản mới */
+const CACHE='dp-kh13-20261220b';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('dp-kh13-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
