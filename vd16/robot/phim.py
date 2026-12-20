@@ -178,9 +178,17 @@ def expand(ydl, pid):
     return info, eps
 
 
-def ok_title(t, bad):
+def ok_title(t, bad, k=''):
     tn = norm(t)
-    return not any(has_word(tn, b) for b in bad)
+    if any(has_word(tn, b) for b in bad):
+        return False
+    kn = norm(k)
+    return not any(has_word(kn, b) for b in ('review', 'truyen', 'audio', 'reaction', 'tom tat', 'podcast', 'radio'))
+
+
+def clean_k(k):
+    k = re.sub(r'\s*[-–|]\s*Get the .*?APP\s*$', '', k or '', flags=re.I).strip()
+    return '' if k.lower().startswith('của ') else k
 
 
 def main():
@@ -241,7 +249,7 @@ def main():
                 res = search(q, sp)
                 got += len(res)
                 for it in res:
-                    if not ok_title(it['t'], bad):
+                    if not ok_title(it['t'], bad, it.get('k')):
                         continue
                     if it['kind'] == 'pl' and 0 < it['n'] < MIN_EP:
                         continue
@@ -312,7 +320,10 @@ def main():
         md = meta.get('md') or ''
         upd = max(rec.get('changed', today), (md[:4] + '-' + md[4:6] + '-' + md[6:8]) if len(md) == 8 else '')
         json.dump({'id': iid, 'e': eps}, open(tap_path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-        films.append({'id': iid, 't': meta.get('t') or it['t'], 'k': meta.get('k') or it.get('k') or '', 'kid': meta.get('kid') or it.get('kid') or '',
+        kname = clean_k(meta.get('k')) or clean_k(it.get('k'))
+        if not ok_title(meta.get('t') or it['t'], bad, kname):
+            continue
+        films.append({'id': iid, 't': meta.get('t') or it['t'], 'k': kname, 'kid': meta.get('kid') or it.get('kid') or '',
                       'ok': 1 if (it.get('ok') or meta.get('kid') in official) else 0, 'n': n, 'th': th, 'v': views, 'dur': dur,
                       'u': upd, 'f': rec['first'], 'tl': sorted(tab_of[iid]), 'pl': 1 if it['kind'] == 'pl' else 0})
 
