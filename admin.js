@@ -118,7 +118,10 @@ function start(){
   if(show)ls(HIDE+'_'+CODE,null);
   /* Trang không có module bản quyền (trang chủ, app miễn phí): tự lưu mã quản trị khi mở link quản trị */
   var p=h?verify(h[1]).then(function(r){if(r){ls('dp_lic_all',r.code);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}return r||(saved?verify(saved):null)}):(saved?verify(saved):Promise.resolve(null));
-  p.then(function(r){if(!r)return;if(ls(HIDE+'_'+CODE)==='1')return;
+  p.then(function(r){if(!r)return;
+    /* Trang đã đóng với khách (ví dụ địa chỉ XD-12 cũ): quản trị thì tự chuyển sang địa chỉ đang chạy */
+    var go=document.querySelector('meta[name="dp-admin-go"]');if(go&&go.content){location.replace(go.content);return}
+    if(ls(HIDE+'_'+CODE)==='1')return;
     if(document.body)pill();else document.addEventListener('DOMContentLoaded',pill)});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
