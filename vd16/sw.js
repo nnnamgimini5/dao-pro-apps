@@ -1,4 +1,4 @@
-const V='vd16-1.0.1';
+const V='vd16-1.1.0';
 const PRE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','phim-goc.json','../cafe-qr.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(PRE.map(u=>c.add(u).catch(()=>{})))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('vd16-')&&!k.startsWith(V)&&k!=='vd16-img').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
