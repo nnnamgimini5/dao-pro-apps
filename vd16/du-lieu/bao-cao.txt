@@ -1,9 +1,9 @@
-VD-16 · Báo cáo lấy phim 2026-12-20T14:55:58Z
-Tổng phim: 254
+VD-16 · Báo cáo lấy phim 2026-12-20T15:20:10Z
+Tổng phim: 255
 
-Tổng tài, hào môn (97 phim): Huace Croton TV Vietnam ✓ ×4; MangoTV Vietnam ✓ ×4; iQIYI Phim Thuyết Minh ✓ ×3; Phim Hay ® ✓ ×3; YOUKU Vietnam ✓ ×2; TV360 Phim ✓ ×2; iQIYI Vietnam ✓ ×2; Yêu Là Dính Drama ✓ ×1
-Xuyên không (90 phim): Phim4U ✓ ×6; Bình Luận Phim ✓ ×2; MangoTV Vietnam ✓ ×2; iQIYI Phim Thuyết Minh ✓ ×2; THVL Giải Trí ✓ ×2; Vũ trụ phim ✓ ×1; NetTV Official ✓ ×1; Yêu Là Dính Drama ✓ ×1
-Trọng sinh, báo thù (91 phim): YOUKU Vietnam ✓ ×5; iQIYI Movie Vietnam ✓ ×4; Yêu Là Dính Drama ✓ ×3; Kem Xôi TV - Viettel Media ✓ ×3; iQIYI Vietnam ✓ ×3; KK Studio - Phim Điện Ảnh ✓ ×2; SCTV Phim Việt Độc Quyền ✓ ×2; Hoa Thành Film - Chinese Drama VN ✓ ×2
+Tổng tài, hào môn (99 phim): Huace Croton TV Vietnam ✓ ×5; MangoTV Vietnam ✓ ×4; iQIYI Phim Thuyết Minh ✓ ×3; Phim Hay ® ✓ ×3; YOUKU Vietnam ✓ ×2; M-FILM ✓ ×2; TV360 Phim ✓ ×2; iQIYI Vietnam ✓ ×2
+Xuyên không (90 phim): Phim4U ✓ ×5; MangoTV Vietnam ✓ ×2; iQIYI Phim Thuyết Minh ✓ ×2; THVL Giải Trí ✓ ×2; CCAP Phim Hay ✓ ×1; Yêu Là Dính Drama ✓ ×1; Tiểu Kê Vietsub ✓ ×1; YOUKU Vietnam ✓ ×1
+Trọng sinh, báo thù (91 phim): SCTV Phim Việt Độc Quyền ✓ ×5; YOUKU Vietnam ✓ ×5; iQIYI Movie Vietnam ✓ ×3; Kem Xôi TV - Viettel Media ✓ ×3; iQIYI Vietnam ✓ ×3; Yêu Là Dính Drama ✓ ×2; KK Studio - Phim Điện Ảnh ✓ ×2; Huace Croton TV Vietnam ✓ ×2
 
 Nhật ký:
 Kênh WeTV Vietnam UCH-_NjZ3ojREOwBZt-3pYLA 340 danh sách phát
@@ -21,7 +21,7 @@ Kênh POPS Anime UCkgdDBHO7zl3tWIjldQeK7g 45 danh sách phát
 Kênh Ani-One Asia UC0wNSTMWIL3qaorLx0jie6A 26 danh sách phát
 Kênh TV360 Phim UCsgxmB2axV2hDvhYTFDrgbw 46 danh sách phát
   ! không đọc được kênh https://www.youtube.com/@HuaceCrotonTVVietnam ERROR: [youtube:tab] @HuaceCrotonTVVietnam/playlists: Unable to download API page: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
-Tab tong-tai tìm thấy 263
-Tab xuyen-khong tìm thấy 269
-Tab trong-sinh tìm thấy 257
-Tổng ứng viên 361 chọn 254
+Tab tong-tai tìm thấy 252
+Tab xuyen-khong tìm thấy 274
+Tab trong-sinh tìm thấy 260
+Tổng ứng viên 370 chọn 255
