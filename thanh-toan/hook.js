@@ -2,6 +2,9 @@
 (function () {
   'use strict';
   var PAY = 'thanh-toan/';
+  /* Link kích hoạt gửi về trang chủ (#kh=mã) thì chuyển sang đúng app ghi trong mã */
+  var kh = location.hash.match(/kh=([A-Za-z0-9_-]{20,})\.([A-Za-z0-9_-]{40,})/);
+  if (kh) { try { var b = kh[1].replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '='; var pl = JSON.parse(decodeURIComponent(escape(atob(b)))); if (pl && /^[a-z]{2}\d{2}$/.test(pl.a)) { location.replace(pl.a + '/#kh=' + kh[1] + '.' + kh[2]); return; } } catch (x) {} }
   var m = location.hash.match(/mua=([A-Za-z]{2}-\d{2})/);
   if (m) { location.replace(PAY + '#app-' + m[1].toUpperCase()); return; }
   document.addEventListener('click', function (e) {
