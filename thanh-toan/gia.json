@@ -1,5 +1,5 @@
 {
- "v": "2026-12-17",
+ "v": "2026-12-20",
  "tiers": {
   "cafe": "Mời cà phê",
   "pro": "Chuyên nghiệp",
@@ -411,22 +411,35 @@
   },
   {
    "k": "KH-07",
-   "n": "Cờ Tướng Đạo Pro",
+   "n": "Cờ Tướng · Kỳ Vương",
    "u": "https://nnnamgimini5.github.io/dao-pro-apps/kh07/",
-   "t": "cafe",
+   "t": "pro",
    "pr": [
     [
-     "Trọn đời",
-     50000
+     "Trọn đời · bản Kỳ Vương",
+     300000
     ]
    ],
    "old": [
     [
      "Trọn đời",
-     49000
+     50000
     ]
    ],
    "lic": "kh07"
+  },
+  {
+   "k": "KH-13",
+   "n": "Cờ Tướng Úp · Kỳ Vương",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/kh13/",
+   "t": "pro",
+   "pr": [
+    [
+     "Trọn đời",
+     300000
+    ]
+   ],
+   "lic": "kh13"
   },
   {
    "k": "KD-13",
