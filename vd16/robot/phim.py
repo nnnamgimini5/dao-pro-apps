@@ -178,6 +178,29 @@ def expand(ydl, pid):
     return info, eps
 
 
+VN_RE = re.compile(r'[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹàáèéìíòóùúý]', re.I)
+ENG_RE = re.compile(r'eng\s*sub|english\s*sub', re.I)
+
+
+def clean_eps(eps):
+    # Bỏ đoạn nhạc phim, hậu trường, trailer lẫn trong danh sách tập (ngắn hơn 40% tập thường)
+    d = sorted(e[2] for e in eps if e[2])
+    if not d:
+        return eps
+    med = d[len(d) // 2]
+    if med < 600:
+        return eps
+    return [e for e in eps if not (e[2] and e[2] < 0.4 * med)]
+
+
+def vn_ok(eps):
+    # Ít nhất nửa số tập có tên tiếng Việt và không phải bản phụ đề tiếng Anh
+    if not eps:
+        return False
+    good = sum(1 for e in eps if VN_RE.search(e[1]) and not ENG_RE.search(e[1]))
+    return good * 2 >= len(eps)
+
+
 def ok_title(t, bad, k=''):
     if 'truyện' in (t or '').lower():
         return False
@@ -290,7 +313,7 @@ def main():
         tap_path = os.path.join(out, 'tap', re.sub(r'[^A-Za-z0-9_-]', '_', iid) + '.json')
         try:
             if it['kind'] == 'pl':
-                fresh = rec.get('n') == it.get('n') and rec.get('checked', '') >= (now - timedelta(days=3)).strftime('%Y-%m-%d') \
+                fresh = rec.get('raw', rec.get('n')) == it.get('n') and rec.get('checked', '') >= (now - timedelta(days=3)).strftime('%Y-%m-%d') \
                     and os.path.exists(tap_path)
                 if fresh:
                     eps = json.load(open(tap_path, encoding='utf-8'))['e']
@@ -300,13 +323,20 @@ def main():
                     meta = {'k': info.get('channel') or info.get('uploader') or it.get('k'), 'kid': info.get('channel_id') or it.get('kid'),
                             'md': info.get('modified_date') or '', 't': info.get('title') or it['t']}
                     rec['checked'] = today
+                    rec['raw'] = len(eps)
                     time.sleep(0.6)
+                eps = clean_eps(eps)
+                if not vn_ok(eps):
+                    log('  - bỏ phim không có tiếng Việt:', (meta.get('t') or it['t'])[:70])
+                    continue
                 if len(eps) < MIN_EP:
                     continue
                 th = eps[0][0]
                 views = sum(e[3] for e in eps)
                 dur = sum(e[2] for e in eps)
             else:
+                if not VN_RE.search(it['t']) or ENG_RE.search(it['t']):
+                    continue
                 eps = [[it['id'], it['t'], it.get('dur', 0), it.get('v', 0)]]
                 meta = {'k': it.get('k'), 'kid': it.get('kid'), 'md': '', 't': it['t']}
                 th = it['id']
