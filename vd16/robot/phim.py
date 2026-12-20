@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
 SP_PLAYLIST = 'EgIQAw%3D%3D'          # bộ lọc: danh sách phát
 SP_LONG_VIDEO = 'EgQQARgC'            # bộ lọc: video, dài trên 20 phút
-MAX_PER_TAB = 30
+MAX_PER_TAB = 90
 MIN_EP = 2
 LOG = []
 
@@ -203,7 +203,7 @@ def main():
     state = json.load(open(st_path, encoding='utf-8')) if os.path.exists(st_path) else {}
     now = datetime.now(timezone.utc)
     today = now.strftime('%Y-%m-%d')
-    tabs = cfg['the_loai']
+    tabs = [t for t in cfg['the_loai'] if t.get('bat', True)]
     bad = cfg.get('loai_bo', [])
     quick = a.che_do == 'thu'
 
@@ -238,7 +238,7 @@ def main():
                     'n': int(e.get('playlist_count') or 0), 'ok': True}
             tn = norm(t)
             hit = [tb['id'] for tb in tabs if any(has_word(tn, w) for w in tb['tu'])]
-            for tid in (hit or []) + ch.get('mac_dinh', []):
+            for tid in hit:
                 add(item, tid)
 
     # 2. Tìm theo thể loại
@@ -252,6 +252,9 @@ def main():
                     if not ok_title(it['t'], bad, it.get('k')):
                         continue
                     if it['kind'] == 'pl' and 0 < it['n'] < MIN_EP:
+                        continue
+                    tn = norm(it['t'])
+                    if not any(has_word(tn, w) for w in tb['tu']):
                         continue
                     add(it, tb['id'])
                 time.sleep(1.2)
@@ -327,7 +330,7 @@ def main():
                       'ok': 1 if (it.get('ok') or meta.get('kid') in official) else 0, 'n': n, 'th': th, 'v': views, 'dur': dur,
                       'u': upd, 'f': rec['first'], 'tl': sorted(tab_of[iid]), 'pl': 1 if it['kind'] == 'pl' else 0})
 
-    if len(films) < (5 if quick else 60):
+    if len(films) < (5 if quick else 30):
         log('!! Quá ít phim (%d), giữ dữ liệu cũ' % len(films))
         open(os.path.join(out, 'bao-cao.txt'), 'w', encoding='utf-8').write('\n'.join(LOG))
         return 1

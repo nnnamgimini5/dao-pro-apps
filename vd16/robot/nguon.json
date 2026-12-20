@@ -1,12 +1,17 @@
 {
- "ghi_chu": "Nguồn phim VD-16. Robot GitHub đọc file này mỗi 6 giờ. kenh_uu_tien: kênh chính thức/có bản quyền, luôn được ưu tiên và gắn nhãn Chính thức. the_loai: mỗi tab có câu tìm (tim) và từ khóa (tu) để xếp phim vào tab.",
+ "ghi_chu": "Nguồn phim app VD-16 Tổng tài, VD-17 Xuyên không, VD-18 Trọng sinh. Robot GitHub đọc file này mỗi 6 giờ. the_loai có bat=true mới được lấy; phim chỉ vào tab khi tên phim có từ khóa (tu). kenh_uu_tien: kênh chính thức, gắn nhãn Chính thức.",
  "the_loai": [
   {
    "id": "tong-tai",
    "ten": "Tổng tài, hào môn",
    "tim": [
     "phim tổng tài trọn bộ thuyết minh",
-    "phim ngắn tổng tài trọn bộ"
+    "phim ngắn tổng tài trọn bộ",
+    "phim tổng tài hào môn lồng tiếng trọn bộ",
+    "phim bá đạo tổng tài trọn bộ",
+    "phim thiên kim hào môn trọn bộ",
+    "phim tổng tài vietsub trọn bộ",
+    "phim ngắn tổng tài lồng tiếng"
    ],
    "tu": [
     "tổng tài",
@@ -16,37 +21,63 @@
     "thiếu gia",
     "thiên kim",
     "tỷ phú",
-    "giám đốc"
-   ]
+    "tổng giám đốc",
+    "giám đốc",
+    "vợ hợp đồng",
+    "hôn nhân hợp đồng",
+    "boss",
+    "cô vợ"
+   ],
+   "bat": true
   },
   {
    "id": "xuyen-khong",
    "ten": "Xuyên không",
    "tim": [
     "phim xuyên không trọn bộ thuyết minh",
-    "phim ngắn xuyên không trọn bộ"
+    "phim ngắn xuyên không trọn bộ",
+    "phim cổ trang xuyên không trọn bộ",
+    "phim xuyên không lồng tiếng trọn bộ",
+    "phim xuyên không vietsub trọn bộ",
+    "phim xuyên thư trọn bộ",
+    "phim ngắn xuyên không lồng tiếng"
    ],
    "tu": [
     "xuyên không",
     "xuyên việt",
     "xuyên thư",
-    "xuyên về"
-   ]
+    "xuyên về",
+    "xuyên sách",
+    "xuyên vào",
+    "xuyên đến",
+    "du hành thời gian"
+   ],
+   "bat": true
   },
   {
    "id": "trong-sinh",
    "ten": "Trọng sinh, báo thù",
    "tim": [
-    "phim trọng sinh báo thù trọn bộ",
-    "phim ngắn trọng sinh trọn bộ thuyết minh"
+    "phim trọng sinh trọn bộ thuyết minh",
+    "phim ngắn trọng sinh báo thù trọn bộ",
+    "phim báo thù trọn bộ lồng tiếng",
+    "phim trọng sinh vietsub trọn bộ",
+    "phim phục thù trọn bộ thuyết minh",
+    "phim sống lại báo thù trọn bộ",
+    "phim ngắn trọng sinh lồng tiếng"
    ],
    "tu": [
     "trọng sinh",
     "báo thù",
     "phục thù",
     "sống lại",
-    "trả thù"
-   ]
+    "trả thù",
+    "tái sinh",
+    "hồi sinh",
+    "kiếp trước",
+    "sống lại một đời"
+   ],
+   "bat": true
   },
   {
    "id": "co-trang",
@@ -65,7 +96,8 @@
     "hậu cung",
     "công chúa",
     "vương gia"
-   ]
+   ],
+   "bat": false
   },
   {
    "id": "tien-hiep",
@@ -82,7 +114,8 @@
     "thượng thần",
     "yêu tộc",
     "ma tôn"
-   ]
+   ],
+   "bat": false
   },
   {
    "id": "ngon-tinh",
@@ -98,7 +131,8 @@
     "kết hôn",
     "yêu em",
     "người yêu"
-   ]
+   ],
+   "bat": false
   },
   {
    "id": "nguoc-tam",
@@ -111,7 +145,8 @@
     "ngược tâm",
     "ngược luyến",
     "ngược"
-   ]
+   ],
+   "bat": false
   },
   {
    "id": "chien-than",
@@ -127,7 +162,8 @@
     "long vương",
     "thần long",
     "rể quý"
-   ]
+   ],
+   "bat": false
   },
   {
    "id": "than-y",
@@ -142,7 +178,8 @@
     "y thuật",
     "thiên tài",
     "bác sĩ"
-   ]
+   ],
+   "bat": false
   },
   {
    "id": "he-thong",
@@ -159,7 +196,8 @@
     "trò chơi",
     "đấu la",
     "đấu phá"
-   ]
+   ],
+   "bat": false
   },
   {
    "id": "mat-the",
@@ -174,7 +212,8 @@
     "thây ma",
     "tận thế",
     "xác sống"
-   ]
+   ],
+   "bat": false
   },
   {
    "id": "hai-huoc",
@@ -188,7 +227,8 @@
     "gia đình",
     "vui nhộn",
     "cười"
-   ]
+   ],
+   "bat": false
   },
   {
    "id": "hoc-duong",
@@ -204,7 +244,8 @@
     "học sinh",
     "trường học",
     "sinh viên"
-   ]
+   ],
+   "bat": false
   },
   {
    "id": "hanh-dong",
@@ -222,7 +263,8 @@
     "kim dung",
     "cao thủ",
     "võ hiệp"
-   ]
+   ],
+   "bat": false
   },
   {
    "id": "trinh-tham",
@@ -239,7 +281,8 @@
     "điều tra",
     "vụ án",
     "thám tử"
-   ]
+   ],
+   "bat": false
   },
   {
    "id": "kinh-di",
@@ -255,7 +298,8 @@
     "quỷ",
     "hồn ma",
     "trừ tà"
-   ]
+   ],
+   "bat": false
   },
   {
    "id": "phim-ngan",
@@ -268,7 +312,8 @@
     "phim ngắn",
     "short drama",
     "phim dọc"
-   ]
+   ],
+   "bat": false
   },
   {
    "id": "phim-viet",
@@ -283,7 +328,8 @@
     "vtv",
     "thvl",
     "htv"
-   ]
+   ],
+   "bat": false
   },
   {
    "id": "phim-trung",
@@ -296,7 +342,8 @@
     "trung quốc",
     "hoa ngữ",
     "phim trung"
-   ]
+   ],
+   "bat": false
   },
   {
    "id": "phim-han",
@@ -310,7 +357,8 @@
     "phim hàn",
     "kdrama",
     "k-drama"
-   ]
+   ],
+   "bat": false
   },
   {
    "id": "phim-thai",
@@ -323,7 +371,8 @@
     "thái lan",
     "phim thái",
     "lakorn"
-   ]
+   ],
+   "bat": false
   },
   {
    "id": "hoat-hinh",
@@ -337,7 +386,8 @@
     "anime",
     "hoạt họa",
     "3d"
-   ]
+   ],
+   "bat": false
   },
   {
    "id": "thuyet-minh",
@@ -349,7 +399,8 @@
    "tu": [
     "thuyết minh",
     "lồng tiếng"
-   ]
+   ],
+   "bat": false
   }
  ],
  "kenh_uu_tien": [
