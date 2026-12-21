@@ -76,7 +76,7 @@ ol{padding-left:20px;font-size:13.5px;line-height:1.6;color:#dbe8f8}
 
 <script>
 'use strict';
-var REPO='nnnamgimini5/dao-pro-apps',FILE='trang-thai.json',API='https://api.github.com/repos/'+REPO+'/contents/'+FILE;
+var REPO='nnnamgimini5/dao-pro-apps',FILE='trang-thai.json',BR='gh-pages',API='https://api.github.com/repos/'+REPO+'/contents/'+FILE;
 var APPS=[["trang-chu", "", "Trang chủ Nguyên Đạo Apps"], ["kd14", "KD-14", "Gọi món theo bàn"], ["kd15", "KD-15", "Quản lý nhà nghỉ, khách sạn"], ["kd16", "KD-16", "Kho IMEI"], ["kd17", "KD-17", "Bán hàng Cà phê"], ["kd18", "KD-18", "Báo Giá Pro"], ["kd19", "KD-19", "Kho định lượng & Lãi lỗ"], ["kd20", "KD-20", "Data Hub · Báo cáo lợi nhuận cửa hàng"], ["kd21", "KD-21", "Nhân sự & Hợp đồng"], ["kh01", "KH-01", "THIÊN MỆNH · Lá số tử vi & xem tuổi làm nhà"], ["kh07", "KH-07", "Cờ Tướng · Kỳ Vương"], ["kh13", "KH-13", "Cờ Tướng Úp · Kỳ Vương"], ["khoa", "", "Trang khóa tự học"], ["thanh-toan", "", "Trang thanh toán"], ["tl08", "TL-08", "Khóa tự học Làm chủ Claude cho kỹ sư"], ["tl12", "TL-12", "Bộ giáo viên AI GV.AI"], ["tl12a10", "TL-12", "GV.AI Tiếng Anh 10"], ["tl12a8", "TL-12", "GV.AI Tiếng Anh 8"], ["tl12t10", "TL-12", "GV.AI Toán 10"], ["tl12t8", "TL-12", "GV.AI Toán 8"], ["tl20", "TL-20", "Cẩm nang QS (ebook)"], ["tl25", "TL-25", "Khóa tự học SketchUp + Claude"], ["tl26", "TL-26", "Khóa tự học Revit + Claude"], ["vd13", "VD-13", "Studio Video (tiện ích Chrome)"], ["vd14", "VD-14", "Studio Video (bản cũ)"], ["vd16", "VD-16", "Phim Tổng Tài"], ["vd17", "VD-17", "Phim Xuyên Không"], ["vd18", "VD-18", "Phim Trọng Sinh"], ["xd12", "XD-12", "Quy trình vận hành tập đoàn ABCD"], ["xd12-947b78", "XD-12", "Quy trình vận hành ABCD (bản riêng)"], ["xd18", "XD-18", "Nhật ký & Nghiệm thu"], ["xd19", "XD-19", "Dự toán AI"], ["xd20", "XD-20", "Ngân sách & Dòng tiền dự án"], ["xd21", "XD-21", "Hợp đồng & Văn bản XD"], ["xd22", "XD-22", "WBS & Dữ liệu gốc dự án"], ["xd24", "XD-24", "Tổ chức & Nhân sự dự án"], ["xd25", "XD-25", "Tiến độ"], ["xd26", "XD-26", "Kho vật tư công trình"], ["xd27", "XD-27", "Thanh toán & Công nợ"], ["xd28", "XD-28", "Sổ tay HSE · An toàn lao động"], ["xd29", "XD-29", "Hồ sơ dự thầu"], ["xd30", "XD-30", "Biện pháp thi công AI"], ["xd31", "XD-31", "Thư viện pháp luật xây dựng"], ["xd32", "XD-32", "Trình tự pháp lý dự án"], ["xd33", "XD-33", "Bảng điều hành chung"]];
 var ST={site:false,apps:{},msg:''},SHA=null,DIRTY=false;
 function $(i){return document.getElementById(i)}
@@ -99,7 +99,7 @@ function saveTok(){var v=$('tok').value.trim();if(!v){$('tokSt').innerHTML='<spa
  }).catch(function(){$('tokSt').innerHTML='<span class="er">Không kết nối được GitHub, thử lại.</span>'})}
 function load(fromApi){
  $('now').textContent='Đang tải trạng thái…';
- var p=(tok()||fromApi)?fetch(API+'?t='+Date.now(),{headers:hdr(),cache:'no-store'}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){SHA=j.sha;return JSON.parse(b64d(j.content))})
+ var p=(tok()||fromApi)?fetch(API+'?ref='+BR+'&t='+Date.now(),{headers:hdr(),cache:'no-store'}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){SHA=j.sha;return JSON.parse(b64d(j.content))})
   :Promise.reject();
  p.catch(function(){return fetch('../'+FILE+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()})})
  .then(function(s){ST={site:!!s.site,apps:s.apps||{},msg:s.msg||''};$('site').checked=ST.site;$('msg').value=ST.msg;DIRTY=false;render();
@@ -123,8 +123,8 @@ function save(){
  ST.site=$('site').checked;ST.msg=$('msg').value.trim();
  var out={site:ST.site,apps:ST.apps,msg:ST.msg,capnhat:new Date().toISOString()};
  var b=$('saveBtn');b.disabled=true;b.textContent='Đang lưu…';
- function put(){return fetch(API,{method:'PUT',headers:Object.assign(hdr(),{'Content-Type':'application/json'}),body:JSON.stringify({message:(ST.site?'Khóa toàn bộ web':'Mở web')+' · '+Object.keys(ST.apps).length+' app khóa riêng',content:b64e(JSON.stringify(out,null,1)),sha:SHA||undefined})})}
- (SHA?Promise.resolve():fetch(API+'?t='+Date.now(),{headers:hdr(),cache:'no-store'}).then(function(r){return r.json()}).then(function(j){SHA=j.sha}))
+ function put(){return fetch(API,{method:'PUT',headers:Object.assign(hdr(),{'Content-Type':'application/json'}),body:JSON.stringify({message:(ST.site?'Khóa toàn bộ web':'Mở web')+' · '+Object.keys(ST.apps).length+' app khóa riêng',content:b64e(JSON.stringify(out,null,1)),branch:BR,sha:SHA||undefined})})}
+ (SHA?Promise.resolve():fetch(API+'?ref='+BR+'&t='+Date.now(),{headers:hdr(),cache:'no-store'}).then(function(r){return r.json()}).then(function(j){SHA=j.sha}))
  .then(put).then(function(r){return r.json().then(function(j){return[r,j]})}).then(function(a){
   var r=a[0],j=a[1];if(r.status===409||r.status===422){SHA=null;throw 'Trạng thái vừa đổi ở máy khác, bấm Tải lại rồi lưu lại.'}
   if(!r.ok)throw 'GitHub báo lỗi '+r.status+(j&&j.message?': '+j.message:'');
