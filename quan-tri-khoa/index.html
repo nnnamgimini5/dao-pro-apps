@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Quản trị khóa · Nguyên Đạo Apps</title><meta name="theme-color" content="#0A1C34">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{background:#0A1C34}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;min-height:100vh;padding:0 0 110px;background:radial-gradient(900px 600px at 85% 0%,#21579a 0%,transparent 60%),linear-gradient(170deg,#0A1C34,#12335f 55%,#0A1C34)}
+header{position:sticky;top:0;z-index:5;padding:14px 16px;background:rgba(6,16,32,.92);border-bottom:1.5px solid rgba(245,183,0,.5);backdrop-filter:blur(8px)}
+header h1{font-size:19px;font-weight:900}header h1 b{color:#F5B700}header .s{font-size:12.5px;color:#a9bfdc;margin-top:3px}
+.wrap{max-width:560px;margin:0 auto;padding:14px}
+.card{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,224,138,.35);border-radius:18px;padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;color:#FFE08A;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.big{display:flex;align-items:center;gap:12px}.big .t{flex:1}.big .t b{font-size:17px}.big .t div{font-size:13px;color:#a9bfdc;margin-top:3px}
+.sw{position:relative;width:62px;height:34px;flex:none}.sw input{display:none}.sw span{position:absolute;inset:0;border-radius:34px;background:#2e8b57;transition:.2s}
+.sw span:before{content:"";position:absolute;width:26px;height:26px;left:4px;top:4px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+span{background:#c0392b}.sw input:checked+span:before{transform:translateX(28px)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 4px;border-top:1px solid rgba(255,255,255,.08)}.row:first-of-type{border-top:0}
+.row .n{flex:1;min-width:0}.row .n b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .n span{font-size:12px;color:#a9bfdc}
+.row a{color:#9cc8ff;font-size:12px;text-decoration:none}
+.tag{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:8px;white-space:nowrap}.on{background:#2e8b57}.off{background:#c0392b}.dim{opacity:.45}
+input[type=text],input[type=password],textarea{width:100%;background:rgba(0,0,0,.25);color:#fff;border:1.5px solid rgba(255,224,138,.4);border-radius:12px;padding:11px 12px;font-size:15px;font-family:inherit}
+textarea{min-height:70px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:11px 14px;font-weight:800;font-size:14.5px;cursor:pointer;text-decoration:none;color:#0A1C34;background:#fff}
+.gold{background:linear-gradient(135deg,#FFE08A,#F5B700 55%,#B9831F)}.ghost{background:rgba(255,255,255,.12);color:#fff}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(6,16,32,.95);border-top:1.5px solid rgba(245,183,0,.5);display:flex;gap:10px;justify-content:center;z-index:6}
+.bar .btn{flex:1;max-width:280px;font-size:16px;padding:14px}
+.note{font-size:13px;color:#cfe0f5;line-height:1.5}.note b{color:#FFE08A}
+.st{font-size:13.5px;margin-top:8px;line-height:1.45}.ok{color:#7ee2a8}.er{color:#ff9b8f}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.tools .btn{padding:8px 11px;font-size:13px}
+ol{padding-left:20px;font-size:13.5px;line-height:1.6;color:#dbe8f8}
+#search{margin-bottom:8px}
+</style></head><body>
+<header><h1>🔐 Quản trị khóa · NGUYÊN <b>ĐẠO</b> APPS</h1><div class="s" id="now">Đang tải trạng thái…</div></header>
+<div class="wrap">
+
+<div class="card" id="cardTok">
+ <h2>🔑 Kết nối lưu thay đổi (làm 1 lần trên máy này)</h2>
+ <div id="tokOk" class="note" style="display:none"></div>
+ <div id="tokSetup">
+ <ol>
+  <li>Bấm <b>Tạo mã GitHub</b> (đã đăng nhập GitHub nnnamgimini5).</li>
+  <li>Mục <b>Repository access</b> chọn <b>Only select repositories</b> → <b>dao-pro-apps</b>.</li>
+  <li>Mục <b>Permissions</b> → <b>Contents</b>: <b>Read and write</b>. Bấm <b>Generate token</b>, chép mã.</li>
+  <li>Dán mã vào ô dưới, bấm <b>Lưu mã</b>. Mã chỉ lưu trên máy này.</li>
+ </ol>
+ <div class="tools" style="margin-top:10px"><a class="btn gold" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=Khoa%20Nguyen%20Dao%20Apps&amp;description=Bat%20tat%20khoa%20bao%20tri%20dao-pro-apps&amp;target_name=nnnamgimini5&amp;expires_in=none&amp;contents=write">↗ Tạo mã GitHub</a></div>
+ <input type="password" id="tok" placeholder="Dán mã github_pat_… vào đây" autocomplete="off">
+ <div class="tools" style="margin-top:8px"><button class="btn gold" onclick="saveTok()">💾 Lưu mã</button></div>
+ </div>
+ <div class="st" id="tokSt"></div>
+</div>
+
+<div class="card">
+ <h2>🌐 Toàn bộ web</h2>
+ <div class="big"><div class="t"><b>Khóa Nguyên Đạo Apps</b><div>Bật = khóa trang chủ và <b>tất cả</b> ứng dụng bên trong</div></div>
+ <label class="sw"><input type="checkbox" id="site" onchange="render()"><span></span></label></div>
+ <div style="margin-top:12px"><div class="note" style="margin-bottom:6px">Lời nhắn hiện trên trang bảo trì (để trống = mặc định):</div>
+ <textarea id="msg" placeholder="Các ứng dụng tạm ngưng để bảo trì, nâng cấp hệ thống."></textarea></div>
+</div>
+
+<div class="card">
+ <h2>📱 Từng ứng dụng</h2>
+ <input type="text" id="search" placeholder="🔎 Tìm ứng dụng…" oninput="render()">
+ <div class="tools"><button class="btn ghost" onclick="setAll(true)">🔒 Khóa hết app</button><button class="btn ghost" onclick="setAll(false)">🔓 Mở hết app</button></div>
+ <div class="note" id="siteNote" style="display:none;margin-bottom:8px">⚠️ Đang khóa <b>toàn bộ web</b>: mọi app đều bị khóa, công tắc từng app chỉ có tác dụng khi mở khóa web.</div>
+ <div id="list"></div>
+</div>
+
+<div class="card">
+ <h2>🛠️ Quyền quản trị trên máy này</h2>
+ <div class="note" id="admSt"></div>
+ <div class="tools" style="margin-top:12px"><a class="btn ghost" href="../" target="_blank">↗ Xem trang chủ</a><button class="btn ghost" onclick="load(true)">⟳ Tải lại trạng thái</button></div>
+</div>
+</div>
+
+<div class="bar"><button class="btn gold" id="saveBtn" onclick="save()">💾 Lưu &amp; áp dụng</button></div>
+
+<script>
+'use strict';
+var REPO='nnnamgimini5/dao-pro-apps',FILE='trang-thai.json',API='https://api.github.com/repos/'+REPO+'/contents/'+FILE;
+var APPS=[["trang-chu", "", "Trang chủ Nguyên Đạo Apps"], ["kd14", "KD-14", "Gọi món theo bàn"], ["kd15", "KD-15", "Quản lý nhà nghỉ, khách sạn"], ["kd16", "KD-16", "Kho IMEI"], ["kd17", "KD-17", "Bán hàng Cà phê"], ["kd18", "KD-18", "Báo Giá Pro"], ["kd19", "KD-19", "Kho định lượng & Lãi lỗ"], ["kd20", "KD-20", "Data Hub · Báo cáo lợi nhuận cửa hàng"], ["kd21", "KD-21", "Nhân sự & Hợp đồng"], ["kh01", "KH-01", "THIÊN MỆNH · Lá số tử vi & xem tuổi làm nhà"], ["kh07", "KH-07", "Cờ Tướng · Kỳ Vương"], ["kh13", "KH-13", "Cờ Tướng Úp · Kỳ Vương"], ["khoa", "", "Trang khóa tự học"], ["thanh-toan", "", "Trang thanh toán"], ["tl08", "TL-08", "Khóa tự học Làm chủ Claude cho kỹ sư"], ["tl12", "TL-12", "Bộ giáo viên AI GV.AI"], ["tl12a10", "TL-12", "GV.AI Tiếng Anh 10"], ["tl12a8", "TL-12", "GV.AI Tiếng Anh 8"], ["tl12t10", "TL-12", "GV.AI Toán 10"], ["tl12t8", "TL-12", "GV.AI Toán 8"], ["tl20", "TL-20", "Cẩm nang QS (ebook)"], ["tl25", "TL-25", "Khóa tự học SketchUp + Claude"], ["tl26", "TL-26", "Khóa tự học Revit + Claude"], ["vd13", "VD-13", "Studio Video (tiện ích Chrome)"], ["vd14", "VD-14", "Studio Video (bản cũ)"], ["vd16", "VD-16", "Phim Tổng Tài"], ["vd17", "VD-17", "Phim Xuyên Không"], ["vd18", "VD-18", "Phim Trọng Sinh"], ["xd12", "XD-12", "Quy trình vận hành tập đoàn ABCD"], ["xd12-947b78", "XD-12", "Quy trình vận hành ABCD (bản riêng)"], ["xd18", "XD-18", "Nhật ký & Nghiệm thu"], ["xd19", "XD-19", "Dự toán AI"], ["xd20", "XD-20", "Ngân sách & Dòng tiền dự án"], ["xd21", "XD-21", "Hợp đồng & Văn bản XD"], ["xd22", "XD-22", "WBS & Dữ liệu gốc dự án"], ["xd24", "XD-24", "Tổ chức & Nhân sự dự án"], ["xd25", "XD-25", "Tiến độ"], ["xd26", "XD-26", "Kho vật tư công trình"], ["xd27", "XD-27", "Thanh toán & Công nợ"], ["xd28", "XD-28", "Sổ tay HSE · An toàn lao động"], ["xd29", "XD-29", "Hồ sơ dự thầu"], ["xd30", "XD-30", "Biện pháp thi công AI"], ["xd31", "XD-31", "Thư viện pháp luật xây dựng"], ["xd32", "XD-32", "Trình tự pháp lý dự án"], ["xd33", "XD-33", "Bảng điều hành chung"]];
+var ST={site:false,apps:{},msg:''},SHA=null,DIRTY=false;
+function $(i){return document.getElementById(i)}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function nd(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
+function b64e(s){return btoa(unescape(encodeURIComponent(s)))}
+function b64d(s){return decodeURIComponent(escape(atob(s.replace(/\n/g,''))))}
+function tok(){return ls('dp_gh_token')}
+function hdr(){var h={'Accept':'application/vnd.github+json'};if(tok())h.Authorization='Bearer '+tok();return h}
+function showTok(){var t=tok();$('tokSetup').style.display=t?'none':'';$('tokOk').style.display=t?'':'none';
+ $('tokOk').innerHTML=t?'✅ Máy này đã có mã lưu thay đổi. <a href="#" style="color:#9cc8ff" onclick="clearTok();return false">Xóa mã</a>':''}
+function clearTok(){if(confirm('Xóa mã trên máy này?')){ls('dp_gh_token',null);showTok()}}
+function saveTok(){var v=$('tok').value.trim();if(!v){$('tokSt').innerHTML='<span class="er">Chưa dán mã.</span>';return}
+ $('tokSt').textContent='Đang kiểm tra mã…';
+ fetch('https://api.github.com/repos/'+REPO,{headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+v}}).then(function(r){return r.json().then(function(j){return[r,j]})}).then(function(a){
+  var r=a[0],j=a[1];if(!r.ok){$('tokSt').innerHTML='<span class="er">Mã không dùng được ('+r.status+'). Kiểm tra lại bước 2–3.</span>';return}
+  if(j.permissions&&!j.permissions.push){$('tokSt').innerHTML='<span class="er">Mã chưa có quyền ghi (Contents: Read and write).</span>';return}
+  ls('dp_gh_token',v);$('tok').value='';$('tokSt').innerHTML='<span class="ok">Đã lưu mã. Giờ anh bật/tắt khóa rồi bấm Lưu & áp dụng.</span>';showTok();load(true)
+ }).catch(function(){$('tokSt').innerHTML='<span class="er">Không kết nối được GitHub, thử lại.</span>'})}
+function load(fromApi){
+ $('now').textContent='Đang tải trạng thái…';
+ var p=(tok()||fromApi)?fetch(API+'?t='+Date.now(),{headers:hdr(),cache:'no-store'}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){SHA=j.sha;return JSON.parse(b64d(j.content))})
+  :Promise.reject();
+ p.catch(function(){return fetch('../'+FILE+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()})})
+ .then(function(s){ST={site:!!s.site,apps:s.apps||{},msg:s.msg||''};$('site').checked=ST.site;$('msg').value=ST.msg;DIRTY=false;render();
+   var n=Object.keys(ST.apps).filter(function(k){return ST.apps[k]}).length;
+   $('now').textContent=(ST.site?'🔒 Web đang KHÓA toàn bộ':'🔓 Web đang MỞ'+(n?' · '+n+' app đang khóa riêng':''))+(s.capnhat?' · cập nhật '+new Date(s.capnhat).toLocaleString('vi-VN'):'')})
+ .catch(function(){$('now').textContent='Không đọc được trạng thái.'})}
+function render(){
+ ST.site=$('site').checked;$('siteNote').style.display=ST.site?'':'none';
+ var q=nd($('search').value.trim()),h='';
+ APPS.forEach(function(a){var id=a[0];if(q&&nd(a.join(' ')).indexOf(q)<0)return;var lk=!!ST.apps[id],eff=ST.site||lk;
+  h+='<div class="row'+(ST.site?' dim':'')+'"><div class="n"><b>'+esc(a[2])+'</b><span>'+(a[1]?esc(a[1])+' · ':'')+'<a href="../'+(id==='trang-chu'?'':id+'/')+'" target="_blank">/'+esc(id==='trang-chu'?'':id)+'</a></span></div>'+
+  '<span class="tag '+(eff?'off':'on')+'">'+(eff?'KHÓA':'MỞ')+'</span>'+
+  '<label class="sw"><input type="checkbox" '+(lk?'checked':'')+' onchange="tg(\''+id+'\',this.checked)"><span></span></label></div>'});
+ $('list').innerHTML=h||'<div class="note">Không thấy app phù hợp.</div>'}
+function tg(id,v){if(v)ST.apps[id]=true;else delete ST.apps[id];DIRTY=true;render()}
+function setAll(v){APPS.forEach(function(a){if(v)ST.apps[a[0]]=true;else delete ST.apps[a[0]]});DIRTY=true;render()}
+function admSt(){var c=ls('dp_lic_all');var ok=false;try{var m=String(c||'').match(/([A-Za-z0-9_-]{20,})\./);if(m){var t=m[1].replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';var pl=JSON.parse(decodeURIComponent(escape(atob(t))));ok=pl.a==='*'&&pl.n==='ADMIN2'}}catch(e){}
+ $('admSt').innerHTML=ok?'✅ Máy này có <b>quyền quản trị</b>: khi khóa, anh vẫn vào mọi app để kiểm tra, xử lý yêu cầu nâng cấp; khách thì thấy trang bảo trì. Trong app có dải đỏ báo đang khóa.':'⚠️ Máy này chưa có quyền quản trị. Anh mở <b>link quản trị</b> (link có mã ADMIN2) một lần trên máy này, sau đó vào app lúc khóa vẫn được.'}
+function save(){
+ if(!tok()){alert('Máy này chưa có mã lưu thay đổi. Làm mục 🔑 ở trên một lần trước.');$('cardTok').scrollIntoView({behavior:'smooth'});return}
+ ST.site=$('site').checked;ST.msg=$('msg').value.trim();
+ var out={site:ST.site,apps:ST.apps,msg:ST.msg,capnhat:new Date().toISOString()};
+ var b=$('saveBtn');b.disabled=true;b.textContent='Đang lưu…';
+ function put(){return fetch(API,{method:'PUT',headers:Object.assign(hdr(),{'Content-Type':'application/json'}),body:JSON.stringify({message:(ST.site?'Khóa toàn bộ web':'Mở web')+' · '+Object.keys(ST.apps).length+' app khóa riêng',content:b64e(JSON.stringify(out,null,1)),sha:SHA||undefined})})}
+ (SHA?Promise.resolve():fetch(API+'?t='+Date.now(),{headers:hdr(),cache:'no-store'}).then(function(r){return r.json()}).then(function(j){SHA=j.sha}))
+ .then(put).then(function(r){return r.json().then(function(j){return[r,j]})}).then(function(a){
+  var r=a[0],j=a[1];if(r.status===409||r.status===422){SHA=null;throw 'Trạng thái vừa đổi ở máy khác, bấm Tải lại rồi lưu lại.'}
+  if(!r.ok)throw 'GitHub báo lỗi '+r.status+(j&&j.message?': '+j.message:'');
+  SHA=j.content&&j.content.sha;DIRTY=false;b.textContent='✅ Đã lưu';
+  $('now').textContent=(ST.site?'🔒 Đã KHÓA toàn bộ web':'🔓 Đã MỞ web')+' · có hiệu lực sau khoảng 1–2 phút';
+  setTimeout(function(){b.disabled=false;b.textContent='💾 Lưu & áp dụng'},2500)})
+ .catch(function(e){b.disabled=false;b.textContent='💾 Lưu & áp dụng';alert(typeof e==='string'?e:'Không lưu được, kiểm tra mạng rồi thử lại.')})}
+window.addEventListener('beforeunload',function(e){if(DIRTY){e.preventDefault();e.returnValue=''}});
+admSt();showTok();load(false);
+</script></body></html>
