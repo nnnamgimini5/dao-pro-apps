@@ -80,7 +80,7 @@ label.f input,label.f textarea{margin-top:4px;color:var(--ink)}
   </div>
   <div id="demo" class="demo" hidden>Bản xem thử: không tạo đơn thật, không cần chuyển tiền. Sau khoảng 8 giây trang giả lập tiền về để xem mã hiện ra.</div>
   <main id="main"><p class="lead">Đang tải bảng giá…</p></main>
-  <p class="foot">Chỉ chuyển khoản vào TPBank 0000 1849 709 mang tên NGO NGUYEN DAO · Zalo 0946 384 126 · Kỹ sư Ngô Nguyên Đạo</p>
+  <p class="foot">Chỉ chuyển khoản vào TPBank 0000 1849 709 mang tên NGO NGUYEN DAO · Zalo 0946 384 126</p>
 </div>
 <script>
 (function(){
@@ -192,7 +192,7 @@ function poll(a,o){
   if(o.demo){if(age>8000)done(a,o,{lic:'DEMO.'+o.code+'.ma-that-se-dai-khoang-200-ky-tu',url:a.u});else next();return}
   api({act:'status',code:o.code,em:o.email}).then(function(r){
     if(r&&r.paid&&r.lic){done(a,o,r);return}
-    if(r&&r.short){stt.textContent='Ngân hàng báo tiền về chưa đủ '+vnd(o.amount)+' đồng. Kỹ sư Đạo đã nhận thông báo và sẽ liên hệ qua email. Có thể nhắn Zalo để xử lý nhanh.';document.getElementById('slow').hidden=false;main.querySelector('.spin').style.display='none';return}
+    if(r&&r.short){stt.textContent='Ngân hàng báo tiền về chưa đủ '+vnd(o.amount)+' đồng. Đạo đã nhận thông báo và sẽ liên hệ qua email. Có thể nhắn Zalo để xử lý nhanh.';document.getElementById('slow').hidden=false;main.querySelector('.spin').style.display='none';return}
     next();
   }).catch(next);
 }
@@ -212,7 +212,7 @@ function done(a,o,r){
 
 function dnView(a){
   main.innerHTML=head(a)
-   +'<div class="box"><h2>Gói Doanh nghiệp · 30 – 100 triệu đồng</h2><ul style="margin:0;padding-left:18px;color:var(--muted)"><li>Cài đặt '+esc(a.n)+' cho doanh nghiệp, không giới hạn người dùng trong công ty</li><li>Chỉnh theo quy trình, biểu mẫu, sơ đồ tổ chức riêng</li><li>Đào tạo đội ngũ, bàn giao tài liệu vận hành</li><li>Hỗ trợ và cập nhật 12 tháng</li></ul><p class="note">Giá theo quy mô: số dự án, số phòng ban, mức chỉnh sửa. Kỹ sư Đạo gửi báo giá sau buổi trao đổi đầu tiên, không thu phí tư vấn.</p></div>'
+   +'<div class="box"><h2>Gói Doanh nghiệp · 30 – 100 triệu đồng</h2><ul style="margin:0;padding-left:18px;color:var(--muted)"><li>Cài đặt '+esc(a.n)+' cho doanh nghiệp, không giới hạn người dùng trong công ty</li><li>Chỉnh theo quy trình, biểu mẫu, sơ đồ tổ chức riêng</li><li>Đào tạo đội ngũ, bàn giao tài liệu vận hành</li><li>Hỗ trợ và cập nhật 12 tháng</li></ul><p class="note">Giá theo quy mô: số dự án, số phòng ban, mức chỉnh sửa. Đạo gửi báo giá sau buổi trao đổi đầu tiên, không thu phí tư vấn.</p></div>'
    +'<div class="box" id="dnf"><h2>Đặt lịch tư vấn</h2>'
    +'<label class="f">Họ tên người liên hệ<input id="ten" type="text" autocomplete="name"></label>'
    +'<label class="f">Số điện thoại / Zalo<input id="sdt" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx"></label>'
@@ -223,7 +223,7 @@ function dnView(a){
     var v=function(id){return document.getElementById(id).value.trim()},sdt=v('sdt').replace(/\D/g,'');
     if(!v('ten')){toast('Nhập họ tên');return}if(!/^0\d{9,10}$/.test(sdt)){toast('Nhập số điện thoại 10 số');return}
     var b=this;b.disabled=true;b.textContent='Đang gửi…';
-    var ok=function(){document.getElementById('dnf').innerHTML='<h2>Đã nhận yêu cầu</h2><p style="margin:0">Kỹ sư Đạo sẽ gọi hoặc nhắn Zalo số '+esc(sdt)+' để hẹn lịch. Cảm ơn anh/chị.</p>'};
+    var ok=function(){document.getElementById('dnf').innerHTML='<h2>Đã nhận yêu cầu</h2><p style="margin:0">Đạo sẽ gọi hoặc nhắn Zalo số '+esc(sdt)+' để hẹn lịch. Cảm ơn anh/chị.</p>'};
     if(DEMO){ok();return}
     api({act:'lead',ten:v('ten'),sdt:sdt,cty:v('cty'),app:a.k,ghi:v('ghi')}).then(function(r){if(r&&r.ok)ok();else{b.disabled=false;b.textContent='Gửi yêu cầu tư vấn';toast('Chưa gửi được, vui lòng nhắn Zalo')}}).catch(function(){b.disabled=false;b.textContent='Gửi yêu cầu tư vấn';toast('Chưa gửi được, vui lòng nhắn Zalo')});
   };

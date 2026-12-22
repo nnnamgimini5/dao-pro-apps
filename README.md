@@ -1,6 +1,6 @@
-# Đạo Pro Apps
+# Nguyên Đạo Apps
 
-Ứng dụng cho người làm xây dựng của kỹ sư Ngô Nguyên Đạo. Mỗi ứng dụng cài được trên điện thoại và máy tính (PWA), dùng được khi mất mạng, không cần tài khoản Claude.
+Ứng dụng cho người làm xây dựng. Mỗi ứng dụng cài được trên điện thoại và máy tính (PWA), dùng được khi mất mạng, không cần tài khoản Claude.
 
 - Trang chủ: https://nnnamgimini5.github.io/dao-pro-apps/
 - XD-18 Nhật ký & Nghiệm thu: https://nnnamgimini5.github.io/dao-pro-apps/xd18/
@@ -35,3 +35,5 @@ Cập nhật 15/12/2026: thêm XD-12 Quy trình vận hành tập đoàn ABCD; t
 Cập nhật 19/12/2026: thêm 8 app bán hàng KD-14 đến KD-21 (bản dùng thử, chạy trên Google Sheets khi cài).
 
 Cập nhật 20/12/2026: thêm 3 app xem phim trọn bộ YouTube VD-16, VD-17, VD-18. Danh sách phim do robot GitHub Actions (vd16/robot, .github/workflows/vd16-phim.yml) cập nhật mỗi 6 giờ vào vd16/du-lieu trên nhánh gh-pages; khi đẩy gh-pages nhớ kéo bản mới trước.
+
+Cập nhật 22/12/2026: trang chủ 6.2.0 (quy trình số theo 6 bước, văn bản đang áp dụng, trạng thái bảo trì từng app, chia sẻ, cài lên máy, kiểm tra bản mới).
