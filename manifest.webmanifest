@@ -1,7 +1,7 @@
 {
  "name": "Nguyên Đạo Apps",
  "short_name": "Nguyên Đạo Apps",
- "description": "Ứng dụng cho người làm xây dựng của kỹ sư Ngô Nguyên Đạo",
+ "description": "Ứng dụng cho người làm xây dựng: dự toán, nghiệm thu, tiến độ, an toàn, khóa tự học",
  "lang": "vi",
  "start_url": "./",
  "scope": "./",
