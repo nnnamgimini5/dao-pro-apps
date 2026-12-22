@@ -1,19 +1,14 @@
 {
- "site": true,
+ "site": false,
  "apps": {
-  "kd17": true,
-  "kh07": true,
-  "kh13": true,
-  "tl12a10": true,
-  "tl12a8": true,
-  "tl12t10": true,
-  "tl12t8": true,
-  "vd16": true,
-  "vd17": true,
-  "vd18": true,
   "xd12-947b78": true,
-  "xd12": true
+  "xd12": true,
+  "kd20": true,
+  "tl25": true,
+  "tl26": true,
+  "vd13": true,
+  "vd14": true
  },
  "msg": "",
- "capnhat": "2026-12-22T00:16:35.340Z"
+ "capnhat": "2026-12-22T12:06:45.251Z"
 }
