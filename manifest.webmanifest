@@ -26,5 +26,40 @@
    "type": "image/png",
    "purpose": "maskable"
   }
+ ],
+ "shortcuts": [
+  {
+   "name": "Tìm app",
+   "short_name": "Tìm app",
+   "url": "./#tim",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "App miễn phí",
+   "short_name": "Miễn phí",
+   "url": "./?nhom=free",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Bảng giá",
+   "short_name": "Bảng giá",
+   "url": "./#bang-gia",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
  ]
 }
