@@ -36,4 +36,4 @@ Cập nhật 19/12/2026: thêm 8 app bán hàng KD-14 đến KD-21 (bản dùng 
 
 Cập nhật 20/12/2026: thêm 3 app xem phim trọn bộ YouTube VD-16, VD-17, VD-18. Danh sách phim do robot GitHub Actions (vd16/robot, .github/workflows/vd16-phim.yml) cập nhật mỗi 6 giờ vào vd16/du-lieu trên nhánh gh-pages; khi đẩy gh-pages nhớ kéo bản mới trước.
 
-Cập nhật 22/12/2026: trang chủ 6.2.0 (quy trình số theo 6 bước, văn bản đang áp dụng, trạng thái bảo trì từng app, chia sẻ, cài lên máy, kiểm tra bản mới).
+Cập nhật 22/12/2026: trang chủ 6.3.0 (lưu app, lọc miễn phí, tìm nhiều từ, quy trình số theo 6 bước, văn bản đang áp dụng, trạng thái bảo trì từng app, chia sẻ, cài lên máy, kiểm tra bản mới).
