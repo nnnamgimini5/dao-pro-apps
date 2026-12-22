@@ -1,9 +1,9 @@
-VD-16 · Báo cáo lấy phim 2026-12-21T15:27:43Z
-Tổng phim: 255
+VD-16 · Báo cáo lấy phim 2026-12-22T00:39:01Z
+Tổng phim: 252
 
-Tổng tài, hào môn (97 phim): MangoTV Vietnam ✓ ×4; iQIYI Phim Thuyết Minh ✓ ×3; Phim Hay ® ✓ ×3; YOUKU Vietnam ✓ ×2; Huace Croton TV Vietnam ✓ ×2; M-FILM ✓ ×2; TV360 Phim ✓ ×2; iQIYI Vietnam ✓ ×2
-Xuyên không (88 phim): Phim4U ✓ ×5; MangoTV Vietnam ✓ ×2; iQIYI Phim Thuyết Minh ✓ ×2; THVL Giải Trí ✓ ×2; NetTV Official ✓ ×1; 2K Sub ✓ ×1; Tiểu Kê Vietsub ✓ ×1; YOUKU Vietnam ✓ ×1
-Trọng sinh, báo thù (90 phim): YOUKU Vietnam ✓ ×5; iQIYI Movie Vietnam ✓ ×3; iQIYI Vietnam ✓ ×3; Yêu Là Dính Drama ✓ ×2; KK Studio - Phim Điện Ảnh ✓ ×2; ASIA - KHO PHIM ✓ ×1; Vua Phim ✓ ×1; Tổng Tài Ngôn Tình ✓ ×1
+Tổng tài, hào môn (97 phim): iQIYI Phim Thuyết Minh ✓ ×4; MangoTV Vietnam ✓ ×4; Huace Croton TV Vietnam ✓ ×3; YOUKU Vietnam ✓ ×2; TV360 Phim ✓ ×2; Phim Hay ® ✓ ×2; iQIYI Vietnam ✓ ×2; Tiệm Ngọt Drama ✓ ×1
+Xuyên không (86 phim): Phim4U ✓ ×5; MangoTV Vietnam ✓ ×3; iQIYI Phim Thuyết Minh ✓ ×3; Tiểu Kê Vietsub ✓ ×2; THVL Giải Trí ✓ ×2; CCAP Phim Hay ✓ ×1; Yêu Là Dính Drama ✓ ×1; NetTV Official ✓ ×1
+Trọng sinh, báo thù (91 phim): YOUKU Vietnam ✓ ×5; iQIYI Movie Vietnam ✓ ×3; iQIYI Vietnam ✓ ×3; Vua Phim ✓ ×2; KK Studio - Phim Điện Ảnh ✓ ×2; Hoa Thành Film - Chinese Drama VN ✓ ×2; Vở kịch siêu hay ✓ ×1; ASIA - KHO PHIM ✓ ×1
 
 Nhật ký:
 Kênh WeTV Vietnam UCH-_NjZ3ojREOwBZt-3pYLA 340 danh sách phát
@@ -21,10 +21,13 @@ Kênh POPS Anime UCkgdDBHO7zl3tWIjldQeK7g 45 danh sách phát
 Kênh Ani-One Asia UC0wNSTMWIL3qaorLx0jie6A 33 danh sách phát
 Kênh TV360 Phim UCsgxmB2axV2hDvhYTFDrgbw 46 danh sách phát
   ! không đọc được kênh https://www.youtube.com/@HuaceCrotonTVVietnam ERROR: [youtube:tab] @HuaceCrotonTVVietnam/playlists: Unable to download API page: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
-Tab tong-tai tìm thấy 266
-Tab xuyen-khong tìm thấy 271
-Tab trong-sinh tìm thấy 257
-Tổng ứng viên 361 chọn 258
+Tab tong-tai tìm thấy 264
+Tab xuyen-khong tìm thấy 270
+Tab trong-sinh tìm thấy 251
+Tổng ứng viên 398 chọn 258
   ! bỏ PLHaEIfrrwYC8 ERROR: [youtube:tab] PLHaEIfrrwYC8: YouTube said: Danh sách phát không tồn tại.
+  - bỏ phim không có tiếng Việt: [Trọn bộ] TỔNG TÀI HỌC CÁCH YÊU | Phim Ngôn Tình Ấn Độ: Nàng lọ lem cả
   - bỏ phim không có tiếng Việt: [ Trọn Bộ THUYẾT MINH ] Song Thế Sủng Phi 2 (The Eternal Love 2 双世宠妃 )
+  - bỏ phim không có tiếng Việt: [ Trọn Bộ THUYẾT MINH ] Dưa Hấu Lấp Lánh ( Phim Xuyên không Twinkling 
+  - bỏ phim không có tiếng Việt: [ Trọn Bộ THUYẾT MINH ] Cõng Anh mà Chạy ( Lovely Runner Phim Xuyên kh
   - bỏ phim không có tiếng Việt: Phim Ngôn Tình Tổng Tài Trung Quốc Hay Mới Nhất 2026
