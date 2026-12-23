@@ -1,0 +1,162 @@
+{
+ "raSoat": "2026-12-23",
+ "hanThang": 3,
+ "tomTat": "Sáu điều cần nắm trước khi làm hồ sơ BIM tại Việt Nam, đã đối chiếu với bản gốc của văn bản.",
+ "muc": [
+  {
+   "t": "Dự án nào phải áp dụng BIM?",
+   "y": [
+    "Công trình xây dựng mới từ cấp II trở lên, kể từ giai đoạn lập báo cáo nghiên cứu khả thi hoặc báo cáo kinh tế - kỹ thuật.",
+    "Người quyết định đầu tư được quyết định không áp dụng BIM với dự án theo tuyến, dự án tại khu vực có tính chất đặc thù, dự án có yêu cầu bảo đảm bí mật nhà nước.",
+    "Công trình khác: khuyến khích áp dụng."
+   ],
+   "c": "NĐ 217/2026/NĐ-CP, Điều 8 khoản 1"
+  },
+  {
+   "t": "Phải nộp gì cho cơ quan chuyên môn về xây dựng?",
+   "y": [
+    "Dữ liệu BIM theo định dạng chuẩn mở IFC hoặc định dạng mở khác.",
+    "Cơ quan có thẩm quyền được yêu cầu thêm định dạng gốc để đối chiếu, giữ nguyên tham số, cấu trúc đối tượng và thuộc tính.",
+    "Mô hình thể hiện được vị trí, hình dạng không gian ba chiều, kích thước chủ yếu và phương án kết nối hạ tầng kỹ thuật.",
+    "Khi cơ quan tiếp nhận đủ hạ tầng, nhân lực, công nghệ thì mô hình BIM thay hồ sơ thiết kế giấy, giá trị pháp lý tương đương."
+   ],
+   "c": "NĐ 217/2026/NĐ-CP, Điều 8 khoản 3 và khoản 5"
+  },
+  {
+   "t": "Khi nào bắt buộc có CDE?",
+   "y": [
+    "Công trình cấp I trở lên thuộc dự án đầu tư công có áp dụng BIM: chủ đầu tư phải thiết lập, quản lý, vận hành CDE.",
+    "Mô hình đã được chấp thuận và phát hành trên CDE là cơ sở để đối chiếu.",
+    "Công trình cấp khác: khuyến khích."
+   ],
+   "c": "NĐ 217/2026/NĐ-CP, Điều 8 khoản 4"
+  },
+  {
+   "t": "Hoàn thành công trình phải làm gì với mô hình?",
+   "y": [
+    "Cập nhật mô hình BIM hoàn công vào Cơ sở dữ liệu quốc gia về hoạt động xây dựng.",
+    "Bàn giao dữ liệu cho đơn vị quản lý, vận hành công trình.",
+    "Chủ đầu tư bảo đảm dữ liệu đầy đủ, chính xác, thống nhất."
+   ],
+   "c": "NĐ 217/2026/NĐ-CP, Điều 8 khoản 5"
+  },
+  {
+   "t": "Chi phí BIM được tính tối đa bao nhiêu?",
+   "y": [
+    "Xác định bằng cách lập dự toán, không vượt mức trần dưới đây."
+   ],
+   "b": [
+    [
+     "Bước",
+     "Mức trần"
+    ],
+    [
+     "Lập báo cáo nghiên cứu khả thi",
+     "15% chi phí lập báo cáo"
+    ],
+    [
+     "Lập báo cáo kinh tế - kỹ thuật",
+     "15% chi phí lập báo cáo"
+    ],
+    [
+     "Thiết kế FEED",
+     "15% chi phí thiết kế FEED"
+    ],
+    [
+     "Thiết kế kỹ thuật và bản vẽ thi công",
+     "20% chi phí thiết kế"
+    ],
+    [
+     "Chỉ thiết kế bản vẽ thi công",
+     "20% chi phí thiết kế"
+    ],
+    [
+     "Điều chỉnh thiết kế",
+     "20% chi phí phần điều chỉnh"
+    ],
+    [
+     "Tổng cộng",
+     "50% tổng chi phí thiết kế sau khi dự án được duyệt"
+    ]
+   ],
+   "c": "TT 38/2026/TT-BXD, Phụ lục VIII. TT 85/2026/TT-BXD (hiệu lực 15/01/2027) không sửa phụ lục này."
+  },
+  {
+   "t": "Hướng dẫn BIM 2026 đổi gì so với bản 2021?",
+   "y": [
+    "Quyết định 1986/QĐ-BXD ngày 18/11/2026 thay Quyết định 348/QĐ-BXD ngày 02/4/2021. Đây là tài liệu tham khảo, không bắt buộc.",
+    "Mục cấp độ phát triển mô hình (LOD) chuyển thành mức độ nhu cầu thông tin (LOIN), gồm LOD-G (hình học), LOD-I (thông tin) và DOC (tài liệu).",
+    "EIR được gọi là \"Yêu cầu thông tin trao đổi\". Khóa học đã dùng tên này; video cũ có thể còn cách gọi khác.",
+    "Thêm hướng dẫn cho hợp đồng EC, EP, PC, EPC, chìa khóa trao tay; mô hình hoàn công; dữ liệu cho cơ quan thẩm định; mô hình thông tin tài sản (AIM)."
+   ],
+   "c": "QĐ 1986/QĐ-BXD, mục 3.3.7 và bảng tóm tắt thay đổi"
+  }
+ ],
+ "tieuChuan": [
+  [
+   "TCVN 14177-1:2024, TCVN 14177-2:2024",
+   "Đang dùng, tương đương ISO 19650-1 và -2:2018"
+  ],
+  [
+   "ISO 19650-1, -2:2018",
+   "Đang dùng. Bản sửa đổi còn ở bước dự thảo, chưa có ngày ban hành"
+  ],
+  [
+   "ISO 19650-3:2020, -4:2022, -5:2020",
+   "Đang dùng: vận hành, trao đổi thông tin, an ninh thông tin"
+  ],
+  [
+   "ISO 19650-6:2025",
+   "Phần mới: thông tin về an toàn và sức khỏe"
+  ],
+  [
+   "ISO 7817-1:2024",
+   "Đang dùng cho LOIN"
+  ]
+ ],
+ "tuKiem": [
+  [
+   "Trụ sở 9 tầng, cấp II, xây mới, đang lập báo cáo kinh tế - kỹ thuật. Có phải áp dụng BIM không?",
+   "Có. Khoản 1 Điều 8 tính cả giai đoạn báo cáo kinh tế - kỹ thuật, không chỉ báo cáo nghiên cứu khả thi."
+  ],
+  [
+   "Cải tạo nhà xưởng cấp III đang hoạt động. Có bắt buộc BIM không?",
+   "Không bắt buộc, chỉ khuyến khích. Chủ đầu tư vẫn có thể yêu cầu trong hợp đồng."
+  ],
+  [
+   "Bệnh viện cấp I, vốn đầu tư công, có áp dụng BIM. Ai phải lập CDE?",
+   "Chủ đầu tư. Nhà thầu chỉ vận hành thay khi hợp đồng giao."
+  ],
+  [
+   "Chi phí thiết kế bản vẽ thi công là 1.000.000.000 đồng. Chi phí BIM của bước này tối đa bao nhiêu?",
+   "200.000.000 đồng (20%). Đây là mức trần, số thật phải lập dự toán."
+  ]
+ ],
+ "chua": [
+  "Quy định chuyển tiếp cho dự án đã phê duyệt trước 01/7/2026: đọc nguyên văn điều khoản chuyển tiếp của NĐ 217/2026/NĐ-CP trước khi kết luận.",
+  "Mức phạt khi không áp dụng BIM: khóa học chưa đối chiếu được bản gốc nên chưa nêu số tiền."
+ ],
+ "nguon": [
+  [
+   "NĐ 217/2026/NĐ-CP, bản ký số (Điều 8, trang 7 đến 9)",
+   "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/6/217-ndcp.signed.pdf"
+  ],
+  [
+   "TT 38/2026/TT-BXD, Phụ lục VIII, bản ký số",
+   "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/38.2026.tt-bxd-pl8dmqldavatvxd_signed1.pdf"
+  ],
+  [
+   "TT 85/2026/TT-BXD, bản ký số",
+   "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/85-bxd.signed.pdf"
+  ],
+  [
+   "QĐ 1986/QĐ-BXD, Hướng dẫn chung áp dụng BIM (Viện Kinh tế xây dựng)",
+   "https://kinhtexaydung.gov.vn/bo-xay-dung-cong-bo-huong-dan-chung-ap-dung-mo-hinh-thong-tin-cong-trinh-bim-trong-hoat-dong-xay-dungvkt/"
+  ]
+ ],
+ "baiGhiChu": {
+  "intro-2": "Video quay trước khi có Hướng dẫn BIM 2026. Bổ sung: BIM áp dụng từ cả giai đoạn báo cáo kinh tế - kỹ thuật; bước thiết kế sau khi duyệt dự án có mức trần 20%; công trình cấp I trở lên vốn đầu tư công phải có CDE.",
+  "m1-1": "Bổ sung sau khi quay video: ISO 19650 có thêm phần 6 (2025) về an toàn và sức khỏe.",
+  "m1-2": "Bổ sung sau khi quay video: QĐ 1986/QĐ-BXD ngày 18/11/2026 đã thay hướng dẫn BIM năm 2021."
+ }
+}
