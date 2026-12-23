@@ -1,1 +1,16 @@
-{"version": "1.1.0", "date": "23/12/2026", "note": "Thêm Thông tư 85/2026/TT-BXD (hiệu lực 15/01/2027), tình trạng Chưa có hiệu lực, nút Kho ứng dụng và Chia sẻ app"}
+{
+ "version": "1.2.0",
+ "date": "23/12/2026",
+ "note": "Thêm nút Cập nhật: báo bản mới, tình trạng hiệu lực của văn bản đang áp dụng.",
+ "raSoat": "2026-12-13",
+ "vb": [
+  "Luật 135/2025/QH15",
+  "NĐ 206/2026/NĐ-CP",
+  "NĐ 207/2026/NĐ-CP",
+  "NĐ 210/2026/NĐ-CP",
+  "NĐ 217/2026/NĐ-CP",
+  "TT 36/2026/TT-BXD",
+  "TT 38/2026/TT-BXD",
+  "TT 85/2026/TT-BXD"
+ ]
+}
