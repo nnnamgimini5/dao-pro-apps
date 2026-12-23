@@ -1,15 +1,15 @@
-VD-16 · Báo cáo lấy phim 2026-12-23T13:52:10Z
+VD-16 · Báo cáo lấy phim 2026-12-23T22:58:57Z
 Tổng phim: 253
 
-Tổng tài, hào môn (97 phim): Huace Croton TV Vietnam ✓ ×4; MangoTV Vietnam ✓ ×4; iQIYI Phim Thuyết Minh ✓ ×3; Phim Hay ® ✓ ×3; YOUKU Vietnam ✓ ×2; TV360 Phim ✓ ×2; iQIYI Vietnam ✓ ×2; Yêu Là Dính Drama ✓ ×1
-Xuyên không (89 phim): Phim4U ✓ ×6; MangoTV Vietnam ✓ ×2; iQIYI Phim Thuyết Minh ✓ ×2; THVL Giải Trí ✓ ×2; NetTV Official ✓ ×1; YOUKU Vietnam ✓ ×1; Battrang Ceramics ✓ ×1; Yêu Là Dính Drama ✓ ×1
-Trọng sinh, báo thù (91 phim): YOUKU Vietnam ✓ ×5; iQIYI Movie Vietnam ✓ ×3; iQIYI Vietnam ✓ ×3; Yêu Là Dính Drama ✓ ×2; SCTV Phim Việt Độc Quyền ✓ ×2; KK Studio - Phim Điện Ảnh ✓ ×2; Hoa Thành Film - Chinese Drama VN ✓ ×2; Vũ Trụ Điện Ảnh ✓ ×1
+Tổng tài, hào môn (102 phim): MangoTV Vietnam ✓ ×4; Huace Croton TV Vietnam ✓ ×3; iQIYI Phim Thuyết Minh ✓ ×3; Phim Hay ® ✓ ×3; YOUKU Vietnam ✓ ×2; M-FILM ✓ ×2; TV360 Phim ✓ ×2; iQIYI Vietnam ✓ ×2
+Xuyên không (89 phim): Phim4U ✓ ×5; MangoTV Vietnam ✓ ×2; iQIYI Phim Thuyết Minh ✓ ×2; THVL Giải Trí ✓ ×2; NetTV Official ✓ ×1; Battrang Ceramics ✓ ×1; YOUKU Vietnam ✓ ×1; Yêu Là Dính Drama ✓ ×1
+Trọng sinh, báo thù (91 phim): YOUKU Vietnam ✓ ×5; Yêu Là Dính Drama ✓ ×4; iQIYI Movie Vietnam ✓ ×3; iQIYI Vietnam ✓ ×3; SCTV Phim Việt Độc Quyền ✓ ×2; KK Studio - Phim Điện Ảnh ✓ ×2; Hoa Thành Film - Chinese Drama VN ✓ ×2; Vũ Trụ Điện Ảnh ✓ ×1
 
 Nhật ký:
 Kênh WeTV Vietnam UCH-_NjZ3ojREOwBZt-3pYLA 341 danh sách phát
 Kênh iQIYI Vietnam UCcgBweYEv_Wc_fFoQwoS7_g 400 danh sách phát
 Kênh YOUKU Vietnam UCGL4rIvKrANb0_t0G-2hY0A 400 danh sách phát
-Kênh Mango TV Vietnam UCYVRDZy1Jg_twiJJ2jjnYKg 203 danh sách phát
+Kênh Mango TV Vietnam UCYVRDZy1Jg_twiJJ2jjnYKg 204 danh sách phát
   ! không đọc được kênh https://www.youtube.com/@VTVGiaiTri ERROR: [youtube:tab] @VTVGiaiTri: This channel does not have a playlists tab
 Kênh THVL Giải Trí UCruaM4824Rr_ry7fsD5Jwag 165 danh sách phát
   ! không đọc được kênh https://www.youtube.com/@HTVEntertainment ERROR: [youtube:tab] @HTVEntertainment/playlists: Unable to download API page: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
@@ -21,10 +21,9 @@ Kênh POPS Anime UCkgdDBHO7zl3tWIjldQeK7g 45 danh sách phát
 Kênh Ani-One Asia UC0wNSTMWIL3qaorLx0jie6A 36 danh sách phát
 Kênh TV360 Phim UCsgxmB2axV2hDvhYTFDrgbw 46 danh sách phát
   ! không đọc được kênh https://www.youtube.com/@HuaceCrotonTVVietnam ERROR: [youtube:tab] @HuaceCrotonTVVietnam/playlists: Unable to download API page: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
-Tab tong-tai tìm thấy 260
-Tab xuyen-khong tìm thấy 270
-Tab trong-sinh tìm thấy 253
-Tổng ứng viên 352 chọn 256
-  - bỏ phim không có tiếng Việt: [Trọn bộ] TỔNG TÀI HỌC CÁCH YÊU | Phim Ngôn Tình Ấn Độ: Nàng lọ lem cả
+Tab tong-tai tìm thấy 255
+Tab xuyen-khong tìm thấy 265
+Tab trong-sinh tìm thấy 251
+Tổng ứng viên 360 chọn 255
   - bỏ phim không có tiếng Việt: [ Trọn Bộ THUYẾT MINH ] Song Thế Sủng Phi 2 (The Eternal Love 2 双世宠妃 )
   - bỏ phim không có tiếng Việt: Phim Ngôn Tình Tổng Tài Trung Quốc Hay Mới Nhất 2026
