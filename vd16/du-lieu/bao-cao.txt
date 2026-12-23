@@ -1,9 +1,9 @@
-VD-16 · Báo cáo lấy phim 2026-12-22T23:10:02Z
-Tổng phim: 253
+VD-16 · Báo cáo lấy phim 2026-12-23T06:03:52Z
+Tổng phim: 251
 
-Tổng tài, hào môn (95 phim): MangoTV Vietnam ✓ ×4; Huace Croton TV Vietnam ✓ ×3; Phim Hay ® ✓ ×3; M-FILM ✓ ×2; iQIYI Phim Thuyết Minh ✓ ×2; TV360 Phim ✓ ×2; iQIYI Vietnam ✓ ×2; Vở kịch siêu hay ✓ ×1
-Xuyên không (88 phim): Phim4U ✓ ×5; Tiểu Kê Vietsub ✓ ×2; MangoTV Vietnam ✓ ×2; iQIYI Phim Thuyết Minh ✓ ×2; THVL Giải Trí ✓ ×2; Yêu Là Dính Drama ✓ ×1; YOUKU Vietnam ✓ ×1; Kênh TodayTV ✓ ×1
-Trọng sinh, báo thù (90 phim): YOUKU Vietnam ✓ ×4; Yêu Là Dính Drama ✓ ×3; SCTV Phim Việt Độc Quyền ✓ ×3; iQIYI Movie Vietnam ✓ ×3; iQIYI Vietnam ✓ ×3; CCAP Say Hi ✓ ×2; Kem Xôi TV - Viettel Media ✓ ×2; Tổng Tài Ngôn Tình ✓ ×2
+Tổng tài, hào môn (101 phim): Huace Croton TV Vietnam ✓ ×4; iQIYI Phim Thuyết Minh ✓ ×4; MangoTV Vietnam ✓ ×4; Phim Hay ® ✓ ×3; M-FILM ✓ ×2; YOUKU Vietnam ✓ ×2; TV360 Phim ✓ ×2; iQIYI Vietnam ✓ ×2
+Xuyên không (87 phim): Phim4U ✓ ×6; Tiểu Kê Vietsub ✓ ×2; MangoTV Vietnam ✓ ×2; iQIYI Phim Thuyết Minh ✓ ×2; THVL Giải Trí ✓ ×2; NetTV Official ✓ ×1; Phim Ngắn TV ✓ ×1; Yêu Là Dính Drama ✓ ×1
+Trọng sinh, báo thù (90 phim): YOUKU Vietnam ✓ ×5; iQIYI Movie Vietnam ✓ ×3; iQIYI Vietnam ✓ ×3; Yêu Là Dính Drama ✓ ×2; Huace Croton TV Vietnam ✓ ×2; KK Studio - Phim Điện Ảnh ✓ ×2; Hoa Thành Film - Chinese Drama VN ✓ ×2; Vở kịch siêu hay ✓ ×1
 
 Nhật ký:
 Kênh WeTV Vietnam UCH-_NjZ3ojREOwBZt-3pYLA 340 danh sách phát
@@ -21,10 +21,11 @@ Kênh POPS Anime UCkgdDBHO7zl3tWIjldQeK7g 45 danh sách phát
 Kênh Ani-One Asia UC0wNSTMWIL3qaorLx0jie6A 45 danh sách phát
 Kênh TV360 Phim UCsgxmB2axV2hDvhYTFDrgbw 46 danh sách phát
   ! không đọc được kênh https://www.youtube.com/@HuaceCrotonTVVietnam ERROR: [youtube:tab] @HuaceCrotonTVVietnam/playlists: Unable to download API page: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
-Tab tong-tai tìm thấy 257
-Tab xuyen-khong tìm thấy 252
-Tab trong-sinh tìm thấy 238
-Tổng ứng viên 363 chọn 256
+Tab tong-tai tìm thấy 256
+Tab xuyen-khong tìm thấy 271
+Tab trong-sinh tìm thấy 250
+Tổng ứng viên 363 chọn 255
+  - bỏ phim không có tiếng Việt: 【THUYẾT MINH FULL 】Hoa Thanh Ca | Phim cổ trang trinh thám bí ẩn xuyên
   ! bỏ PLHaEIfrrwYC8 ERROR: [youtube:tab] PLHaEIfrrwYC8: YouTube said: Danh sách phát không tồn tại.
   - bỏ phim không có tiếng Việt: [ Trọn Bộ THUYẾT MINH ] Song Thế Sủng Phi 2 (The Eternal Love 2 双世宠妃 )
   - bỏ phim không có tiếng Việt: Phim Ngôn Tình Tổng Tài Trung Quốc Hay Mới Nhất 2026
