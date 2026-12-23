@@ -32,6 +32,7 @@ ol{padding-left:20px;font-size:13.5px;line-height:1.6;color:#dbe8f8}
 .nh{padding:12px 4px;border-top:1px solid rgba(255,255,255,.08)}.nh>b{display:block;font-size:14.5px}.nh>span{font-size:12.5px;color:#a9bfdc}
 .ch{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.ch button{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:700 13.5px inherit;font-family:inherit;cursor:pointer}
 .ch button.y{background:#2e8b57;border-color:#2e8b57}.ch button.x{background:#c0392b;border-color:#c0392b}h3{font-size:14px;color:#FFE08A;margin:14px 0 4px}
+.che{-webkit-text-security:disc}
 </style></head><body>
 <header><h1>🔐 Quản trị khóa · NGUYÊN <b>ĐẠO</b> APPS</h1><div class="s" id="now">Đang tải trạng thái…</div></header>
 <div class="wrap">
@@ -39,7 +40,7 @@ ol{padding-left:20px;font-size:13.5px;line-height:1.6;color:#dbe8f8}
 <div class="card" id="cardAdm">
  <h2>🛠️ Quyền quản trị trên máy này</h2>
  <div class="note" id="admSt"></div>
- <div id="admIn" style="display:none;margin-top:10px"><input type="password" id="adm" placeholder="Dán mã quản trị hoặc link quản trị" autocomplete="off" aria-label="Mã quản trị">
+ <div id="admIn" style="display:none;margin-top:10px"><input type="text" id="adm" class="che" placeholder="Dán mã quản trị hoặc link quản trị" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Mã quản trị">
  <div class="tools" style="margin-top:8px"><button class="btn gold" onclick="saveAdm()">Mở quyền quản trị</button></div><div class="st" id="admMsg"></div></div>
  <div class="tools" style="margin-top:12px"><a class="btn ghost" href="../" target="_blank">↗ Xem trang chủ</a><button class="btn ghost" onclick="load(true)">⟳ Tải lại trạng thái</button></div>
 </div>
@@ -55,7 +56,7 @@ ol{padding-left:20px;font-size:13.5px;line-height:1.6;color:#dbe8f8}
   <li>Dán mã vào ô dưới, bấm <b>Lưu mã</b>. Mã chỉ lưu trên máy này.</li>
  </ol>
  <div class="tools" style="margin-top:10px"><a class="btn gold" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=Khoa%20Nguyen%20Dao%20Apps&amp;description=Bat%20tat%20khoa%20bao%20tri%20dao-pro-apps&amp;target_name=nnnamgimini5&amp;expires_in=none&amp;contents=write">↗ Tạo mã GitHub</a></div>
- <input type="password" id="tok" placeholder="Dán mã github_pat_… vào đây" autocomplete="off">
+ <input type="password" id="tok" placeholder="Dán mã github_pat_… vào đây" autocomplete="new-password">
  <div class="tools" style="margin-top:8px"><button class="btn gold" onclick="saveTok()">💾 Lưu mã</button></div>
  </div>
  <div class="st" id="tokSt"></div>
@@ -143,7 +144,7 @@ function kiem(v){var m=String(v||'').replace(/\s/g,'').match(/([A-Za-z0-9_-]{20,
 function admSt(){return kiem(ls('dp_lic_all')).then(function(c){ADM=c;$('admIn').style.display=c?'none':'';
  $('admSt').innerHTML=c?'✅ Máy này có <b>quyền quản trị</b>. Bấm <b>Vào xem</b> là mở được mọi app, kể cả app đang khóa; trong app có dải đỏ báo đang khóa. Khách vẫn thấy trang bảo trì.':'⚠️ Máy này <b>chưa có quyền quản trị</b> nên mở app đang khóa sẽ thấy trang bảo trì như khách. Dán mã quản trị một lần, máy này sẽ nhớ.';
  if(c)napNhap()})}
-function saveAdm(){$('admMsg').textContent='Đang kiểm tra mã…';kiem($('adm').value).then(function(c){if(!c){$('admMsg').innerHTML='<span class="er">Đây không phải mã quản trị. Anh chép lại trọn dòng mã.</span>';return}
+function saveAdm(){$('admMsg').textContent='Đang kiểm tra mã…';kiem($('adm').value).then(function(c){if(!c){$('admMsg').innerHTML='<span class="er">'+(/github_pat_|ghp_/.test($('adm').value)?'Đây là mã GitHub (của ô Kết nối lưu thay đổi), không phải mã quản trị.':'Đây không phải mã quản trị.')+' Ô đã được xóa trống, anh dán lại trọn dòng mã.</span>';$('adm').value='';return}
  ls('dp_lic_all',c);$('adm').value='';$('admMsg').textContent='';admSt()})}
 function napNhap(){fetch('ds-rieng.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(ADM)).then(function(h){return crypto.subtle.importKey('raw',h,'AES-GCM',false,['decrypt'])}).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:ub(j.iv)},k,ub(j.d))})})
  .then(function(b){DS=JSON.parse(new TextDecoder().decode(b));veNhap()}).catch(function(){$('nhSt').innerHTML='<span class="er">Không mở được danh sách. Tải lại trang rồi thử lại.</span>'})}
