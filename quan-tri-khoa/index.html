@@ -28,9 +28,21 @@ textarea{min-height:70px;resize:vertical}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.tools .btn{padding:8px 11px;font-size:13px}
 ol{padding-left:20px;font-size:13.5px;line-height:1.6;color:#dbe8f8}
 #search{margin-bottom:8px}
+.tools .btn,.go{min-height:44px}.go{display:inline-flex;align-items:center;padding:0 12px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff!important;font-weight:800;font-size:13px!important;white-space:nowrap}
+.nh{padding:12px 4px;border-top:1px solid rgba(255,255,255,.08)}.nh>b{display:block;font-size:14.5px}.nh>span{font-size:12.5px;color:#a9bfdc}
+.ch{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.ch button{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:700 13.5px inherit;font-family:inherit;cursor:pointer}
+.ch button.y{background:#2e8b57;border-color:#2e8b57}.ch button.x{background:#c0392b;border-color:#c0392b}h3{font-size:14px;color:#FFE08A;margin:14px 0 4px}
 </style></head><body>
 <header><h1>🔐 Quản trị khóa · NGUYÊN <b>ĐẠO</b> APPS</h1><div class="s" id="now">Đang tải trạng thái…</div></header>
 <div class="wrap">
+
+<div class="card" id="cardAdm">
+ <h2>🛠️ Quyền quản trị trên máy này</h2>
+ <div class="note" id="admSt"></div>
+ <div id="admIn" style="display:none;margin-top:10px"><input type="password" id="adm" placeholder="Dán mã quản trị hoặc link quản trị" autocomplete="off" aria-label="Mã quản trị">
+ <div class="tools" style="margin-top:8px"><button class="btn gold" onclick="saveAdm()">Mở quyền quản trị</button></div><div class="st" id="admMsg"></div></div>
+ <div class="tools" style="margin-top:12px"><a class="btn ghost" href="../" target="_blank">↗ Xem trang chủ</a><button class="btn ghost" onclick="load(true)">⟳ Tải lại trạng thái</button></div>
+</div>
 
 <div class="card" id="cardTok">
  <h2>🔑 Kết nối lưu thay đổi (làm 1 lần trên máy này)</h2>
@@ -65,10 +77,14 @@ ol{padding-left:20px;font-size:13.5px;line-height:1.6;color:#dbe8f8}
  <div id="list"></div>
 </div>
 
-<div class="card">
- <h2>🛠️ Quyền quản trị trên máy này</h2>
- <div class="note" id="admSt"></div>
- <div class="tools" style="margin-top:12px"><a class="btn ghost" href="../" target="_blank">↗ Xem trang chủ</a><button class="btn ghost" onclick="load(true)">⟳ Tải lại trạng thái</button></div>
+<div class="card" id="cardNh">
+ <h2>🚧 App sắp ra mắt, bản nháp</h2>
+ <div class="note" id="nhSt">Nhập mã quản trị ở đầu trang để xem danh sách này.</div>
+ <div id="nhList"></div>
+ <div id="nhSend" style="display:none"><div class="note" id="nhN" style="margin:12px 0 8px"></div>
+ <div class="tools"><button class="btn gold" onclick="gui(1)">Gửi Tèo xử lý</button><button class="btn ghost" onclick="gui(0)">Chép danh sách</button></div>
+ <div class="st" id="nhMsg"></div></div>
+</div>
 </div>
 </div>
 
@@ -77,7 +93,7 @@ ol{padding-left:20px;font-size:13.5px;line-height:1.6;color:#dbe8f8}
 <script>
 'use strict';
 var REPO='nnnamgimini5/dao-pro-apps',FILE='trang-thai.json',BR='gh-pages',API='https://api.github.com/repos/'+REPO+'/contents/'+FILE;
-var APPS=[["trang-chu", "", "Trang chủ Nguyên Đạo Apps"], ["kd14", "KD-14", "Gọi món theo bàn"], ["kd15", "KD-15", "Quản lý nhà nghỉ, khách sạn"], ["kd16", "KD-16", "Kho IMEI"], ["kd17", "KD-17", "Bán hàng Cà phê"], ["kd18", "KD-18", "Báo Giá Pro"], ["kd19", "KD-19", "Kho định lượng & Lãi lỗ"], ["kd20", "KD-20", "Data Hub · Báo cáo lợi nhuận cửa hàng"], ["kd21", "KD-21", "Nhân sự & Hợp đồng"], ["kh01", "KH-01", "THIÊN MỆNH · Lá số tử vi & xem tuổi làm nhà"], ["kh07", "KH-07", "Cờ Tướng · Kỳ Vương"], ["kh13", "KH-13", "Cờ Tướng Úp · Kỳ Vương"], ["khoa", "", "Trang khóa tự học"], ["thanh-toan", "", "Trang thanh toán"], ["tl08", "TL-08", "Khóa tự học Làm chủ Claude cho kỹ sư"], ["tl12", "TL-12", "Bộ giáo viên AI GV.AI"], ["tl12a10", "TL-12", "GV.AI Tiếng Anh 10"], ["tl12a8", "TL-12", "GV.AI Tiếng Anh 8"], ["tl12t10", "TL-12", "GV.AI Toán 10"], ["tl12t8", "TL-12", "GV.AI Toán 8"], ["tl20", "TL-20", "Cẩm nang QS (ebook)"], ["tl25", "TL-25", "Khóa tự học SketchUp + Claude"], ["tl26", "TL-26", "Khóa tự học Revit + Claude"], ["vd13", "VD-13", "Studio Video (tiện ích Chrome)"], ["vd14", "VD-14", "Studio Video (bản cũ)"], ["vd16", "VD-16", "Phim Tổng Tài"], ["vd17", "VD-17", "Phim Xuyên Không"], ["vd18", "VD-18", "Phim Trọng Sinh"], ["xd12", "XD-12", "Quy trình vận hành tập đoàn ABCD"], ["xd12-947b78", "XD-12", "Quy trình vận hành ABCD (bản riêng)"], ["xd18", "XD-18", "Nhật ký & Nghiệm thu"], ["xd19", "XD-19", "Dự toán AI"], ["xd20", "XD-20", "Ngân sách & Dòng tiền dự án"], ["xd21", "XD-21", "Hợp đồng & Văn bản XD"], ["xd22", "XD-22", "WBS & Dữ liệu gốc dự án"], ["xd24", "XD-24", "Tổ chức & Nhân sự dự án"], ["xd25", "XD-25", "Tiến độ"], ["xd26", "XD-26", "Kho vật tư công trình"], ["xd27", "XD-27", "Thanh toán & Công nợ"], ["xd28", "XD-28", "Sổ tay HSE · An toàn lao động"], ["xd29", "XD-29", "Hồ sơ dự thầu"], ["xd30", "XD-30", "Biện pháp thi công AI"], ["xd31", "XD-31", "Thư viện pháp luật xây dựng"], ["xd32", "XD-32", "Trình tự pháp lý dự án"], ["xd33", "XD-33", "Bảng điều hành chung"]];
+var APPS=[["trang-chu", "", "Trang chủ Nguyên Đạo Apps"], ["kd14", "KD-14", "Gọi món theo bàn"], ["kd15", "KD-15", "Quản lý nhà nghỉ, khách sạn"], ["kd16", "KD-16", "Kho IMEI"], ["kd17", "KD-17", "Bán hàng Cà phê"], ["kd18", "KD-18", "Báo Giá Pro"], ["kd19", "KD-19", "Kho định lượng & Lãi lỗ"], ["kd20", "KD-20", "Data Hub · Báo cáo lợi nhuận cửa hàng"], ["kd21", "KD-21", "Nhân sự & Hợp đồng"], ["kh01", "KH-01", "THIÊN MỆNH · Lá số tử vi & xem tuổi làm nhà"], ["kh07", "KH-07", "Cờ Tướng · Kỳ Vương"], ["kh13", "KH-13", "Cờ Tướng Úp · Kỳ Vương"], ["khoa", "", "Trang khóa tự học"], ["thanh-toan", "", "Trang thanh toán"], ["tl08", "TL-08", "Khóa tự học Làm chủ Claude cho kỹ sư"], ["tl12", "TL-12", "Bộ giáo viên AI GV.AI"], ["tl12a10", "TL-12", "GV.AI Tiếng Anh 10"], ["tl12a8", "TL-12", "GV.AI Tiếng Anh 8"], ["tl12t10", "TL-12", "GV.AI Toán 10"], ["tl12t8", "TL-12", "GV.AI Toán 8"], ["tl20", "TL-20", "Cẩm nang QS (ebook)"], ["tl25", "TL-25", "Khóa tự học SketchUp + Claude"], ["tl26", "TL-26", "Khóa tự học Revit + Claude"], ["vd10", "VD-10", "Tạo giọng đọc"], ["vd13", "VD-13", "Studio Video (tiện ích Chrome)"], ["vd14", "VD-14", "Studio Video (bản cũ)"], ["vd16", "VD-16", "Phim Tổng Tài"], ["vd17", "VD-17", "Phim Xuyên Không"], ["vd18", "VD-18", "Phim Trọng Sinh"], ["xd12", "XD-12", "Quy trình vận hành tập đoàn ABCD"], ["xd12-947b78", "XD-12", "Quy trình vận hành ABCD (bản riêng)"], ["xd18", "XD-18", "Nhật ký & Nghiệm thu"], ["xd19", "XD-19", "Dự toán AI"], ["xd20", "XD-20", "Ngân sách & Dòng tiền dự án"], ["xd21", "XD-21", "Hợp đồng & Văn bản XD"], ["xd22", "XD-22", "WBS & Dữ liệu gốc dự án"], ["xd24", "XD-24", "Tổ chức & Nhân sự dự án"], ["xd25", "XD-25", "Tiến độ"], ["xd26", "XD-26", "Kho vật tư công trình"], ["xd27", "XD-27", "Thanh toán & Công nợ"], ["xd28", "XD-28", "Sổ tay HSE · An toàn lao động"], ["xd29", "XD-29", "Hồ sơ dự thầu"], ["xd30", "XD-30", "Biện pháp thi công AI"], ["xd31", "XD-31", "Thư viện pháp luật xây dựng"], ["xd32", "XD-32", "Trình tự pháp lý dự án"], ["xd33", "XD-33", "Bảng điều hành chung"]];
 var ST={site:false,apps:{},msg:''},SHA=null,DIRTY=false;
 function $(i){return document.getElementById(i)}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
@@ -111,13 +127,37 @@ function render(){
  var q=nd($('search').value.trim()),h='';
  APPS.forEach(function(a){var id=a[0];if(q&&nd(a.join(' ')).indexOf(q)<0)return;var lk=!!ST.apps[id],eff=ST.site||lk;
   h+='<div class="row'+(ST.site?' dim':'')+'"><div class="n"><b>'+esc(a[2])+'</b><span>'+(a[1]?esc(a[1])+' · ':'')+'<a href="../'+(id==='trang-chu'?'':id+'/')+'" target="_blank">/'+esc(id==='trang-chu'?'':id)+'</a></span></div>'+
+  '<a class="go" target="_blank" href="../'+(id==='trang-chu'?'':id+'/')+'">Vào xem</a>'+
   '<span class="tag '+(eff?'off':'on')+'">'+(eff?'KHÓA':'MỞ')+'</span>'+
   '<label class="sw"><input type="checkbox" '+(lk?'checked':'')+' onchange="tg(\''+id+'\',this.checked)"><span></span></label></div>'});
  $('list').innerHTML=h||'<div class="note">Không thấy app phù hợp.</div>'}
 function tg(id,v){if(v)ST.apps[id]=true;else delete ST.apps[id];DIRTY=true;render()}
 function setAll(v){APPS.forEach(function(a){if(v)ST.apps[a[0]]=true;else delete ST.apps[a[0]]});DIRTY=true;render()}
-function admSt(){var c=ls('dp_lic_all');var ok=false;try{var m=String(c||'').match(/([A-Za-z0-9_-]{20,})\./);if(m){var t=m[1].replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';var pl=JSON.parse(decodeURIComponent(escape(atob(t))));ok=pl.a==='*'&&pl.n==='ADMIN2'}}catch(e){}
- $('admSt').innerHTML=ok?'✅ Máy này có <b>quyền quản trị</b>: khi khóa, anh vẫn vào mọi app để kiểm tra, xử lý yêu cầu nâng cấp; khách thì thấy trang bảo trì. Trong app có dải đỏ báo đang khóa.':'⚠️ Máy này chưa có quyền quản trị. Anh mở <b>link quản trị</b> (link có mã ADMIN2) một lần trên máy này, sau đó vào app lúc khóa vẫn được.'}
+/* Mã quản trị: kiểm chữ ký rồi mới lưu, cùng khóa công khai với bao-tri.js */
+var PUB={kty:'EC',x:'ErL7Q6LH9JXS49MONzas7XUv2JIPsjD7SjOKN_j-sog',y:'FbSq9-yueSYK2e6HQT869KBT5G2oiBwwy9vCNVANJVQ',crv:'P-256'},ADM=null,DS=[];
+function ub(t){t=String(t).replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';var b=atob(t),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function kiem(v){var m=String(v||'').replace(/\s/g,'').match(/([A-Za-z0-9_-]{20,})\.([A-Za-z0-9_-]{80,90})/),pl=null;if(!m)return Promise.resolve(null);
+ try{pl=JSON.parse(new TextDecoder().decode(ub(m[1])))}catch(e){}
+ if(!pl||pl.a!=='*'||pl.n!=='ADMIN2')return Promise.resolve(null);
+ return crypto.subtle.importKey('jwk',PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']).then(function(k){return crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,ub(m[2]),ub(m[1]))}).then(function(ok){return ok?m[0]:null}).catch(function(){return null})}
+function admSt(){return kiem(ls('dp_lic_all')).then(function(c){ADM=c;$('admIn').style.display=c?'none':'';
+ $('admSt').innerHTML=c?'✅ Máy này có <b>quyền quản trị</b>. Bấm <b>Vào xem</b> là mở được mọi app, kể cả app đang khóa; trong app có dải đỏ báo đang khóa. Khách vẫn thấy trang bảo trì.':'⚠️ Máy này <b>chưa có quyền quản trị</b> nên mở app đang khóa sẽ thấy trang bảo trì như khách. Dán mã quản trị một lần, máy này sẽ nhớ.';
+ if(c)napNhap()})}
+function saveAdm(){$('admMsg').textContent='Đang kiểm tra mã…';kiem($('adm').value).then(function(c){if(!c){$('admMsg').innerHTML='<span class="er">Đây không phải mã quản trị. Anh chép lại trọn dòng mã.</span>';return}
+ ls('dp_lic_all',c);$('adm').value='';$('admMsg').textContent='';admSt()})}
+function napNhap(){fetch('ds-rieng.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(ADM)).then(function(h){return crypto.subtle.importKey('raw',h,'AES-GCM',false,['decrypt'])}).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:ub(j.iv)},k,ub(j.d))})})
+ .then(function(b){DS=JSON.parse(new TextDecoder().decode(b));veNhap()}).catch(function(){$('nhSt').innerHTML='<span class="er">Không mở được danh sách. Tải lại trang rồi thử lại.</span>'})}
+function qd(){try{return JSON.parse(ls('dp_quyet')||'{}')}catch(e){return {}}}
+function chon(m,v){var q=qd();if(q[m]===v)delete q[m];else q[m]=v;ls('dp_quyet',JSON.stringify(q));veNhap()}
+function veNhap(){var q=qd(),h='';[1,0].forEach(function(g){h+='<h3>'+(g?'Đang ghi "Sắp có" trên trang chủ':'Chưa đưa lên web')+'</h3>';
+ DS.filter(function(a){return a[4]===g}).forEach(function(a){h+='<div class="nh"><b>'+esc(a[1])+'</b><span>'+esc(a[0])+' · '+esc(a[3])+'</span><div class="ch">'+(a[2]?'<a class="go" target="_blank" rel="noopener" href="'+esc(a[2])+'">Vào xem</a>':'')+
+ '<button type="button" class="'+(q[a[0]]===1?'y':'')+'" aria-pressed="'+(q[a[0]]===1)+'" onclick="chon(\''+a[0]+'\',1)">Làm tiếp</button><button type="button" class="'+(q[a[0]]===2?'x':'')+'" aria-pressed="'+(q[a[0]]===2)+'" onclick="chon(\''+a[0]+'\',2)">Bỏ</button></div></div>'})});
+ $('nhSt').textContent='Mở xem từng app rồi chọn Làm tiếp hoặc Bỏ. Bấm Bỏ chưa xóa gì, chỉ ghi vào danh sách gửi Tèo.';$('nhList').innerHTML=h;
+ var t=DS.filter(function(a){return q[a[0]]===1}).length,b=DS.filter(function(a){return q[a[0]]===2}).length;$('nhSend').style.display=t+b?'':'none';$('nhN').innerHTML='Đã chọn: <b>'+t+'</b> làm tiếp, <b>'+b+'</b> bỏ.'}
+function gui(mo){var q=qd(),f=function(v){return DS.filter(function(a){return q[a[0]]===v}).map(function(a){return '- '+a[0]+' · '+a[1]}).join('\n')||'- (không có)'};
+ var t='Tèo đọc file BAT-DAU-O-DAY.md trong kho dao-pro-apps-src và trang KH-12 trước.\nAnh đã xem các app sắp ra mắt và bản nháp, quyết định như sau.\n\nLÀM TIẾP:\n'+f(1)+'\n\nBỎ:\n'+f(2)+'\n\nCách làm: app bỏ thì gỡ khỏi trang chủ, ghi "Anh quyết định bỏ" ở Sheet KH-03; chưa xóa mã nguồn hay artifact, liệt kê cho anh xác nhận trước. App làm tiếp thì đề xuất thứ tự và việc cần làm của từng app, chờ anh duyệt.';
+ if(mo){window.open('https://claude.ai/code/new?q='+encodeURIComponent(t)+'&repo='+encodeURIComponent('nnnamgimini5/dao-pro-apps-src'),'_blank','noopener');$('nhMsg').textContent='Đã mở Claude với danh sách điền sẵn. Anh xem lại rồi bấm gửi.';return}
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('nhMsg').textContent='Đã chép danh sách.'}).catch(function(){$('nhMsg').innerHTML='<span class="er">Trình duyệt không cho chép. Anh dùng nút Gửi Tèo xử lý.</span>'})}
 function save(){
  if(!tok()){alert('Máy này chưa có mã lưu thay đổi. Làm mục 🔑 ở trên một lần trước.');$('cardTok').scrollIntoView({behavior:'smooth'});return}
  ST.site=$('site').checked;ST.msg=$('msg').value.trim();
