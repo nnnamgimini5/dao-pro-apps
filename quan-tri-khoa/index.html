@@ -64,7 +64,7 @@ ol{padding-left:20px;font-size:13.5px;line-height:1.6;color:#dbe8f8}
 
 <div class="card">
  <h2>🌐 Toàn bộ web</h2>
- <div class="big"><div class="t"><b>Khóa Nguyên Đạo Apps</b><div>Bật = khóa trang chủ và <b>tất cả</b> ứng dụng bên trong</div></div>
+ <div class="big"><div class="t"><b>Khóa Nguyên Đạo Apps</b><div>Bật = khóa trang chủ và <b>tất cả</b> ứng dụng bên trong. Người đã được cấp mã vẫn dùng bình thường</div></div>
  <label class="sw"><input type="checkbox" id="site" onchange="render()"><span></span></label></div>
  <div style="margin-top:12px"><div class="note" style="margin-bottom:6px">Lời nhắn hiện trên trang bảo trì (để trống = mặc định):</div>
  <textarea id="msg" placeholder="Các ứng dụng tạm ngưng để bảo trì, nâng cấp hệ thống."></textarea></div>
@@ -72,6 +72,7 @@ ol{padding-left:20px;font-size:13.5px;line-height:1.6;color:#dbe8f8}
 
 <div class="card">
  <h2>📱 Từng ứng dụng</h2>
+ <div class="note" style="margin-bottom:8px">Khóa chỉ chặn người <b>chưa có mã</b>. Ai đã được cấp mã của app nào thì vẫn mở được app đó.</div>
  <input type="text" id="search" placeholder="🔎 Tìm ứng dụng…" oninput="render()">
  <div class="tools"><button class="btn ghost" onclick="setAll(true)">🔒 Khóa hết app</button><button class="btn ghost" onclick="setAll(false)">🔓 Mở hết app</button></div>
  <div class="note" id="siteNote" style="display:none;margin-bottom:8px">⚠️ Đang khóa <b>toàn bộ web</b>: mọi app đều bị khóa, công tắc từng app chỉ có tác dụng khi mở khóa web.</div>
