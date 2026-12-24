@@ -1,9 +1,9 @@
-VD-16 · Báo cáo lấy phim 2026-12-23T22:58:57Z
-Tổng phim: 253
+VD-16 · Báo cáo lấy phim 2026-12-24T06:08:55Z
+Tổng phim: 252
 
-Tổng tài, hào môn (102 phim): MangoTV Vietnam ✓ ×4; Huace Croton TV Vietnam ✓ ×3; iQIYI Phim Thuyết Minh ✓ ×3; Phim Hay ® ✓ ×3; YOUKU Vietnam ✓ ×2; M-FILM ✓ ×2; TV360 Phim ✓ ×2; iQIYI Vietnam ✓ ×2
-Xuyên không (89 phim): Phim4U ✓ ×5; MangoTV Vietnam ✓ ×2; iQIYI Phim Thuyết Minh ✓ ×2; THVL Giải Trí ✓ ×2; NetTV Official ✓ ×1; Battrang Ceramics ✓ ×1; YOUKU Vietnam ✓ ×1; Yêu Là Dính Drama ✓ ×1
-Trọng sinh, báo thù (91 phim): YOUKU Vietnam ✓ ×5; Yêu Là Dính Drama ✓ ×4; iQIYI Movie Vietnam ✓ ×3; iQIYI Vietnam ✓ ×3; SCTV Phim Việt Độc Quyền ✓ ×2; KK Studio - Phim Điện Ảnh ✓ ×2; Hoa Thành Film - Chinese Drama VN ✓ ×2; Vũ Trụ Điện Ảnh ✓ ×1
+Tổng tài, hào môn (94 phim): iQIYI Phim Thuyết Minh ✓ ×4; MangoTV Vietnam ✓ ×4; Huace Croton TV Vietnam ✓ ×4; Phim Hay ® ✓ ×3; Vở kịch siêu hay ✓ ×2; YOUKU Vietnam ✓ ×2; TV360 Phim ✓ ×2; iQIYI Vietnam ✓ ×2
+Xuyên không (89 phim): Phim4U ✓ ×6; iQIYI Phim Thuyết Minh ✓ ×3; iQIYI Vietnam ✓ ×2; MangoTV Vietnam ✓ ×2; THVL Giải Trí ✓ ×2; KỊCH HIỆN ĐẠI ✓ ×1; YOUKU Vietnam ✓ ×1; Tiểu Kê Vietsub ✓ ×1
+Trọng sinh, báo thù (92 phim): YOUKU Vietnam ✓ ×5; SCTV Phim Việt Độc Quyền ✓ ×3; Yêu Là Dính Drama ✓ ×3; iQIYI Movie Vietnam ✓ ×3; iQIYI Vietnam ✓ ×3; Kem Xôi TV - Viettel Media ✓ ×2; Vở kịch siêu hay ✓ ×2; KK Studio - Phim Điện Ảnh ✓ ×2
 
 Nhật ký:
 Kênh WeTV Vietnam UCH-_NjZ3ojREOwBZt-3pYLA 341 danh sách phát
@@ -18,12 +18,12 @@ Kênh GMMTV UC8BzJM6_VbZTdiNLD4R1jxQ 400 danh sách phát
 Kênh Ch3Thailand UC48h7Dst_hX82HxOf3xJw_w 400 danh sách phát
 Kênh Muse Việt Nam UCcl68wy9AS1ttPyRVs9mh5w 0 danh sách phát
 Kênh POPS Anime UCkgdDBHO7zl3tWIjldQeK7g 45 danh sách phát
-Kênh Ani-One Asia UC0wNSTMWIL3qaorLx0jie6A 36 danh sách phát
+Kênh Ani-One Asia UC0wNSTMWIL3qaorLx0jie6A 40 danh sách phát
 Kênh TV360 Phim UCsgxmB2axV2hDvhYTFDrgbw 46 danh sách phát
   ! không đọc được kênh https://www.youtube.com/@HuaceCrotonTVVietnam ERROR: [youtube:tab] @HuaceCrotonTVVietnam/playlists: Unable to download API page: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
-Tab tong-tai tìm thấy 255
-Tab xuyen-khong tìm thấy 265
-Tab trong-sinh tìm thấy 251
-Tổng ứng viên 360 chọn 255
+Tab tong-tai tìm thấy 257
+Tab xuyen-khong tìm thấy 269
+Tab trong-sinh tìm thấy 258
+Tổng ứng viên 381 chọn 254
   - bỏ phim không có tiếng Việt: [ Trọn Bộ THUYẾT MINH ] Song Thế Sủng Phi 2 (The Eternal Love 2 双世宠妃 )
   - bỏ phim không có tiếng Việt: Phim Ngôn Tình Tổng Tài Trung Quốc Hay Mới Nhất 2026
