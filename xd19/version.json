@@ -1,8 +1,8 @@
 {
- "version": "2.2.0",
- "date": "23/12/2026",
- "note": "Thêm nút Cập nhật: báo bản mới, tình trạng hiệu lực của văn bản đang áp dụng.",
- "raSoat": "2026-12-23",
+ "version": "2.3.0",
+ "date": "24/12/2026",
+ "note": "Thêm tab Định mức: tra 7.265 mã theo Thông tư 38/2026 và 85/2026, tìm mã cho công tác, xuất Excel hao phí.",
+ "raSoat": "2026-12-24",
  "vb": [
   "Luật 135/2025/QH15",
   "NĐ 206/2026/NĐ-CP",
