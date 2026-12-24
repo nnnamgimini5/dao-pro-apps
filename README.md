@@ -9,7 +9,8 @@
 - XD-26 Kho vật tư: https://nnnamgimini5.github.io/dao-pro-apps/xd26/
 - XD-27 Thanh toán & Công nợ: https://nnnamgimini5.github.io/dao-pro-apps/xd27/
 - XD-32 Trình tự pháp lý dự án (miễn phí): https://nnnamgimini5.github.io/dao-pro-apps/xd32/
-- XD-34 Trợ lý chuyên gia AI xây dựng (miễn phí): https://nnnamgimini5.github.io/Tr-l-phong-v-n/
+- XD-34 Trợ lý chuyên gia AI xây dựng (dùng thử): https://nnnamgimini5.github.io/dao-pro-apps/xd34/
+- VL-07 Trợ lý quyền lợi người lao động (miễn phí, nhắn Zalo nhận mã): https://nnnamgimini5.github.io/dao-pro-apps/vl07/
 - XD-28 Sổ tay HSE: https://nnnamgimini5.github.io/dao-pro-apps/xd28/
 - XD-31 Thư viện pháp luật xây dựng: https://nnnamgimini5.github.io/dao-pro-apps/xd31/
 - XD-12 Quy trình vận hành tập đoàn ABCD: https://nnnamgimini5.github.io/dao-pro-apps/xd12/
