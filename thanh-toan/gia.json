@@ -1,5 +1,5 @@
 {
- "v": "2026-12-20",
+ "v": "2026-12-25",
  "tiers": {
   "cafe": "Mời cà phê",
   "pro": "Chuyên nghiệp",
@@ -328,6 +328,82 @@
     ]
    ],
    "lic": "xd27"
+  },
+  {
+   "k": "XD-31",
+   "n": "Thư viện pháp luật xây dựng",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/xd31/",
+   "t": "cafe",
+   "pr": [
+    [
+     "Trọn đời",
+     50000
+    ]
+   ],
+   "old": [
+    [
+     "Trọn đời",
+     50000
+    ]
+   ],
+   "lic": "xd31"
+  },
+  {
+   "k": "XD-32",
+   "n": "Trình tự pháp lý dự án (Luật Xây dựng 2025)",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/xd32/",
+   "t": "cafe",
+   "pr": [
+    [
+     "Trọn đời",
+     50000
+    ]
+   ],
+   "old": [
+    [
+     "Trọn đời",
+     50000
+    ]
+   ],
+   "lic": "xd32"
+  },
+  {
+   "k": "XD-33",
+   "n": "Bảng điều hành chung",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/xd33/",
+   "t": "cafe",
+   "pr": [
+    [
+     "Trọn đời",
+     50000
+    ]
+   ],
+   "old": [
+    [
+     "Trọn đời",
+     50000
+    ]
+   ],
+   "lic": "xd33"
+  },
+  {
+   "k": "XD-34",
+   "n": "Trợ lý chuyên gia AI xây dựng",
+   "u": "https://nnnamgimini5.github.io/dao-pro-apps/xd34/",
+   "t": "pro",
+   "pr": [
+    [
+     "Trọn đời",
+     499000
+    ]
+   ],
+   "old": [
+    [
+     "Trọn đời",
+     499000
+    ]
+   ],
+   "lic": "xd34"
   },
   {
    "k": "VD-13",

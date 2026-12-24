@@ -1,6 +1,6 @@
 /* Service worker Nguyên Đạo Apps: trang chủ mở được khi mất mạng, tự lấy bản mới.
    Chỉ phục vụ trang chủ và ảnh của trang chủ; app trong thư mục con tự lo phần của mình. */
-const CACHE='dp-home-20261225v667';
+const CACHE='dp-home-20261225v670';
 const CORE=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png','./thanh-toan/gia.json','./thanh-toan/hook.js','./bao-tri.js','./admin.js'];
 const ROOT=new URL('./',self.location).pathname;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});

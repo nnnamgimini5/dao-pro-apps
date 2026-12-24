@@ -1,7 +1,7 @@
 {
  "name": "XD-33 · Bảng điều hành chung Đạo Pro",
  "short_name": "Điều hành",
- "description": "Gom số liệu các app Đạo Pro, việc cần xử lý, báo cáo tuần",
+ "description": "Gom số liệu các app Nguyên Đạo, việc cần xử lý, báo cáo tuần",
  "lang": "vi",
  "start_url": "./",
  "scope": "./",
