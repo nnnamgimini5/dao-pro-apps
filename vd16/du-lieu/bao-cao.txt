@@ -1,9 +1,9 @@
-VD-16 · Báo cáo lấy phim 2026-12-24T22:57:56Z
+VD-16 · Báo cáo lấy phim 2026-12-25T06:03:55Z
 Tổng phim: 251
 
-Tổng tài, hào môn (98 phim): MangoTV Vietnam ✓ ×4; Huace Croton TV Vietnam ✓ ×4; iQIYI Phim Thuyết Minh ✓ ×3; Phim Hay ® ✓ ×3; Tổng Tài Ngôn Tình ✓ ×2; YOUKU Vietnam ✓ ×2; TV360 Phim ✓ ×2; Vua Phim ✓ ×1
-Xuyên không (89 phim): Phim4U ✓ ×4; Tiểu Kê Vietsub ✓ ×2; MangoTV Vietnam ✓ ×2; iQIYI Phim Thuyết Minh ✓ ×2; THVL Giải Trí ✓ ×2; NetTV Official ✓ ×1; 2K Sub ✓ ×1; Yêu Phim ✓ ×1
-Trọng sinh, báo thù (90 phim): YOUKU Vietnam ✓ ×5; iQIYI Vietnam ✓ ×3; Vũ Trụ Điện Ảnh ✓ ×1; Tùng vietsub ✓ ×1; Yêu Là Dính Drama ✓ ×1; Vở kịch siêu hay ✓ ×1; SCTV Phim Việt Độc Quyền ✓ ×1; Tổng Tài Ngôn Tình ✓ ×1
+Tổng tài, hào môn (98 phim): MangoTV Vietnam ✓ ×4; iQIYI Phim Thuyết Minh ✓ ×4; Huace Croton TV Vietnam ✓ ×3; Phim4U ✓ ×2; Tổng Tài Ngôn Tình ✓ ×2; YOUKU Vietnam ✓ ×2; TV360 Phim ✓ ×2; Phim Hay ® ✓ ×2
+Xuyên không (88 phim): Phim4U ✓ ×5; MangoTV Vietnam ✓ ×2; iQIYI Phim Thuyết Minh ✓ ×2; THVL Giải Trí ✓ ×2; Yêu Là Dính Drama ✓ ×1; Phim Ngắn TV ✓ ×1; NetTV Official ✓ ×1; Battrang Ceramics ✓ ×1
+Trọng sinh, báo thù (90 phim): YOUKU Vietnam ✓ ×4; Yêu Là Dính Drama ✓ ×3; iQIYI Movie Vietnam ✓ ×3; iQIYI Vietnam ✓ ×3; KK Studio - Phim Điện Ảnh ✓ ×2; SCTV Phim Việt Độc Quyền ✓ ×2; Hoa Thành Film - Chinese Drama VN ✓ ×2; ASIA - KHO PHIM ✓ ×1
 
 Nhật ký:
 Kênh WeTV Vietnam UCH-_NjZ3ojREOwBZt-3pYLA 341 danh sách phát
@@ -21,9 +21,10 @@ Kênh POPS Anime UCkgdDBHO7zl3tWIjldQeK7g 45 danh sách phát
 Kênh Ani-One Asia UC0wNSTMWIL3qaorLx0jie6A 40 danh sách phát
 Kênh TV360 Phim UCsgxmB2axV2hDvhYTFDrgbw 46 danh sách phát
   ! không đọc được kênh https://www.youtube.com/@HuaceCrotonTVVietnam ERROR: [youtube:tab] @HuaceCrotonTVVietnam/playlists: Unable to download API page: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
-Tab tong-tai tìm thấy 254
-Tab xuyen-khong tìm thấy 272
-Tab trong-sinh tìm thấy 236
-Tổng ứng viên 357 chọn 253
+Tab tong-tai tìm thấy 257
+Tab xuyen-khong tìm thấy 271
+Tab trong-sinh tìm thấy 258
+Tổng ứng viên 375 chọn 254
+  - bỏ phim không có tiếng Việt: [ Trọn Bộ THUYẾT MINH ] Điền Canh Kỷ (Phim Xuyên Không Romance on The 
   - bỏ phim không có tiếng Việt: [ Trọn Bộ THUYẾT MINH ] Song Thế Sủng Phi 2 (The Eternal Love 2 双世宠妃 )
   - bỏ phim không có tiếng Việt: Phim Ngôn Tình Tổng Tài Trung Quốc Hay Mới Nhất 2026
