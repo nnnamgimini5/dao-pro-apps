@@ -252,11 +252,11 @@ table.sg td,table.sg th{border:1px solid #cbd5e1;padding:5px}
 <nav class="tabs"><button class="tab on" data-v="home" type="button">📚 Học bài</button><button class="tab" data-v="noi" type="button">🎙 Nói chuyện</button><button class="tab" data-v="lab" type="button">🧪 Phòng Lab</button><button class="tab" data-v="polya" type="button">💡 Gia sư</button><button class="tab" data-v="exam" type="button">📝 Luyện thi</button></nav></header>
 <main><div id="view" class="view"></div></main>
 
-<link rel="stylesheet" href="../tl12/gv/noi.css?v=1.2.0"><script src="../tl12/gv/noi.js?v=1.2.0"></script>
+<link rel="stylesheet" href="../tl12/gv/noi.css?v=1.3.0"><link rel="stylesheet" href="../tl12/gv/xuat.css?v=1.3.0"><script src="../tl12/gv/xuat.js?v=1.3.0"></script><script src="../tl12/gv/noi.js?v=1.3.0"></script>
 <script>
 /* ===== GV.Tiếng Anh.10 · engine ===== */
 const r=String.raw;
-const VER="1.2.0";const APP={code:"GV.Tiếng Anh.10",grade:10,book:"Friends Global"};
+const VER="1.3.0";const APP={code:"GV.Tiếng Anh.10",grade:10,book:"Friends Global"};
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let ST=Object.assign({done:{},quiz:{},know:{},voice:true,rate:1,vname:"",exam:null,packs:[],photo:"",tmode:"cartoon",irr:{best:0}},LS.get("e10p",{}));
@@ -368,7 +368,7 @@ function viewHome(el){
  const stat={voc:[0,0],gram:[0,0],skill:[0,0]};UNITS.forEach(u=>u.L.forEach(([id,,s])=>{if(LESSONS[id]){stat[s][1]++;if(ST.done[id])stat[s][0]++}}));
  const tot=Object.values(stat).reduce((a,b)=>a+b[0],0),all=Object.values(stat).reduce((a,b)=>a+b[1],0);
  let h=`<div class="hero">${teacherHTML()}<div><b>Hello! ${window.GV&&ST.tmode==="nv"?GV.ten():"Cô"} là giáo viên Tiếng Anh của em!</b><p>${XH("Mỗi bài cô vừa nói tiếng Việt, vừa đọc mẫu tiếng Anh, có hình minh họa và bảng ghi chép như trên lớp. Bấm vào từ tiếng Anh bất kỳ để nghe cô đọc.")} Đã học ${tot}/${all} bài giảng có sẵn.</p>
- <div class="row"><button class="btn sm" style="color:#4338ca" onclick="nextLesson()">▶ Học bài tiếp theo</button><button class="btn sm" style="color:#4338ca" onclick="openTeacher()">📷 Đổi giáo viên</button><button class="btn sm" style="color:#4338ca" onclick="go('noi')">🎙 Nói chuyện với giáo viên AI</button></div></div></div>`;
+ <div class="row"><button class="btn sm" style="color:#4338ca" onclick="nextLesson()">▶ Học bài tiếp theo</button><button class="btn sm" style="color:#4338ca" onclick="openTeacher()">📷 Đổi giáo viên</button><button class="btn sm" style="color:#4338ca" onclick="go('noi')">🎙 Nói chuyện với giáo viên AI</button> ${window.GVXuat?`<button class="btn sm" style="color:#4338ca" onclick="GVXuat.chon()">📄 Xuất tài liệu</button>`:""}</div></div></div>`;
  h+=`<div class="card"><b>📖 Giáo trình cô đang dạy</b><div class="small" style="margin-top:4px">${esc(CURR.book)}. ${esc(CURR.note)} Mục lục tham chiếu: <a href="${CURR.src}" target="_blank" rel="noopener">xem tại đây</a>.</div></div>`;
  h+=`<div class="grid3">`+Object.keys(STRAND).map(k=>{const[a,b]=stat[k];return `<div class="card strand"><span class="pill ${STRAND[k][1]}">${STRAND[k][0]}</span><div class="big">${a}/${b} <span class="small">bài đã học</span></div><div class="bar"><i style="width:${barPct(a,b)}%"></i></div></div>`}).join("")+`</div>`;
  h+=`<h2>📚 Lộ trình sách Friends Global 10 (Chân trời sáng tạo)</h2><div class="small" style="margin-bottom:8px">Unit 1 đã có bài giảng đầy đủ. Các Unit còn lại sắp có; tên Unit và chủ điểm theo mục lục sách (<a href="${SRC}" target="_blank" rel="noopener">xem mục lục</a>).</div>`;
@@ -391,10 +391,10 @@ function viewLesson(el,id){const L=LESSONS[id];if(!L){go("home");return}
  <div class="lessonwrap"><div><div class="stage" id="stage"><div style="padding:60px 12px;text-align:center" class="small">Bấm <b>▶ Bắt đầu</b> để cô giảng bài.</div></div></div><div>
  <div class="teach" id="teach">${teacherHTML()}<div class="bubble" id="bub">${XH("Hello! Bấm nút ▶ để cô bắt đầu bài giảng nhé.")}</div></div></div></div>
  <div class="ctrl"><button class="btn" id="bPrev">⏮</button><button class="btn pri" id="bPlay">▶ Bắt đầu</button><button class="btn" id="bNext">⏭</button>
- <button class="btn sm" id="bRate">Tốc độ ${LP.rate}x</button><button class="btn sm" id="bVoice">${ST.voice?"🔊 Có giọng":"🔇 Chỉ phụ đề"}</button><button class="btn sm" id="bTch">📷 GV</button></div>
+ <button class="btn sm" id="bRate">Tốc độ ${LP.rate}x</button><button class="btn sm" id="bVoice">${ST.voice?"🔊 Có giọng":"🔇 Chỉ phụ đề"}</button><button class="btn sm" id="bTch">📷 GV</button>${window.GV?`<button class="btn pri sm" id="bHoi">${XH("🎙 Hỏi cô bài này")}</button>`:""}${window.GVXuat?`<button class="btn sm" id="bXuat">📄 Xuất bài</button>`:""}</div>
  <div class="small" id="vinfo"></div><div class="dots" id="dots">${LP.sc.map((_,i)=>`<i data-i="${i}"></i>`).join("")}</div>
  <div class="board" id="board"><div class="ln k">Bảng của cô — ý chính sẽ hiện ở đây (bấm từ tiếng Anh để nghe)</div></div><div id="after"></div>`;
- $("#bPlay").onclick=()=>{LP.playing?pauseLesson():playLesson()};$("#bNext").onclick=()=>jump(LP.i+1);$("#bPrev").onclick=()=>jump(Math.max(0,LP.i-1));$("#bTch").onclick=openTeacher;
+ $("#bPlay").onclick=()=>{LP.playing?pauseLesson():playLesson()};$("#bNext").onclick=()=>jump(LP.i+1);$("#bPrev").onclick=()=>jump(Math.max(0,LP.i-1));$("#bTch").onclick=openTeacher;if($("#bHoi"))$("#bHoi").onclick=()=>GV.hoi({ten:L.t,nd:L.scenes.flatMap(s=>s.b||[]).join("\n")});if($("#bXuat"))$("#bXuat").onclick=()=>{pauseLesson();GVXuat.chon(id)};
  $("#bRate").onclick=()=>{const rs=[.85,1,1.2];LP.rate=rs[(rs.indexOf(LP.rate)+1)%rs.length];ST.rate=LP.rate;save();$("#bRate").textContent="Tốc độ "+LP.rate+"x"};
  $("#bVoice").onclick=()=>{ST.voice=!ST.voice;save();TTS.stop();$("#bVoice").textContent=ST.voice?"🔊 Có giọng":"🔇 Chỉ phụ đề";vinfo()};
  $$("#dots i").forEach(d=>d.onclick=()=>jump(+d.dataset.i));vinfo();
@@ -526,7 +526,7 @@ function examSubmit(el){if(EX.done)return;EX.done=true;clearInterval(EXT);const 
 function askYes(msg,fn){const d=document.createElement("div");d.className="modal";d.innerHTML=`<div><h3>${msg}</h3><div class="row"><button class="btn pri" id="ay">Nộp bài</button><button class="btn" id="an">Làm tiếp</button></div></div>`;document.body.appendChild(d);$("#ay",d).onclick=()=>{d.remove();fn()};$("#an",d).onclick=()=>d.remove()}
 
 /* ---------- Cập nhật ---------- */
-const LOG=[["1.2.0","26/12/2026","Thêm thẻ Nói chuyện: trò chuyện trực tiếp với giáo viên AI bằng tiếng Việt, tiếng Anh hoặc song ngữ, cho học sinh, người lớn và giáo viên. Thêm 26 giáo viên là nhân vật AI có cử động và khẩu hình miệng."],["1.1.0","11/11/2026","Thêm Unit 2–8 (22 bài giảng: từ vựng, ngữ pháp, kỹ năng), thẻ và câu luyện thi bổ sung."],["1.0.0","11/11/2026","Bản đầu tiên: khung sách Friends Global 10 (Unit I và Unit 1–8), Unit 1 Feelings đủ 6 bài giảng song ngữ có giọng cô, 17 thẻ ghi nhớ, Phòng luyện (tạo câu quá khứ đơn, bất quy tắc, phát âm), Gia sư 4 bước và kiểm tra câu, đề thi thử 20 câu, tùy chọn ảnh giáo viên, nhạc nền, nút cập nhật."]];
+const LOG=[["1.3.0","26/12/2026","Xuất lý thuyết, bài giảng, thẻ ghi nhớ, câu hỏi, đề và buổi nói chuyện ra PDF, Word. Hỏi giáo viên ngay trong bài đang học, gửi được ảnh bài tập."],["1.2.0","26/12/2026","Thêm thẻ Nói chuyện: trò chuyện trực tiếp với giáo viên AI bằng tiếng Việt, tiếng Anh hoặc song ngữ, cho học sinh, người lớn và giáo viên. Thêm 26 giáo viên là nhân vật AI có cử động và khẩu hình miệng."],["1.1.0","11/11/2026","Thêm Unit 2–8 (22 bài giảng: từ vựng, ngữ pháp, kỹ năng), thẻ và câu luyện thi bổ sung."],["1.0.0","11/11/2026","Bản đầu tiên: khung sách Friends Global 10 (Unit I và Unit 1–8), Unit 1 Feelings đủ 6 bài giảng song ngữ có giọng cô, 17 thẻ ghi nhớ, Phòng luyện (tạo câu quá khứ đơn, bất quy tắc, phát âm), Gia sư 4 bước và kiểm tra câu, đề thi thử 20 câu, tùy chọn ảnh giáo viên, nhạc nền, nút cập nhật."]];
 function openUpdate(){const d=document.createElement("div");d.className="modal";d.innerHTML=`<div><h3>Phiên bản ${VER}</h3>${LOG.map(l=>`<div class="info"><b>${l[0]}</b> · ${l[1]}<br>${l[2]}</div>`).join("")}<div class="row" style="margin-top:12px"><button class="btn pri" id="ureload">⟳ Kiểm tra và tải bản mới nhất</button><label class="btn" for="upack">📦 Nạp gói bài giảng (.json)</label><input type="file" id="upack" accept=".json,application/json" hidden></div><div class="small" style="margin-top:8px">Gói bài giảng là tệp .json chứa thêm bài giảng, thẻ ghi nhớ hoặc câu hỏi mới. Đã nạp: ${ST.packs.length} gói.</div><div class="row" style="margin-top:10px"><button class="btn sm" id="uclose">Đóng</button>${ST.packs.length?`<button class="btn sm" id="uclear">Xóa các gói đã nạp</button>`:""}</div></div>`;document.body.appendChild(d);
  d.onclick=e=>{if(e.target===d)d.remove()};$("#uclose",d).onclick=()=>d.remove();$("#ureload",d).onclick=()=>{toast("Đang tải lại bản mới nhất…");setTimeout(()=>{location.reload()},500)};
  const cl=$("#uclear",d);if(cl)cl.onclick=()=>{ST.packs=[];save();toast("Đã xóa. Mở lại app để áp dụng.");d.remove()};
@@ -893,7 +893,7 @@ SKL("u8c",8,"Listening: Intentions of the speaker",[["Tone","nghe giọng điệ
 ["g8","gram","Past simple: phủ định","S + {didn't} + V (nguyên mẫu)","I {didn't} watch TV last night.","didn't watched ✘ → didn't watch ✔"],
 ["g9","gram","Past simple: câu hỏi Yes / No","{Did} + S + V (nguyên mẫu)?","{Did} you see her? — Yes, I {did}. / No, I {didn't}.","Sau Did, động từ về nguyên mẫu."],
 ["g10","gram","Past simple: câu hỏi Wh-","Wh-word + {did} + S + V?","{Where did} she go? {What did} you do?","Hỏi về chủ ngữ: Who called you? (không dùng did)."]
-].forEach(([id,s,t,f,ex,tip])=>CARDS.push({id,s,t,f,ex,tip}));
+].forEach(([id,s,t,f,ex,tip])=>CARDS.push({id,u:1,s,t,f,ex,tip}));
 
 /* ---- Gia sư: bài mẫu 4 bước ---- */
 const PROBS=[
@@ -945,7 +945,7 @@ const EXAM=[
 ["6","Past perfect","had + V3","The shop had closed when I arrived.","Hành động xảy ra trước dùng had V3."],
 ["7","Modals of deduction","must · might · can't + V","He must be tired.","must (chắc đúng), can't (chắc sai)."],
 ["8","The passive","am/is/are + V3 · was/were + V3","The phone was invented in 1876.","Dùng by + tác nhân nếu cần."]
-].forEach(([u,t,f,ex,tip],i)=>CARDS.push({id:"n"+i,s:"gram",t:"Unit "+u+" · "+t,f,ex,tip}));
+].forEach(([u,t,f,ex,tip],i)=>CARDS.push({id:"n"+i,u:+u,s:"gram",t:"Unit "+u+" · "+t,f,ex,tip}));
 [
 {s:"gram",q:"I ____ a book when the phone rang.",o:["was reading","read","am reading","have read"],a:0,w:"Hành động đang diễn ra bị xen: past continuous."},
 {s:"gram",q:"How ____ money do you have?",o:["much","many","few","a few"],a:0,w:"money không đếm được."},
