@@ -249,13 +249,14 @@ table.sg td,table.sg th{border:1px solid #cbd5e1;padding:5px}
 @media (prefers-reduced-motion:reduce){.mzb .eq i{animation:none}}
 </style></head><body>
 <header class="top"><div class="hrow"><div class="logo">GV</div><div class="ttl"><b>GV.AI.Tiếng Anh 8</b><span>Tiếng Anh 8 · Friends Plus</span></div><button class="vbtn" id="vbtn" type="button">v1</button></div>
-<nav class="tabs"><button class="tab on" data-v="home" type="button">📚 Học bài</button><button class="tab" data-v="lab" type="button">🧪 Phòng Lab</button><button class="tab" data-v="polya" type="button">💡 Gia sư</button><button class="tab" data-v="exam" type="button">📝 Luyện thi</button></nav></header>
+<nav class="tabs"><button class="tab on" data-v="home" type="button">📚 Học bài</button><button class="tab" data-v="noi" type="button">🎙 Nói chuyện</button><button class="tab" data-v="lab" type="button">🧪 Phòng Lab</button><button class="tab" data-v="polya" type="button">💡 Gia sư</button><button class="tab" data-v="exam" type="button">📝 Luyện thi</button></nav></header>
 <main><div id="view" class="view"></div></main>
 
+<link rel="stylesheet" href="../tl12/gv/noi.css?v=1.2.0"><script src="../tl12/gv/noi.js?v=1.2.0"></script>
 <script>
 /* ===== GV.Tiếng Anh.10 · engine ===== */
 const r=String.raw;
-const VER="1.1.0";const APP={code:"GV.AI.Tiếng Anh 8",grade:8,book:"Friends Plus"};
+const VER="1.2.0";const APP={code:"GV.AI.Tiếng Anh 8",grade:8,book:"Friends Plus"};
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let ST=Object.assign({done:{},quiz:{},know:{},voice:true,rate:1,vname:"",exam:null,packs:[],photo:"",tmode:"cartoon",irr:{best:0}},LS.get("e8p",{}));
@@ -276,17 +277,19 @@ function teacherSVG(){return `<svg class="tchr-svg" viewBox="0 0 100 112" aria-h
 <g fill="none" stroke="#475569" stroke-width="1.6"><circle cx="41" cy="45" r="7.5"/><circle cx="59" cy="45" r="7.5"/><path d="M48.5 45h3"/></g>
 <circle cx="34" cy="54" r="3.4" fill="#fda4af" opacity=".6"/><circle cx="66" cy="54" r="3.4" fill="#fda4af" opacity=".6"/>
 <ellipse class="mouth" cx="50" cy="58" rx="5" ry="2" fill="#9f1239"/></svg>`}
-function teacherHTML(){return (ST.tmode==="photo"&&ST.photo)?`<div class="tchr tphoto"><img alt="" src="${ST.photo}"></div>`:`<div class="tchr">${teacherSVG()}</div>`}
+function teacherHTML(){if(ST.tmode==="nv"&&window.GV)return GV.the();return (ST.tmode==="photo"&&ST.photo)?`<div class="tchr tphoto"><img alt="" src="${ST.photo}"></div>`:`<div class="tchr">${teacherSVG()}</div>`}
 function refreshTeacher(){$$(".tchr").forEach(e=>{const d=document.createElement("div");d.innerHTML=teacherHTML();e.replaceWith(d.firstChild)})}
 function setPhoto(f){const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=256;const s=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/4>0?(im.height-s)/4:0,s,s,0,0,256,256);
  ST.photo=c.toDataURL("image/jpeg",.82);ST.tmode="photo";save();toast("Đã đặt ảnh giáo viên");refreshTeacher()};im.onerror=()=>toast("Không đọc được ảnh này");im.src=rd.result};rd.readAsDataURL(f)}
+if(window.GV&&!ST.nvm){ST.nvm=1;if(ST.tmode!=="photo")ST.tmode="nv"}
 function openTeacher(){const d=document.createElement("div");d.className="modal";
- d.innerHTML=`<div><h3>👩‍🏫 Giáo viên của em</h3><div class="small">Chọn cô giáo hoạt hình (miệng nhép theo lời giảng) hoặc tải ảnh giáo viên của riêng em. Ảnh được giữ nguyên, viền sáng nhịp theo giọng đọc; app không vẽ hay làm biến dạng khuôn mặt. Ảnh chỉ lưu trong trình duyệt này.</div>
+ d.innerHTML=`<div><h3>👩‍🏫 Giáo viên của em</h3><div class="small">Chọn một trong 26 nhân vật AI có cử động và khẩu hình, cô giáo hoạt hình (miệng nhép theo lời giảng) hoặc tải ảnh giáo viên của riêng em. Ảnh được giữ nguyên, viền sáng nhịp theo giọng đọc; app không vẽ hay làm biến dạng khuôn mặt. Ảnh chỉ lưu trong trình duyệt này.</div>
  <div class="row" style="margin:12px 0"><div style="width:80px">${(ST.tmode==="photo"&&ST.photo)?`<div class="tphoto"><img alt="" src="${ST.photo}"></div>`:`<div>${teacherSVG()}</div>`}</div>
  <div class="row" style="flex:1"><label class="btn pri" for="tfile">📷 Tải ảnh giáo viên</label><input type="file" id="tfile" accept="image/*" hidden>
- <button class="btn" id="tcar">🎨 Dùng cô hoạt hình</button>${ST.photo?`<button class="btn" id="tuse">🖼 Dùng ảnh đã tải</button><button class="btn sm" id="tdel">🗑 Xóa ảnh</button>`:""}</div></div><button class="btn sm" id="tclose">Đóng</button></div>`;
+ ${window.GV?`<button class="btn pri" id="tnv">🧑‍🏫 Chọn nhân vật AI</button>`:""}<button class="btn" id="tcar">🎨 Dùng cô hoạt hình</button>${ST.photo?`<button class="btn" id="tuse">🖼 Dùng ảnh đã tải</button><button class="btn sm" id="tdel">🗑 Xóa ảnh</button>`:""}</div></div><button class="btn sm" id="tclose">Đóng</button></div>`;
  document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.remove()};$("#tclose",d).onclick=()=>d.remove();
  $("#tfile",d).onchange=e=>{const f=e.target.files[0];if(f){setPhoto(f);d.remove()}};
+ if($("#tnv",d))$("#tnv",d).onclick=()=>{d.remove();GV.chonNV()};
  $("#tcar",d).onclick=()=>{ST.tmode="cartoon";save();refreshTeacher();d.remove();toast("Đã chọn cô hoạt hình")};
  const u=$("#tuse",d);if(u)u.onclick=()=>{ST.tmode="photo";save();refreshTeacher();d.remove()};
  const x=$("#tdel",d);if(x)x.onclick=()=>{ST.photo="";ST.tmode="cartoon";save();refreshTeacher();d.remove();toast("Đã xóa ảnh")}}
@@ -326,12 +329,14 @@ const TTS={vi:null,en:null,
  speak(text,done,rate){if(!TTS.ok())return false;TTS.stop();
   const q=[];text.split(/(«[^»]*»)/).forEach(p=>{if(!p.trim())return;if(p[0]==="«")q.push({t:p.slice(1,-1),l:"en"});else(p.match(/[^.!?…]+[.!?…]*/g)||[p]).forEach(x=>{if(x.trim())q.push({t:x.trim(),l:"vi"})})});
   let i=0,fin=false;const end=()=>{if(fin)return;fin=true;clearTimeout(wd);done()};const wd=setTimeout(end,text.length*110/rate+6000);
-  const step=()=>{if(fin)return;if(i>=q.length)return end();const it=q[i++];const v=it.l==="en"?TTS.en:TTS.vi;
+  const step=()=>{if(fin)return;if(i>=q.length)return end();const it=q[i++];const v=(nvOn()&&!(it.l==="vi"&&ST.vname)&&GV.giong(it.l))||(it.l==="en"?TTS.en:TTS.vi);
    if(!v){setTimeout(step,Math.max(300,it.t.length*(it.l==="vi"?55:80)/rate));return}
-   const u=new SpeechSynthesisUtterance(it.t);u.lang=it.l==="en"?"en-US":"vi-VN";u.voice=v;u.rate=it.l==="en"?rate*.9:rate;u.pitch=1.05;u.onboundary=TTS.beat;u.onend=step;u.onerror=step;speechSynthesis.speak(u)};
+   const u=new SpeechSynthesisUtterance(it.t);u.lang=it.l==="en"?"en-US":"vi-VN";u.voice=v;u.rate=it.l==="en"?rate*.9:rate;u.pitch=1.05;u.onboundary=TTS.beat;u.onend=step;u.onerror=step;if(window.GV)GV.bat(u,it.l);speechSynthesis.speak(u)};
   step();return true},
  say(t,lang){if(!(lang==="vi"?TTS.vi:TTS.en)){toast(lang==="vi"?"Máy chưa có giọng tiếng Việt":"Máy chưa có giọng tiếng Anh");return false}
-  TTS.stop();const u=new SpeechSynthesisUtterance(t);u.lang=lang==="vi"?"vi-VN":"en-US";u.voice=lang==="vi"?TTS.vi:TTS.en;u.rate=.88;u.onboundary=TTS.beat;speechSynthesis.speak(u);return true}};
+  TTS.stop();const u=new SpeechSynthesisUtterance(t);u.lang=lang==="vi"?"vi-VN":"en-US";u.voice=lang==="vi"?TTS.vi:TTS.en;u.rate=.88;u.onboundary=TTS.beat;if(window.GV)GV.bat(u,lang);speechSynthesis.speak(u);return true}};
+/* chọn nhân vật là thầy thì lời giảng xưng thầy, giọng theo nhân vật */
+const nvOn=()=>window.GV&&ST.tmode==="nv",XH=t=>nvOn()?GV.xungHo(t):t;
 function sayEn(t){if(LP&&LP.playing)pauseLesson();TTS.say(t,"en")}
 document.addEventListener("click",e=>{const n=e.target.closest&&e.target.closest(".en[data-s]");if(n)sayEn(n.dataset.s)});
 
@@ -352,8 +357,9 @@ const CURR={book:"Tiếng Anh 8 · Friends Plus (bộ Chân trời sáng tạo, 
 
 /* ---------- Giao diện chung ---------- */
 let VIEW="home",LP=null;
-function go(v,arg){stopLesson();VIEW=v;$$(".tab").forEach(b=>b.classList.toggle("on",b.dataset.v===(v==="lesson"?"home":v)));const el=$("#view");el.innerHTML="";el.className="view";void el.offsetWidth;
- ({home:viewHome,lesson:viewLesson,lab:viewLab,polya:viewTutor,exam:viewExam})[v](el,arg);window.scrollTo({top:0})}
+function viewNoi(el){if(window.GV)GV.xem(el);else el.innerHTML=`<div class="info">Chưa tải được phần nói chuyện. Kiểm tra mạng rồi tải lại trang.</div>`}
+function go(v,arg){if(window.GV)GV.roi();stopLesson();VIEW=v;$$(".tab").forEach(b=>b.classList.toggle("on",b.dataset.v===(v==="lesson"?"home":v)));const el=$("#view");el.innerHTML="";el.className="view";void el.offsetWidth;
+ ({home:viewHome,lesson:viewLesson,noi:viewNoi,lab:viewLab,polya:viewTutor,exam:viewExam})[v](el,arg);window.scrollTo({top:0})}
 const barPct=(a,b)=>b?Math.round(a*100/b):0;
 
 /* ---------- Trang chủ ---------- */
@@ -361,8 +367,8 @@ let CARDF="all",CARDI=0;
 function viewHome(el){
  const stat={voc:[0,0],gram:[0,0],skill:[0,0]};UNITS.forEach(u=>u.L.forEach(([id,,s])=>{if(LESSONS[id]){stat[s][1]++;if(ST.done[id])stat[s][0]++}}));
  const tot=Object.values(stat).reduce((a,b)=>a+b[0],0),all=Object.values(stat).reduce((a,b)=>a+b[1],0);
- let h=`<div class="hero">${teacherHTML()}<div><b>Hello! Cô là giáo viên Tiếng Anh của em!</b><p>Mỗi bài cô vừa nói tiếng Việt, vừa đọc mẫu tiếng Anh, có hình minh họa và bảng ghi chép như trên lớp. Bấm vào từ tiếng Anh bất kỳ để nghe cô đọc. Đã học ${tot}/${all} bài giảng có sẵn.</p>
- <div class="row"><button class="btn sm" style="color:#4338ca" onclick="nextLesson()">▶ Học bài tiếp theo</button><button class="btn sm" style="color:#4338ca" onclick="openTeacher()">📷 Đổi giáo viên</button></div></div></div>`;
+ let h=`<div class="hero">${teacherHTML()}<div><b>Hello! ${window.GV&&ST.tmode==="nv"?GV.ten():"Cô"} là giáo viên Tiếng Anh của em!</b><p>${XH("Mỗi bài cô vừa nói tiếng Việt, vừa đọc mẫu tiếng Anh, có hình minh họa và bảng ghi chép như trên lớp. Bấm vào từ tiếng Anh bất kỳ để nghe cô đọc.")} Đã học ${tot}/${all} bài giảng có sẵn.</p>
+ <div class="row"><button class="btn sm" style="color:#4338ca" onclick="nextLesson()">▶ Học bài tiếp theo</button><button class="btn sm" style="color:#4338ca" onclick="openTeacher()">📷 Đổi giáo viên</button><button class="btn sm" style="color:#4338ca" onclick="go('noi')">🎙 Nói chuyện với giáo viên AI</button></div></div></div>`;
  h+=`<div class="card"><b>📖 Giáo trình cô đang dạy</b><div class="small" style="margin-top:4px">${esc(CURR.book)}. ${esc(CURR.note)} Mục lục tham chiếu: <a href="${CURR.src}" target="_blank" rel="noopener">xem tại đây</a>.</div></div>`;
  h+=`<div class="grid3">`+Object.keys(STRAND).map(k=>{const[a,b]=stat[k];return `<div class="card strand"><span class="pill ${STRAND[k][1]}">${STRAND[k][0]}</span><div class="big">${a}/${b} <span class="small">bài đã học</span></div><div class="bar"><i style="width:${barPct(a,b)}%"></i></div></div>`}).join("")+`</div>`;
  h+=`<h2>📚 Lộ trình sách Friends Plus 8 (Chân trời sáng tạo)</h2><div class="small" style="margin-bottom:8px">Unit 1 đã có bài giảng đầy đủ. Các Unit còn lại sắp có; tên Unit và chủ điểm theo mục lục sách (<a href="${SRC}" target="_blank" rel="noopener">xem mục lục</a>).</div>`;
@@ -383,7 +389,7 @@ function viewLesson(el,id){const L=LESSONS[id];if(!L){go("home");return}
  LP={id,L,sc:L.scenes,i:-1,playing:false,tok:0,rate:ST.rate||1,timer:null};
  el.innerHTML=`<div class="small"><a href="#" onclick="go('home');return false">← Lộ trình</a> · Unit ${L.u}</div><h2>${esc(L.t)}</h2>
  <div class="lessonwrap"><div><div class="stage" id="stage"><div style="padding:60px 12px;text-align:center" class="small">Bấm <b>▶ Bắt đầu</b> để cô giảng bài.</div></div></div><div>
- <div class="teach" id="teach">${teacherHTML()}<div class="bubble" id="bub">Hello! Bấm nút ▶ để cô bắt đầu bài giảng nhé.</div></div></div></div>
+ <div class="teach" id="teach">${teacherHTML()}<div class="bubble" id="bub">${XH("Hello! Bấm nút ▶ để cô bắt đầu bài giảng nhé.")}</div></div></div></div>
  <div class="ctrl"><button class="btn" id="bPrev">⏮</button><button class="btn pri" id="bPlay">▶ Bắt đầu</button><button class="btn" id="bNext">⏭</button>
  <button class="btn sm" id="bRate">Tốc độ ${LP.rate}x</button><button class="btn sm" id="bVoice">${ST.voice?"🔊 Có giọng":"🔇 Chỉ phụ đề"}</button><button class="btn sm" id="bTch">📷 GV</button></div>
  <div class="small" id="vinfo"></div><div class="dots" id="dots">${LP.sc.map((_,i)=>`<i data-i="${i}"></i>`).join("")}</div>
@@ -401,11 +407,11 @@ function speaking(b){const t=$("#teach");if(t)t.classList.toggle("speaking",b)}
 function plain(s){return s.replace(/[«»]/g,"")}
 function runScene(i){renderScene(i);const s=LP.sc[i],tok=++LP.tok;speaking(true);
  const after=()=>{if(!LP||tok!==LP.tok||!LP.playing)return;speaking(false);LP.timer=setTimeout(()=>{if(!LP||tok!==LP.tok||!LP.playing)return;i+1<LP.sc.length?runScene(i+1):finishLesson()},(s.pause??.8)*1000/LP.rate)};
- if(!TTS.speak(s.say,after,LP.rate))LP.timer=setTimeout(after,Math.max(2800,plain(s.say).length*75/LP.rate))}
+ if(!TTS.speak(XH(s.say),after,LP.rate))LP.timer=setTimeout(after,Math.max(2800,plain(s.say).length*75/LP.rate))}
 function renderScene(i){LP.i=i;const s=LP.sc[i];
  let fig=null;for(let k=i;k>=0;k--)if(LP.sc[k].fig){fig=LP.sc[k].fig;break}
  if(fig&&(s.fig||LP.shown!==fig)){$("#stage").innerHTML=figHTML(fig);LP.shown=fig}else if(!fig)$("#stage").innerHTML=`<div style="padding:50px 12px;text-align:center" class="small">Cô đang giảng…</div>`;
- $("#bub").innerHTML=BUB(s.say);
+ $("#bub").innerHTML=BUB(XH(s.say));
  let lines=[];for(let k=0;k<=i;k++){if(LP.sc[k].clear)lines=[];(LP.sc[k].b||[]).forEach(t=>lines.push({t,k}))}
  $("#board").innerHTML=lines.length?lines.map(l=>{const m=/^([hkw])\|/.exec(l.t);const cls=m?m[1]:"";const tx=m?l.t.slice(2):l.t;return `<div class="ln ${cls}" ${l.k===i?"":'style="animation:none"'}>${M(tx)}</div>`}).join(""):`<div class="ln k">…</div>`;
  $$("#dots i").forEach((d,k)=>{d.classList.toggle("on",k<i);d.classList.toggle("cur",k===i)})}
@@ -524,7 +530,7 @@ function examSubmit(el){if(EX.done)return;EX.done=true;clearInterval(EXT);const 
 function askYes(msg,fn){const d=document.createElement("div");d.className="modal";d.innerHTML=`<div><h3>${msg}</h3><div class="row"><button class="btn pri" id="ay">Nộp bài</button><button class="btn" id="an">Làm tiếp</button></div></div>`;document.body.appendChild(d);$("#ay",d).onclick=()=>{d.remove();fn()};$("#an",d).onclick=()=>d.remove()}
 
 /* ---------- Cập nhật ---------- */
-const LOG=[["1.1.0","11/11/2026","Thêm Unit 2–8 (21 bài giảng: từ vựng, ngữ pháp, kỹ năng), thẻ và câu luyện thi bổ sung."],["1.0.0","11/11/2026","Bản đầu tiên: khung sách Friends Plus 8 (Starter Unit và Unit 1–8), Unit 1 Fads and Fashions đủ 6 bài giảng song ngữ có giọng cô, 14 thẻ ghi nhớ, phòng luyện, gia sư 4 bước, đề thi thử 20 câu, mục giáo trình cô đang dạy."]];
+const LOG=[["1.2.0","26/12/2026","Thêm thẻ Nói chuyện: trò chuyện trực tiếp với giáo viên AI bằng tiếng Việt, tiếng Anh hoặc song ngữ, cho học sinh, người lớn và giáo viên. Thêm 26 giáo viên là nhân vật AI có cử động và khẩu hình miệng."],["1.1.0","11/11/2026","Thêm Unit 2–8 (21 bài giảng: từ vựng, ngữ pháp, kỹ năng), thẻ và câu luyện thi bổ sung."],["1.0.0","11/11/2026","Bản đầu tiên: khung sách Friends Plus 8 (Starter Unit và Unit 1–8), Unit 1 Fads and Fashions đủ 6 bài giảng song ngữ có giọng cô, 14 thẻ ghi nhớ, phòng luyện, gia sư 4 bước, đề thi thử 20 câu, mục giáo trình cô đang dạy."]];
 function openUpdate(){const d=document.createElement("div");d.className="modal";d.innerHTML=`<div><h3>Phiên bản ${VER}</h3>${LOG.map(l=>`<div class="info"><b>${l[0]}</b> · ${l[1]}<br>${l[2]}</div>`).join("")}<div class="row" style="margin-top:12px"><button class="btn pri" id="ureload">⟳ Kiểm tra và tải bản mới nhất</button><label class="btn" for="upack">📦 Nạp gói bài giảng (.json)</label><input type="file" id="upack" accept=".json,application/json" hidden></div><div class="small" style="margin-top:8px">Gói bài giảng là tệp .json chứa thêm bài giảng, thẻ ghi nhớ hoặc câu hỏi mới. Đã nạp: ${ST.packs.length} gói.</div><div class="row" style="margin-top:10px"><button class="btn sm" id="uclose">Đóng</button>${ST.packs.length?`<button class="btn sm" id="uclear">Xóa các gói đã nạp</button>`:""}</div></div>`;document.body.appendChild(d);
  d.onclick=e=>{if(e.target===d)d.remove()};$("#uclose",d).onclick=()=>d.remove();$("#ureload",d).onclick=()=>{toast("Đang tải lại bản mới nhất…");setTimeout(()=>{location.reload()},500)};
  const cl=$("#uclear",d);if(cl)cl.onclick=()=>{ST.packs=[];save();toast("Đã xóa. Mở lại app để áp dụng.");d.remove()};

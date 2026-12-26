@@ -1,0 +1,5 @@
+Hình 18 nhân vật: SFHQ-T2I (giấy phép MIT, xem tệp LICENSE trong thư mục này), người do AI tạo.
+Hình 8 nhân vật còn lại: tạo bằng AI, không phải người thật.
+Khẩu hình miệng và chớp mắt: dựng sẵn bằng Ampixa talkinghead (Apache-2.0).
+Giọng chào thu sẵn: CIT Voice Studio, VieNeu-TTS v3 Turbo (Apache-2.0).
+claude-sdk.js: @anthropic-ai/sdk 1.25.0 (MIT, Anthropic PBC), đóng gói bằng esbuild.
