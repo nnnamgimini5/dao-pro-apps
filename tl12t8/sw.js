@@ -1,6 +1,6 @@
 /* Service worker Đạo Pro: mở được khi mất mạng, tự cập nhật bản mới */
-const CACHE='dp-tl12t8-20261213a-ad';
-const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='dp-tl12t8-20261226-1.3.0';
+const CORE=["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "../tl12/gv/noi.css?v=1.3.0", "../tl12/gv/xuat.css?v=1.3.0", "../tl12/gv/xuat.js?v=1.3.0", "../tl12/gv/noi.js?v=1.3.0", "../tl12/gv/toan.js?v=1.3.0"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('dp-tl12t8-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
