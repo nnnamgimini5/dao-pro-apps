@@ -1,0 +1,65 @@
+{
+ "name": "Nguyên Đạo Apps",
+ "short_name": "Nguyên Đạo Apps",
+ "description": "Ứng dụng cho người làm xây dựng: dự toán, nghiệm thu, tiến độ, an toàn, khóa tự học",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "theme_color": "#FFFFFF",
+ "background_color": "#F5F7FB",
+ "icons": [
+  {
+   "src": "icon-mu-192.png?v=680",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-mu-512.png?v=680",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-mu-maskable-512.png?v=680",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Tìm app",
+   "short_name": "Tìm app",
+   "url": "./#tim",
+   "icons": [
+    {
+     "src": "icon-mu-192.png?v=680",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "App miễn phí",
+   "short_name": "Miễn phí",
+   "url": "./?nhom=free",
+   "icons": [
+    {
+     "src": "icon-mu-192.png?v=680",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Bảng giá",
+   "short_name": "Bảng giá",
+   "url": "./#bang-gia",
+   "icons": [
+    {
+     "src": "icon-mu-192.png?v=680",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}
