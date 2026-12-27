@@ -1,4 +1,4 @@
-const V='vd18-1.1.0';
+const V='vd18-1.2.0';
 const PRE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','phim-goc.json','../cafe-qr.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(PRE.map(u=>c.add(u).catch(()=>{})))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('vd18-')&&!k.startsWith(V)&&k!=='vd18-img').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -9,7 +9,7 @@ self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
   if(u.origin===location.origin){
     if(r.mode==='navigate')return e.respondWith(netFirst(r,'index.html').catch(()=>caches.match('index.html')));
-    if(u.pathname.endsWith('/du-lieu/phim.json'))return e.respondWith(netFirst(r,u.pathname));
+    if(/\/du-lieu\/([\w-]+\/)?phim\.json$/.test(u.pathname))return e.respondWith(netFirst(r,u.pathname));
     if(u.pathname.includes('/du-lieu/tap/'))return e.respondWith(swr(r,V+'-tap'));
     return e.respondWith(caches.match(r).then(m=>m||fetch(r)));
   }
