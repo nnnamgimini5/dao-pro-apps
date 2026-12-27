@@ -1,0 +1,351 @@
+{
+ "ghi_chu": "Lượt tìm cho 20 kênh VD-21. Luật xếp phim vào kênh nằm ở loc.py. Kênh chính thức xếp trước.",
+ "kenh": [
+  {
+   "id": "chien-than",
+   "ten": "Chiến thần, ở rể",
+   "tim": [
+    "phim chiến thần trọn bộ thuyết minh",
+    "phim ngắn chiến thần trọn bộ",
+    "phim chiến thần trở về lồng tiếng trọn bộ",
+    "phim ở rể trọn bộ thuyết minh",
+    "phim ngắn con rể trọn bộ lồng tiếng",
+    "phim long vương ở rể trọn bộ",
+    "phim chàng rể bị khinh thường trọn bộ",
+    "phim chiến thần vietsub trọn bộ",
+    "phim ngắn chiến thần ẩn thân lồng tiếng",
+    "phim binh vương trở về trọn bộ"
+   ]
+  },
+  {
+   "id": "co-trang",
+   "ten": "Cổ trang, cung đấu",
+   "tim": [
+    "phim cổ trang cung đấu trọn bộ thuyết minh",
+    "phim cung đấu trọn bộ lồng tiếng",
+    "phim cổ trang trung quốc trọn bộ thuyết minh",
+    "phim hậu cung trọn bộ",
+    "phim ngắn cổ trang trọn bộ",
+    "phim vương phi trọn bộ thuyết minh",
+    "phim hoàng hậu trọn bộ lồng tiếng",
+    "phim cổ trang ngôn tình trọn bộ vietsub"
+   ]
+  },
+  {
+   "id": "phim-ngan",
+   "ten": "Phim ngắn dọc",
+   "tim": [
+    "phim ngắn trọn bộ thuyết minh",
+    "phim ngắn trọn bộ lồng tiếng hay nhất",
+    "phim ngắn dọc trọn bộ",
+    "phim ngắn trung quốc full trọn bộ",
+    "short drama vietsub trọn bộ",
+    "phim ngắn vietsub full",
+    "phim ngắn việt nam trọn bộ",
+    "phim ngắn hay 2026 trọn bộ",
+    "phim ngắn cổ trang lồng tiếng trọn bộ",
+    "phim ngắn báo thù lồng tiếng trọn bộ",
+    "phim ngắn youku màn hình dọc",
+    "phim ngắn tình cảm thuyết minh full"
+   ]
+  },
+  {
+   "id": "tien-hiep",
+   "ten": "Tiên hiệp, huyền huyễn",
+   "tim": [
+    "phim tiên hiệp trọn bộ thuyết minh",
+    "phim huyền huyễn trọn bộ thuyết minh",
+    "phim tiên hiệp trung quốc lồng tiếng trọn bộ",
+    "phim thần tiên trọn bộ thuyết minh",
+    "phim tiên hiệp vietsub trọn bộ",
+    "phim huyền ảo thần thoại trung quốc trọn bộ thuyết minh",
+    "phim tam sinh tam thế trọn bộ",
+    "phim tây du ký trọn bộ lồng tiếng",
+    "phim liêu trai trọn bộ lồng tiếng",
+    "phim bạch xà trọn bộ thuyết minh"
+   ]
+  },
+  {
+   "id": "ngon-tinh",
+   "ten": "Ngôn tình hiện đại",
+   "tim": [
+    "phim ngôn tình hiện đại trọn bộ thuyết minh",
+    "phim ngôn tình trung quốc trọn bộ lồng tiếng",
+    "phim tình cảm trung quốc hiện đại trọn bộ thuyết minh",
+    "phim ngọt sủng trọn bộ vietsub",
+    "phim cưới trước yêu sau trọn bộ",
+    "phim ngôn tình công sở trọn bộ thuyết minh",
+    "phim ngôn tình vietsub trọn bộ"
+   ]
+  },
+  {
+   "id": "nguoc-tam",
+   "ten": "Ngược tâm",
+   "tim": [
+    "phim ngược tâm trọn bộ thuyết minh",
+    "phim ngắn ngược tâm trọn bộ",
+    "phim ngược luyến tàn tâm trọn bộ",
+    "phim ngược nữ chính trọn bộ lồng tiếng",
+    "phim truy thê trọn bộ",
+    "phim ngược tâm vietsub trọn bộ",
+    "phim hối hận muộn màng ly hôn trọn bộ"
+   ]
+  },
+  {
+   "id": "than-y",
+   "ten": "Thần y, thần đồng",
+   "tim": [
+    "phim thần y trọn bộ thuyết minh",
+    "phim ngắn thần y trọn bộ",
+    "phim thần y xuống núi trọn bộ",
+    "phim thần đồng trọn bộ",
+    "phim em bé thiên tài trọn bộ lồng tiếng",
+    "phim bảo bối thiên tài trọn bộ",
+    "phim thần y lồng tiếng trọn bộ",
+    "phim bác sĩ trung quốc trọn bộ thuyết minh",
+    "phim ngắn em bé thiên tài lồng tiếng",
+    "phim nữ thần y cổ trang trọn bộ"
+   ]
+  },
+  {
+   "id": "he-thong",
+   "ten": "Hệ thống, game, tu tiên",
+   "tim": [
+    "phim hệ thống trọn bộ thuyết minh",
+    "phim ngắn hệ thống trọn bộ",
+    "phim tu tiên trọn bộ thuyết minh",
+    "phim ngắn tu tiên trọn bộ",
+    "phim game thực tế ảo trọn bộ thuyết minh",
+    "phim tu tiên trở lại đô thị trọn bộ",
+    "phim đấu la đại lục trọn bộ",
+    "phim đấu phá thương khung trọn bộ thuyết minh",
+    "phim ngắn tu tiên trở về đô thị lồng tiếng",
+    "phim ngắn kích hoạt hệ thống thần cấp",
+    "phim tiên đế trở về trọn bộ",
+    "phim thần hào hệ thống trọn bộ",
+    "phim phàm nhân tu tiên trọn bộ thuyết minh",
+    "phim xuyên vào game trọn bộ thuyết minh"
+   ]
+  },
+  {
+   "id": "mat-the",
+   "ten": "Mạt thế, zombie",
+   "tim": [
+    "phim mạt thế trọn bộ thuyết minh",
+    "phim ngắn mạt thế trọn bộ",
+    "phim zombie trọn bộ thuyết minh",
+    "phim xác sống trọn bộ lồng tiếng",
+    "phim tận thế thuyết minh full",
+    "phim thây ma thuyết minh",
+    "phim zombie trung quốc thuyết minh full",
+    "phim đại dịch zombie vietsub",
+    "phim thảm họa thuyết minh full",
+    "phim quái vật thuyết minh full",
+    "phim sinh tồn đảo hoang thuyết minh",
+    "phim ngắn tận thế lồng tiếng trọn bộ",
+    "phim cá mập cá sấu thuyết minh full"
+   ]
+  },
+  {
+   "id": "hai-huoc",
+   "ten": "Hài hước, gia đình",
+   "tim": [
+    "phim hài gia đình trọn bộ",
+    "phim hài trung quốc trọn bộ thuyết minh",
+    "phim hài việt nam full",
+    "phim hài tết full",
+    "phim gia đình việt nam trọn bộ",
+    "phim hài hước lồng tiếng full",
+    "phim hài châu tinh trì lồng tiếng full",
+    "hài tết hay nhất trọn bộ"
+   ]
+  },
+  {
+   "id": "hoc-duong",
+   "ten": "Học đường, thanh xuân",
+   "tim": [
+    "phim học đường trọn bộ thuyết minh",
+    "phim thanh xuân vườn trường trọn bộ thuyết minh",
+    "phim thanh xuân trung quốc trọn bộ vietsub",
+    "phim học đường lồng tiếng trọn bộ",
+    "phim học đường việt nam trọn bộ",
+    "phim học sinh trọn bộ",
+    "phim học bá trọn bộ"
+   ]
+  },
+  {
+   "id": "hanh-dong",
+   "ten": "Hành động, võ thuật, kiếm hiệp",
+   "tim": [
+    "phim kiếm hiệp trọn bộ lồng tiếng",
+    "phim kiếm hiệp kim dung trọn bộ",
+    "phim hành động võ thuật thuyết minh full",
+    "phim võ thuật trung quốc trọn bộ thuyết minh",
+    "phim hành động lồng tiếng full",
+    "phim lẻ hành động thuyết minh",
+    "phim kiếm hiệp thuyết minh trọn bộ",
+    "phim xã hội đen hồng kông lồng tiếng full"
+   ]
+  },
+  {
+   "id": "trinh-tham",
+   "ten": "Trinh thám, hình sự",
+   "tim": [
+    "phim trinh thám trọn bộ thuyết minh",
+    "phim hình sự trọn bộ thuyết minh",
+    "phim phá án trọn bộ lồng tiếng",
+    "phim hình sự việt nam trọn bộ",
+    "phim cảnh sát hình sự trọn bộ",
+    "phim trinh thám cổ trang trọn bộ thuyết minh",
+    "phim tvb hình sự lồng tiếng trọn bộ",
+    "phim điều tra tội phạm trọn bộ thuyết minh"
+   ]
+  },
+  {
+   "id": "kinh-di",
+   "ten": "Kinh dị, linh dị",
+   "tim": [
+    "phim kinh dị thuyết minh full",
+    "phim kinh dị trọn bộ thuyết minh",
+    "phim linh dị trọn bộ thuyết minh",
+    "phim ma cương thi lồng tiếng full",
+    "phim ma lâm chánh anh lồng tiếng",
+    "phim kinh dị việt nam full",
+    "phim kinh dị thái lan thuyết minh full",
+    "phim trộm mộ thuyết minh trọn bộ"
+   ]
+  },
+  {
+   "id": "phim-viet",
+   "ten": "Phim Việt",
+   "tim": [
+    "phim bộ việt nam trọn bộ",
+    "phim truyền hình việt nam trọn bộ",
+    "phim việt nam hay nhất full",
+    "phim thvl trọn bộ",
+    "phim vtv trọn bộ",
+    "phim miền tây trọn bộ",
+    "phim lẻ việt nam chiếu rạp full",
+    "phim xưa việt nam trọn bộ"
+   ]
+  },
+  {
+   "id": "phim-trung",
+   "ten": "Phim Trung Quốc dài tập",
+   "tim": [
+    "phim bộ trung quốc trọn bộ thuyết minh",
+    "phim trung quốc dài tập lồng tiếng trọn bộ",
+    "phim bộ trung quốc hay nhất thuyết minh",
+    "phim truyền hình trung quốc trọn bộ thuyết minh",
+    "phim bộ trung quốc vietsub trọn bộ",
+    "phim kháng nhật trọn bộ thuyết minh",
+    "phim trung quốc tâm lý gia đình trọn bộ thuyết minh",
+    "phim bộ trung quốc hiện đại trọn bộ lồng tiếng",
+    "phim bộ kháng chiến trung quốc thuyết minh trọn bộ",
+    "phim quân đội trung quốc trọn bộ thuyết minh",
+    "phim bến thượng hải trọn bộ lồng tiếng"
+   ]
+  },
+  {
+   "id": "phim-han",
+   "ten": "Phim Hàn",
+   "tim": [
+    "phim hàn quốc trọn bộ thuyết minh",
+    "phim hàn quốc trọn bộ lồng tiếng",
+    "phim bộ hàn quốc hay nhất thuyết minh",
+    "phim hàn quốc vietsub trọn bộ",
+    "phim lẻ hàn quốc thuyết minh full",
+    "phim hàn quốc tình cảm trọn bộ",
+    "phim hàn quốc gia đình trọn bộ lồng tiếng",
+    "phim cổ trang hàn quốc trọn bộ thuyết minh",
+    "trọn bộ phim hàn quốc lồng tiếng tình cảm báo thù",
+    "phim hàn quốc thuyết minh trọn bộ 2026",
+    "phim lẻ hàn quốc hành động thuyết minh",
+    "phim hàn quốc học đường trọn bộ",
+    "phim hàn quốc kinh dị thuyết minh",
+    "phim hàn quốc xưa lồng tiếng trọn bộ"
+   ]
+  },
+  {
+   "id": "phim-thai",
+   "ten": "Phim Thái",
+   "tim": [
+    "phim thái lan trọn bộ thuyết minh",
+    "phim thái lan trọn bộ lồng tiếng",
+    "phim thái lan vietsub trọn bộ",
+    "phim bộ thái lan hay nhất",
+    "phim lẻ thái lan thuyết minh full",
+    "phim thái lan báo thù trọn bộ",
+    "phim ma thái lan thuyết minh full",
+    "lakorn thái lan lồng tiếng trọn bộ"
+   ]
+  },
+  {
+   "id": "hoat-hinh",
+   "ten": "Hoạt hình, anime",
+   "tim": [
+    "phim hoạt hình trọn bộ thuyết minh",
+    "anime vietsub trọn bộ",
+    "hoạt hình trung quốc 3d trọn bộ thuyết minh",
+    "anime thuyết minh trọn bộ",
+    "phim hoạt hình lồng tiếng full",
+    "phim hoạt hình chiếu rạp thuyết minh full",
+    "hoạt hình việt nam trọn bộ",
+    "anime lồng tiếng việt full"
+   ]
+  },
+  {
+   "id": "thuyet-minh",
+   "ten": "Thuyết minh, lồng tiếng Việt",
+   "tim": [
+    "phim tvb lồng tiếng trọn bộ",
+    "phim hồng kông lồng tiếng trọn bộ",
+    "phim ấn độ lồng tiếng trọn bộ",
+    "phim đài loan lồng tiếng trọn bộ",
+    "phim mỹ thuyết minh full",
+    "phim philippines lồng tiếng trọn bộ",
+    "phim nhật bản thuyết minh trọn bộ",
+    "phim lẻ thuyết minh hay nhất full",
+    "phim thổ nhĩ kỳ thuyết minh trọn bộ",
+    "phim tvb kinh điển lồng tiếng",
+    "phim lẻ hong kong uslt lồng tiếng",
+    "phim ấn độ trọn bộ lồng tiếng hay nhất",
+    "phim đài loan trọn bộ lồng tiếng xưa",
+    "phim hành động mỹ thuyết minh chiếu rạp",
+    "phim thổ nhĩ kỳ lồng tiếng trọn bộ",
+    "phim philippines trọn bộ lồng tiếng 2026"
+   ]
+  }
+ ],
+ "kenh_chinh_thuc": [
+  {
+   "url": "https://www.youtube.com/@WeTVVietnam",
+   "ten": "WeTV Vietnam"
+  },
+  {
+   "url": "https://www.youtube.com/@iQIYIVietnam",
+   "ten": "iQIYI Vietnam"
+  },
+  {
+   "url": "https://www.youtube.com/@YOUKUVietnam",
+   "ten": "YOUKU Vietnam"
+  },
+  {
+   "url": "https://www.youtube.com/@MangoTVVietnam",
+   "ten": "Mango TV Vietnam"
+  },
+  {
+   "url": "https://www.youtube.com/@THVLGiaiTri",
+   "ten": "THVL Giải Trí"
+  },
+  {
+   "url": "https://www.youtube.com/@POPSAnime",
+   "ten": "POPS Anime"
+  },
+  {
+   "url": "https://www.youtube.com/@TV360Phim",
+   "ten": "TV360 Phim"
+  }
+ ],
+ "toi_da": 75
+}

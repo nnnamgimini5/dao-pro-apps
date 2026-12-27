@@ -1,0 +1,41 @@
+name: VD-21 cập nhật 20 kênh phim
+on:
+  schedule:
+    - cron: '47 3,9,15,21 * * *'
+  workflow_dispatch:
+    inputs:
+      nhom:
+        description: 'Nhóm kênh 0 đến 3, -1 là theo giờ'
+        default: '-1'
+permissions:
+  contents: write
+concurrency:
+  group: vd21-phim
+  cancel-in-progress: false
+jobs:
+  cap-nhat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -U yt-dlp
+      - name: Lấy phim
+        run: python vd21/robot/kenh.py --ra vd21/du-lieu --nhom "${{ inputs.nhom || '-1' }}"
+      - name: Báo cáo
+        if: always()
+        run: cat vd21/du-lieu/bao-cao.txt || true
+      - name: Đẩy dữ liệu lên gh-pages
+        run: |
+          git config user.name "Teo robot VD-21"
+          git config user.email "nnnamgimini5@users.noreply.github.com"
+          git add vd21/du-lieu
+          if git diff --cached --quiet; then echo "Không có gì mới"; exit 0; fi
+          git commit -qm "VD-21: cập nhật phim $(date -u +%Y-%m-%d_%H%M)"
+          for i in 1 2 3; do git pull --rebase origin gh-pages && git push origin HEAD:gh-pages && exit 0; sleep 5; done
+          exit 1
