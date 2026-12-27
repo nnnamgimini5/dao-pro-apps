@@ -7,6 +7,9 @@ on:
       nhom:
         description: 'Nhóm kênh 0 đến 3, -1 là theo giờ'
         default: '-1'
+      trang:
+        description: 'Số trang YouTube đọc tối đa, 0 là chỉ soát và xếp lại'
+        default: '330'
 permissions:
   contents: write
 concurrency:
@@ -26,7 +29,7 @@ jobs:
           python-version: '3.12'
       - run: pip install -U yt-dlp
       - name: Lấy phim
-        run: python vd21/robot/kenh.py --ra vd21/du-lieu --nhom "${{ inputs.nhom || '-1' }}"
+        run: python vd21/robot/kenh.py --ra vd21/du-lieu --nhom "${{ inputs.nhom || '-1' }}" --trang "${{ inputs.trang || '330' }}"
       - name: Báo cáo
         if: always()
         run: cat vd21/du-lieu/bao-cao.txt || true
