@@ -1,4 +1,4 @@
-const V='vd20-1.0.0',PRE=['./','index.html','manifest.webmanifest','icon-192.png','../cafe-qr.png'];
+const V='vd20-1.0.1',PRE=['./','index.html','manifest.webmanifest','icon-192.png','../cafe-qr.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>Promise.all(PRE.map(u=>c.add(u).catch(()=>{}))))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('vd20-')&&x!==V&&x!=='vd20-img').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
