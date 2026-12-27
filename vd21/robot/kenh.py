@@ -7,7 +7,7 @@ Ghi vào --ra:
   tap/<id>.json      danh sách tập           tat-ca.json  danh sách gọn để tìm trong mọi kênh
   so.json            sổ mọi phim đã gặp      bao-cao.txt  số phim, kênh YouTube, lỗi
 """
-import argparse, collections, itertools, json, os, re, sys, time, urllib.error, zlib
+import argparse, collections, concurrent.futures as cf, itertools, json, os, re, sys, time, urllib.error, urllib.request, zlib
 from datetime import datetime, timezone, timedelta
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -71,6 +71,43 @@ def tap_cua(ydl, pid):
     if len(so) >= 4 and len(so) >= .8 * len(eps) and sum(1 for a, b in zip(so, so[1:]) if a > b) > .8 * (len(so) - 1):
         eps.reverse()   # danh sách xếp tập mới nhất trước
     return info, eps, bo
+
+
+def con_anh(vid):
+    """Video đã gỡ thì ảnh bìa trả về 404. True còn, False đã gỡ, None chưa rõ."""
+    for _ in range(2):
+        try:
+            with urllib.request.urlopen(urllib.request.Request('https://i.ytimg.com/vi/%s/mqdefault.jpg' % vid, method='HEAD', headers={'User-Agent': 'Mozilla/5.0'}), timeout=15):
+                return True
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return False
+        except Exception:
+            pass
+        time.sleep(.5)
+    return None
+
+
+def soat_dau(ra, i, r):
+    """Bỏ các tập đầu đã gỡ để bấm Xem là phát được ngay. Trả về lý do nếu phải bỏ cả phim."""
+    p = os.path.join(ra, 'tap', ma(i) + '.json')
+    eps = (doc(p, {}) or {}).get('e', [])
+    bo = 0
+    while eps and bo < 6:
+        c = con_anh(eps[0][0])
+        if c is None:
+            return ''
+        if c:
+            break
+        eps.pop(0)
+        bo += 1
+    if bo >= 6 or not eps or (r['kind'] == 'pl' and len(eps) < 2):
+        return 'tập đầu đã gỡ'
+    r['anh'] = eps[0][0]
+    if bo:
+        r.update(th=eps[0][0], sotap=len(eps), n=len(eps))
+        ghi(p, {'id': i, 'e': eps})
+    return ''
 
 
 def du_tap(n, mx):
@@ -265,6 +302,18 @@ def main():
             time.sleep(2)
     if loi >= 8:
         log('YouTube giới hạn nên dừng sớm')
+
+    # Bỏ tập đầu đã gỡ. Lặp lại vì phim bị bỏ thì phim khác thế chỗ
+    if con_anh('jNQXAC9IVRw'):
+        for _ in range(3):
+            can = [i for i in {i for k in kenh for i in chon(k['id'], True)} if not so[i].get('anh') or so[i]['anh'] != (so[i].get('th') or i[2:])]
+            if not can:
+                break
+            with cf.ThreadPoolExecutor(12) as ex:
+                for i, ly in zip(can, ex.map(lambda i: soat_dau(a.ra, i, so[i]), can)):
+                    if ly:
+                        so[i].update(dat=0, hong=nay, ly=ly)
+            log('Soát tập đầu %d phim, bỏ %d' % (len(can), sum(1 for i in can if so[i].get('ly') == 'tập đầu đã gỡ')))
 
     # 4. Ghi từng kênh
     tom, het, tong, rep = [], {}, set(), []
