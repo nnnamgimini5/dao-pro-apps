@@ -1,6 +1,6 @@
 /* Service worker: mở được khi mất mạng, tự cập nhật bản mới */
-const CACHE='dp-x12n-20261229-v311';
-const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='dp-x12n-20261229-v320';
+const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./anh-ns.js?v=3.2.0'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('dp-x12n-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(/(version|van-ban)\.json$|cap-nhat\.js$/.test(u.pathname))return;
