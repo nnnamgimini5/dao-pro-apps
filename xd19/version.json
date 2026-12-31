@@ -1,13 +1,1 @@
-{
- "version": "2.3.0",
- "date": "24/12/2026",
- "note": "Thêm tab Định mức: tra 7.265 mã theo Thông tư 38/2026 và 85/2026, tìm mã cho công tác, xuất Excel hao phí.",
- "raSoat": "2026-12-24",
- "vb": [
-  "Luật 135/2025/QH15",
-  "NĐ 206/2026/NĐ-CP",
-  "TT 36/2026/TT-BXD",
-  "TT 38/2026/TT-BXD",
-  "TT 85/2026/TT-BXD"
- ]
-}
+{"version": "2.4.0", "date": "31/12/2026", "note": "Hồ sơ mẫu đầy đủ của một công trình 5 tầng, số liệu khớp giữa các app; gỡ ảnh nền", "raSoat": "2026-12-24", "vb": ["Luật 135/2025/QH15", "NĐ 206/2026/NĐ-CP", "TT 36/2026/TT-BXD", "TT 38/2026/TT-BXD", "TT 85/2026/TT-BXD"]}

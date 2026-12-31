@@ -4,7 +4,7 @@
   <Version>1.1.0.0</Version>
   <ProviderName>Dao Pro</ProviderName>
   <DefaultLocale>vi-VN</DefaultLocale>
-  <DisplayName DefaultValue="Nhật ký &amp; Nghiệm thu Đạo Pro"/>
+  <DisplayName DefaultValue="Nhật ký &amp; Nghiệm thu"/>
   <Description DefaultValue="Nhật ký thi công, danh mục biên bản nghiệm thu tự sinh, phiếu yêu cầu và biên bản nghiệm thu theo NĐ 207/2026, vật tư và thí nghiệm."/>
   <IconUrl DefaultValue="https://nnnamgimini5.github.io/dao-pro-apps/xd18/icon-32.png"/>
   <HighResolutionIconUrl DefaultValue="https://nnnamgimini5.github.io/dao-pro-apps/xd18/icon-64.png"/>
@@ -58,11 +58,11 @@
         <bt:Url id="DaoPro.TaskpaneUrl" DefaultValue="https://nnnamgimini5.github.io/dao-pro-apps/xd18/index.html?host=excel"/>
       </bt:Urls>
       <bt:ShortStrings>
-        <bt:String id="DaoPro.GroupLabel" DefaultValue="Đạo Pro"/>
+        <bt:String id="DaoPro.GroupLabel" DefaultValue="Nguyên Đạo Apps"/>
         <bt:String id="DaoPro.ButtonLabel" DefaultValue="Nhật ký &amp; Nghiệm thu"/>
       </bt:ShortStrings>
       <bt:LongStrings>
-        <bt:String id="DaoPro.ButtonTip" DefaultValue="Mở khung Nhật ký thi công và Nghiệm thu Đạo Pro ở bên phải."/>
+        <bt:String id="DaoPro.ButtonTip" DefaultValue="Mở khung Nhật ký thi công và Nghiệm thu ở bên phải."/>
       </bt:LongStrings>
     </Resources>
   </VersionOverrides>
