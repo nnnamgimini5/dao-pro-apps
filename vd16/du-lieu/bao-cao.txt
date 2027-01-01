@@ -1,9 +1,9 @@
-VD-16 · Báo cáo lấy phim 2026-12-31T19:52:55Z
-Tổng phim: 255
+VD-16 · Báo cáo lấy phim 2027-01-01T06:57:59Z
+Tổng phim: 250
 
-Tổng tài, hào môn (97 phim): MangoTV Vietnam ✓ ×5; Huace Croton TV Vietnam ✓ ×4; iQIYI Phim Thuyết Minh ✓ ×4; Phim Hay ® ✓ ×3; CCAP Dramas ✓ ×2; Vở kịch siêu hay ✓ ×2; M-FILM ✓ ×2; TV360 Phim ✓ ×2
-Xuyên không (89 phim): Phim4U ✓ ×5; Tùng vietsub ✓ ×2; MangoTV Vietnam ✓ ×2; iQIYI Phim Thuyết Minh ✓ ×2; THVL Giải Trí ✓ ×2; Yêu Là Dính Drama ✓ ×1; Tiểu Kê Vietsub ✓ ×1; YOUKU Vietnam ✓ ×1
-Trọng sinh, báo thù (90 phim): SCTV Phim Việt Độc Quyền ✓ ×4; Vở kịch siêu hay ✓ ×3; iQIYI Movie Vietnam ✓ ×3; YOUKU Vietnam ✓ ×3; iQIYI Vietnam ✓ ×3; Phim Ngắn TV ✓ ×2; KK Studio - Phim Điện Ảnh ✓ ×2; Hoa Thành Film - Chinese Drama VN ✓ ×2
+Tổng tài, hào môn (100 phim): MangoTV Vietnam ✓ ×4; Huace Croton TV Vietnam ✓ ×4; Vở kịch siêu hay ✓ ×3; CCAP Dramas ✓ ×3; iQIYI Phim Thuyết Minh ✓ ×3; Phim Hay ® ✓ ×3; YOUKU Vietnam ✓ ×2; M-FILM ✓ ×2
+Xuyên không (89 phim): Phim4U ✓ ×5; Tiểu Kê Vietsub ✓ ×2; MangoTV Vietnam ✓ ×2; iQIYI Phim Thuyết Minh ✓ ×2; THVL Giải Trí ✓ ×2; CCAP Phim Hay ✓ ×1; K2T Phim Hay ✓ ×1; CCAP Dramas ✓ ×1
+Trọng sinh, báo thù (90 phim): YOUKU Vietnam ✓ ×4; Yêu Là Dính Drama ✓ ×3; Hoa Thành Film - Chinese Drama VN ✓ ×3; SCTV Phim Việt Độc Quyền ✓ ×3; Vở kịch siêu hay ✓ ×3; iQIYI Movie Vietnam ✓ ×3; iQIYI Vietnam ✓ ×3; KK Studio - Phim Điện Ảnh ✓ ×2
 
 Nhật ký:
 Kênh WeTV Vietnam UCH-_NjZ3ojREOwBZt-3pYLA 338 danh sách phát
@@ -22,8 +22,8 @@ Kênh Ani-One Asia UC0wNSTMWIL3qaorLx0jie6A 35 danh sách phát
 Kênh TV360 Phim UCsgxmB2axV2hDvhYTFDrgbw 46 danh sách phát
   ! không đọc được kênh https://www.youtube.com/@HuaceCrotonTVVietnam ERROR: [youtube:tab] @HuaceCrotonTVVietnam/playlists: Unable to download API page: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
 Tab tong-tai tìm thấy 253
-Tab xuyen-khong tìm thấy 272
-Tab trong-sinh tìm thấy 258
-Tổng ứng viên 363 chọn 257
+Tab xuyen-khong tìm thấy 271
+Tab trong-sinh tìm thấy 252
+Tổng ứng viên 360 chọn 252
   - bỏ phim không có tiếng Việt: [ Trọn Bộ THUYẾT MINH ] Song Thế Sủng Phi 2 (The Eternal Love 2 双世宠妃 )
   - bỏ phim không có tiếng Việt: Phim Ngôn Tình Tổng Tài Trung Quốc Hay Mới Nhất 2026
