@@ -1,9 +1,9 @@
-VD-16 · Báo cáo lấy phim 2027-01-02T06:22:52Z
-Tổng phim: 254
+VD-16 · Báo cáo lấy phim 2027-01-02T18:26:20Z
+Tổng phim: 248
 
-Tổng tài, hào môn (99 phim): MangoTV Vietnam ✓ ×5; iQIYI Phim Thuyết Minh ✓ ×4; Huace Croton TV Vietnam ✓ ×3; CCAP Dramas ✓ ×3; Phim Hay ® ✓ ×3; Vở kịch siêu hay ✓ ×2; M-FILM ✓ ×2; TV360 Phim ✓ ×2
-Xuyên không (89 phim): Phim4U ✓ ×5; MangoTV Vietnam ✓ ×2; iQIYI Phim Thuyết Minh ✓ ×2; THVL Giải Trí ✓ ×2; Tiểu Kê Vietsub ✓ ×1; Yêu Là Dính Drama ✓ ×1; YOUKU Vietnam ✓ ×1; Kênh TodayTV ✓ ×1
-Trọng sinh, báo thù (89 phim): SCTV Phim Việt Độc Quyền ✓ ×3; YOUKU Vietnam ✓ ×3; iQIYI Vietnam ✓ ×3; Kem Xôi TV - Viettel Media ✓ ×2; Yêu Là Dính Drama ✓ ×2; Vở kịch siêu hay ✓ ×2; KK Studio - Phim Điện Ảnh ✓ ×2; iQIYI Movie Vietnam ✓ ×2
+Tổng tài, hào môn (98 phim): MangoTV Vietnam ✓ ×5; Huace Croton TV Vietnam ✓ ×3; iQIYI Phim Thuyết Minh ✓ ×3; Phim Hay ® ✓ ×3; CCAP Dramas ✓ ×2; YOUKU Vietnam ✓ ×2; M-FILM ✓ ×2; TV360 Phim ✓ ×2
+Xuyên không (87 phim): Phim4U ✓ ×5; MangoTV Vietnam ✓ ×2; iQIYI Phim Thuyết Minh ✓ ×2; THVL Giải Trí ✓ ×2; Tiểu Kê Vietsub ✓ ×1; YOUKU Vietnam ✓ ×1; Kênh TodayTV ✓ ×1; iQIYI Vietnam ✓ ×1
+Trọng sinh, báo thù (89 phim): YOUKU Vietnam ✓ ×4; SCTV Phim Việt Độc Quyền ✓ ×3; iQIYI Vietnam ✓ ×3; Yêu Là Dính Drama ✓ ×2; KK Studio - Phim Điện Ảnh ✓ ×2; iQIYI Movie Vietnam ✓ ×2; iQIYI Phim Thuyết Minh ✓ ×1; One Film ✓ ×1
 
 Nhật ký:
 Kênh WeTV Vietnam UCH-_NjZ3ojREOwBZt-3pYLA 338 danh sách phát
@@ -21,11 +21,12 @@ Kênh POPS Anime UCkgdDBHO7zl3tWIjldQeK7g 46 danh sách phát
 Kênh Ani-One Asia UC0wNSTMWIL3qaorLx0jie6A 31 danh sách phát
 Kênh TV360 Phim UCsgxmB2axV2hDvhYTFDrgbw 46 danh sách phát
   ! không đọc được kênh https://www.youtube.com/@HuaceCrotonTVVietnam ERROR: [youtube:tab] @HuaceCrotonTVVietnam/playlists: Unable to download API page: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
-Tab tong-tai tìm thấy 256
-Tab xuyen-khong tìm thấy 271
-Tab trong-sinh tìm thấy 261
-Tổng ứng viên 361 chọn 258
+Tab tong-tai tìm thấy 257
+Tab xuyen-khong tìm thấy 274
+Tab trong-sinh tìm thấy 258
+Tổng ứng viên 357 chọn 253
   - bỏ phim không có tiếng Việt: Phim Trọng Sinh – Báo Thù – Thay Đổi Số Phận
-  - bỏ phim không có tiếng Việt: CÔ BÁN HOA & TỔNG TÀI – Trọn Bộ (Xem Từ Tập 1)
   - bỏ phim không có tiếng Việt: [ Trọn Bộ THUYẾT MINH ] Song Thế Sủng Phi 2 (The Eternal Love 2 双世宠妃 )
+  - bỏ phim không có tiếng Việt: [ Trọn Bộ THUYẾT MINH ] Dưa Hấu Lấp Lánh ( Phim Xuyên không Twinkling 
+  - bỏ phim không có tiếng Việt: [ Trọn Bộ THUYẾT MINH ] Cõng Anh mà Chạy ( Lovely Runner Phim Xuyên kh
   - bỏ phim không có tiếng Việt: Phim Ngôn Tình Tổng Tài Trung Quốc Hay Mới Nhất 2026
